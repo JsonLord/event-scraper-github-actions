@@ -1,0 +1,34 @@
+name: Price probe (Firecrawl, read-only)
+
+# Research workflow: samples "Check site" events and reports which extraction
+# tier finds a price. Writes nothing to the repo. Runs when this file changes
+# on its branch, or on demand once it exists on the default branch.
+on:
+  push:
+    paths:
+      - ".github/workflows/price-probe.yml"
+      - "scripts/price_probe.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests beautifulsoup4 lxml python-dotenv
+      - name: Probe
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+        run: python scripts/price_probe.py --max-fetches 40
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: price-probe-report
+          path: price_probe_report.json
