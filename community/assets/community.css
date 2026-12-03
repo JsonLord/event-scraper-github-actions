@@ -92,6 +92,75 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .skip-link:focus { left: 0; }
 
+/* --------------------------------------------------------- site header --- */
+
+.site-topbar {
+  border-bottom: 1px solid var(--line);
+  background: var(--paper-raised);
+}
+
+.site-topbar-inner {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 12px clamp(18px, 4vw, 40px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+
+.site-brand {
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.site-brand:hover { color: var(--accent); text-decoration: none; }
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--ink-soft);
+  text-decoration: none;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+
+.site-nav a:hover, .site-nav a:focus-visible {
+  background: var(--paper-sunk);
+  color: var(--ink);
+}
+
+.site-nav a[aria-current="page"] {
+  background: var(--accent);
+  color: var(--paper-raised);
+  border-color: var(--accent);
+}
+
+.site-nav a.nav-table {
+  margin-left: 4px;
+  border-color: var(--line-strong);
+  background: var(--paper);
+}
+.site-nav a.nav-table:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 /* ---------------------------------------------------------------- hero --- */
 
 .hero {
@@ -104,7 +173,7 @@ a:hover { text-decoration-thickness: 2px; }
 .hero-inner {
   max-width: var(--measure);
   margin: 0 auto;
-  padding: clamp(28px, 6vw, 64px) clamp(18px, 4vw, 40px) clamp(20px, 4vw, 36px);
+  padding: clamp(24px, 5vw, 52px) clamp(18px, 4vw, 40px) clamp(20px, 4vw, 34px);
 }
 
 .eyebrow {
@@ -122,7 +191,7 @@ a:hover { text-decoration-thickness: 2px; }
   line-height: 1.05;
   letter-spacing: -.02em;
   font-weight: 800;
-  max-width: 16ch;
+  max-width: 18ch;
 }
 
 /* The week range sits above the headline as a dated kicker, so the headline
@@ -144,11 +213,55 @@ a:hover { text-decoration-thickness: 2px; }
   font-size: clamp(15px, 2vw, 17.5px);
 }
 
+.hero-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.hero-filters input[type="search"] {
+  flex: 1 1 240px;
+  max-width: 400px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--paper-raised);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+}
+
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--paper-raised);
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.filter-pill select {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
 .hero-nav {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 26px;
+  margin-top: 16px;
 }
 
 .hero-nav a {
@@ -300,6 +413,8 @@ main {
 .badge-free { background: var(--free-soft); color: var(--free); border-color: var(--free); }
 .badge-donation { background: var(--donation-soft); color: var(--donation); border-color: var(--donation); }
 .badge-paid { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.badge-unknown { background: var(--paper-sunk); color: var(--ink-faint); border-color: var(--line-strong); }
+.badge-soldout { background: var(--ink); color: var(--paper-raised); border-color: var(--ink); }
 
 .card-body {
   display: flex;
@@ -336,6 +451,23 @@ main {
 }
 .card-where .district { color: var(--ink-faint); }
 
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.tag-chip {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: var(--paper-sunk);
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+}
+
 .card-reason {
   margin: 0;
   font-size: 14px;
@@ -360,6 +492,19 @@ main {
 .card-price { font-weight: 700; color: var(--ink); }
 .card-price.is-free { color: var(--free); }
 .card-price.is-donation { color: var(--donation); }
+.card-price.is-unknown { color: var(--ink-faint); font-weight: 600; }
+
+.verified-note {
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+
+.category-block { margin-bottom: 36px; }
+.category-block .section-head h3 {
+  margin: 0;
+  font-size: 17.5px;
+  font-weight: 700;
+}
 
 .card-link {
   font-weight: 650;

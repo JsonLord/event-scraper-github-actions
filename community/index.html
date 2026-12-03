@@ -3,42 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Berlin Community Picks — free and affordable events this week</title>
-<meta name="description" content="A weekly, hand-reviewed selection of free and affordable Berlin events, each confirmed on the organiser's own event page.">
+<title>Berlin Community Events — Workshops, Culture &amp; General</title>
+<meta name="description" content="Workshops, culture and general Berlin events this week, with dedicated views for theater, music &amp; dance, and guided tours.">
 <!-- Relative paths throughout: the page is served from the project-site base
      path /event-scraper-github-actions/community/, so an absolute /assets/ URL
      would resolve against the domain root and 404. -->
 <link rel="stylesheet" href="assets/community.css">
 </head>
-<body>
+<body data-view="community" data-scored-url="../events_scored.json">
 <a class="skip-link" href="#selection">Skip to the events</a>
 
 <header class="hero">
+  <div class="site-topbar">
+    <div class="site-topbar-inner">
+      <a class="site-brand" href="./">Berlin Events</a>
+      <nav class="site-nav" aria-label="Event pages">
+        <a href="./" aria-current="page">Community</a>
+        <a href="../theater/">Theater</a>
+        <a href="../music/">Music &amp; Dance</a>
+        <a href="../tours/">Guided Tours</a>
+        <a href="../" class="nav-table">Full Table</a>
+      </nav>
+    </div>
+  </div>
+
   <div class="hero-inner">
-    <p class="eyebrow">Berlin community picks</p>
+    <p class="eyebrow" id="page-eyebrow">Community · Workshops · Culture · General</p>
     <p class="week-line" id="week-range"></p>
-    <h1 id="week-heading">This week in Berlin</h1>
-    <p class="hero-sub" id="week-sub">A weekly hand-reviewed shortlist. Free and low-cost events, each checked on its organiser's own page.</p>
+    <h1 id="week-heading">Community picks in Berlin</h1>
+    <p class="hero-sub" id="week-sub">Participating workshops, cultural exhibitions and general city gatherings over the next two weeks.</p>
+
+    <div class="hero-filters" role="search" aria-label="Filter events">
+      <input type="search" id="lane-search" placeholder="Search title, venue, tag, description…">
+      <label class="filter-pill"><input type="checkbox" id="lane-free"> Free only</label>
+      <label class="filter-pill">Availability
+        <select id="lane-availability">
+          <option value="hide" selected>Hide sold out</option>
+          <option value="all">Show all</option>
+          <option value="only">Sold out only</option>
+        </select>
+      </label>
+    </div>
+
     <nav class="hero-nav" aria-label="Event sections">
       <a href="#free">Free this week</a>
-      <a href="#selection">Curated selection</a>
       <a href="#categories">By category</a>
-      <a href="#affordable">Still affordable</a>
+      <a href="#selection">All matching events</a>
+      <a href="#affordable">Paid &amp; check site</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
   <div id="status" class="status" role="status" aria-live="polite">
-    <p class="status-loading">Loading this week's picks…</p>
+    <p class="status-loading">Loading events…</p>
   </div>
 
   <section id="empty" class="empty-state" hidden>
-    <h2 id="empty-heading">No approved issue for this week yet</h2>
+    <h2 id="empty-heading">No matching events right now</h2>
     <p id="empty-copy">
-      This page only ever shows events a human editor has approved for publication.
-      Candidates are not displayed here, so an empty week means the weekly review has
-      not been published yet — not that Berlin has nothing on.
+      No events matched the current filters for this category view.
     </p>
     <p class="empty-links">
       <a href="../">See the full event table</a>
@@ -54,26 +78,26 @@
     <div class="card-grid" id="free-grid"></div>
   </section>
 
-  <section id="selection" class="section" hidden aria-labelledby="selection-heading">
-    <div class="section-head">
-      <h2 id="selection-heading">Curated community selection</h2>
-      <p class="section-note">The editor's shortlist for this week, across the whole city.</p>
-    </div>
-    <div class="card-grid" id="selection-grid"></div>
-  </section>
-
   <section id="categories" class="section" hidden aria-labelledby="categories-heading">
     <div class="section-head">
       <h2 id="categories-heading">By category</h2>
-      <p class="section-note">Pick a lane, or ignore them and scroll.</p>
+      <p class="section-note">Grouped by primary event tag.</p>
     </div>
     <div id="category-groups"></div>
   </section>
 
+  <section id="selection" class="section" hidden aria-labelledby="selection-heading">
+    <div class="section-head">
+      <h2 id="selection-heading">All matching events</h2>
+      <p class="section-note" id="selection-note">Ordered by day, free events first.</p>
+    </div>
+    <div class="card-grid" id="selection-grid"></div>
+  </section>
+
   <section id="affordable" class="section" hidden aria-labelledby="affordable-heading">
     <div class="section-head">
-      <h2 id="affordable-heading">Still affordable</h2>
-      <p class="section-note">Everything else on the list, at €15 or less.</p>
+      <h2 id="affordable-heading">Paid &amp; check site</h2>
+      <p class="section-note">Ticketed events up to €20 and listings where the organiser states prices on site.</p>
     </div>
     <div class="card-grid" id="affordable-grid"></div>
   </section>
@@ -83,23 +107,26 @@
   <div class="footer-inner">
     <p id="freshness">Data freshness unknown.</p>
     <p>
-      Every event here was checked against its <strong>official event page</strong> before
-      publication. Prices are entry prices as stated by the organiser; fees, booking charges
-      and on-the-door increases are not included. Images remain the property of their
-      organisers and are linked from the event's own page, not copied.
+      Filtered from the weekly Berlin event synthesis (max €20 or unpriced). Prices are entry
+      prices as stated by the organiser; fees, booking charges and on-the-door increases are not
+      included. Images remain the property of their organisers and are linked from the event's own
+      page, not copied.
     </p>
     <p>
+      <a href="./">Community</a>
+      <a href="../theater/">Theater</a>
+      <a href="../music/">Music &amp; Dance</a>
+      <a href="../tours/">Guided Tours</a>
       <a href="../">Full Berlin event table</a>
       <a href="archive/">Past weeks</a>
-      <a href="latest.json">latest.json</a>
     </p>
   </div>
 </footer>
 
 <noscript>
   <p class="noscript">
-    This page builds itself from <code>latest.json</code> in the browser, so it needs
-    JavaScript. <a href="latest.json">Open the data directly</a> if you prefer.
+    This page renders events in the browser, so it needs JavaScript.
+    <a href="../">Open the full event table</a> or <a href="latest.json">latest.json</a>.
   </p>
 </noscript>
 

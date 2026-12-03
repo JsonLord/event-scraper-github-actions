@@ -68,6 +68,9 @@ jobs:
           test -f _site/index.html
           test -f _site/events_scored.json
           test -f _site/community/index.html
+          test -f _site/theater/index.html
+          test -f _site/music/index.html
+          test -f _site/tours/index.html
           test -f _site/community/latest.json
           test -f _site/community/archive/index.html
           test -f _site/community/assets/community.css

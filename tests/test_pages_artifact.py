@@ -179,3 +179,21 @@ def test_pages_workflow_rebuilds_on_community_changes():
     for trigger in ("community/latest.json", "community/index.html",
                     "community/assets/**", "community/approved/**"):
         assert trigger in workflow, f"missing trigger: {trigger}"
+
+
+def test_category_lane_subpages_are_built_with_relative_paths(tmp_path):
+    site = tmp_path / "_site"
+    report = build_site(REPO, site, scored_json=REPO / "data" / "events_scored.json")
+    assert report["ok"] is True
+    for slug in ("theater", "music", "tours"):
+        for page in (site / slug / "index.html", site / "community" / slug / "index.html"):
+            assert page.is_file(), f"missing generated lane page: {page}"
+            html = page.read_text(encoding="utf-8")
+            assert f'data-view="{slug}"' in html
+            assert 'aria-current="page"' in html
+            refs = [ref for ref in _local_refs(html) if not ref.startswith(("#", "http"))]
+            assert refs
+            for ref in refs:
+                assert not ref.startswith("/"), f"absolute path in {page}: {ref}"
+                target = (page.parent / ref).resolve()
+                assert target.exists(), f"broken relative link {ref} in {page} -> {target}"

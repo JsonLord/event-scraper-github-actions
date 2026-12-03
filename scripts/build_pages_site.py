@@ -70,6 +70,90 @@ def empty_latest() -> Dict[str, Any]:
     }
 
 
+LANE_PAGES: Dict[str, Dict[str, str]] = {
+    "theater": {
+        "title": "Berlin Theater Events — Plays &amp; Stage",
+        "eyebrow": "Berlin Stage · Schauspiel · Musiktheater",
+        "heading": "Theater in Berlin",
+        "sub": "Plays, drama, kabarett and music-theater productions up to €20.",
+    },
+    "music": {
+        "title": "Berlin Music &amp; Dance Events — Concerts, Club Nights &amp; Dance",
+        "eyebrow": "Concerts · Club Nights · Dance",
+        "heading": "Music &amp; Dance in Berlin",
+        "sub": "Pure music and dance listings — concerts, DJ sets, ballet and dance floors (excluding theater cross-overs).",
+    },
+    "tours": {
+        "title": "Berlin Guided Tours — Walks, Exhibitions &amp; Backstage",
+        "eyebrow": "Walks · Architecture · Exhibitions",
+        "heading": "Guided Tours in Berlin",
+        "sub": "City walks, museum tours, backstage visits and Kiezspaziergänge.",
+    },
+}
+
+
+def render_lane_page(template: str, slug: str, *, nested: bool = False) -> str:
+    """Derive a category-lane page (/theater/, /music/, /tours/) from community/index.html.
+
+    ``nested=False`` renders ``/<slug>/index.html`` (one level under site root);
+    ``nested=True`` renders ``/community/<slug>/index.html`` (two levels deep),
+    rewriting relative asset and navigation paths so both URL styles work on a
+    GitHub Pages subpath deployment.
+    """
+    meta = LANE_PAGES[slug]
+    html = template.replace(
+        "<title>Berlin Community Events — Workshops, Culture &amp; General</title>",
+        f"<title>{meta['title']}</title>",
+    )
+    html = html.replace('data-view="community"', f'data-view="{slug}"')
+    html = html.replace(
+        '<p class="eyebrow" id="page-eyebrow">Community · Workshops · Culture · General</p>',
+        f'<p class="eyebrow" id="page-eyebrow">{meta["eyebrow"]}</p>',
+    )
+    html = html.replace(
+        '<h1 id="week-heading">Community picks in Berlin</h1>',
+        f'<h1 id="week-heading">{meta["heading"]}</h1>',
+    )
+    html = html.replace(
+        '<p class="hero-sub" id="week-sub">Participating workshops, cultural exhibitions and general city gatherings over the next two weeks.</p>',
+        f'<p class="hero-sub" id="week-sub">{meta["sub"]}</p>',
+    )
+
+    # Clear active state from Community and place it on this lane's nav link.
+    html = html.replace('<a href="./" aria-current="page">Community</a>',
+                        '<a href="../community/">Community</a>')
+    html = html.replace('<a class="site-brand" href="./">',
+                        '<a class="site-brand" href="../community/">')
+    html = html.replace('<a href="./">Community</a>',
+                        '<a href="../community/">Community</a>')
+    html = html.replace(f'<a href="../{slug}/">',
+                        f'<a href="../{slug}/" aria-current="page">', 1)
+
+    if not nested:
+        html = html.replace('href="assets/community.css"', 'href="../community/assets/community.css"')
+        html = html.replace('src="assets/community.js"', 'src="../community/assets/community.js"')
+        html = html.replace('href="archive/"', 'href="../community/archive/"')
+        html = html.replace('href="latest.json"', 'href="../community/latest.json"')
+    else:
+        html = html.replace('data-scored-url="../events_scored.json"',
+                            'data-scored-url="../../events_scored.json"')
+        html = html.replace('href="assets/community.css"', 'href="../assets/community.css"')
+        html = html.replace('src="assets/community.js"', 'src="../assets/community.js"')
+        html = html.replace('href="../community/"', 'href="../"')
+        for lane in LANE_PAGES:
+            html = html.replace(f'href="../{lane}/"', f'href="../../{lane}/"')
+        html = html.replace('href="../" class="nav-table"', 'href="../../" class="nav-table"')
+        html = html.replace('href="../">See the full event table</a>',
+                            'href="../../">See the full event table</a>')
+        html = html.replace('href="../">Full Berlin event table</a>',
+                            'href="../../">Full Berlin event table</a>')
+        html = html.replace('href="../">Open the full event table</a>',
+                            'href="../../">Open the full event table</a>')
+        html = html.replace('href="archive/"', 'href="../archive/"')
+        html = html.replace('href="latest.json"', 'href="../latest.json"')
+    return html
+
+
 def build_site(
     repo_root: Path,
     site_dir: Path,
@@ -93,7 +177,7 @@ def build_site(
     # underscore or a hash, which is how a built artifact silently loses files.
     (site_dir / ".nojekyll").write_text("", encoding="utf-8")
 
-    # --- the community product --------------------------------------------
+    # --- the community product & category subpages -------------------------
     community = Path(community_root or (repo_root / "community"))
     community_out = site_dir / "community"
     community_out.mkdir(parents=True, exist_ok=True)
@@ -102,9 +186,17 @@ def build_site(
     copy_file(community / "README.md", community_out / "README.md", required=False, notes=notes)
     copy_tree(community / "assets", community_out / "assets", notes=notes)
 
-    # latest.json is the only event data the public page reads. If promotion
-    # has never run, publish the empty state explicitly rather than letting
-    # the page 404 into an ambiguous error.
+    template = (community / "index.html").read_text(encoding="utf-8")
+    for slug in LANE_PAGES:
+        lane_root = site_dir / slug / "index.html"
+        lane_root.parent.mkdir(parents=True, exist_ok=True)
+        lane_root.write_text(render_lane_page(template, slug, nested=False), encoding="utf-8")
+
+        lane_nested = community_out / slug / "index.html"
+        lane_nested.parent.mkdir(parents=True, exist_ok=True)
+        lane_nested.write_text(render_lane_page(template, slug, nested=True), encoding="utf-8")
+
+    # latest.json is preserved for editorial issues and backwards compatibility.
     latest_source = community / "latest.json"
     if latest_source.is_file():
         copy_file(latest_source, community_out / "latest.json")
@@ -149,6 +241,9 @@ def build_site(
         "root_index": (site_dir / "index.html").is_file(),
         "root_scored_json": (site_dir / "events_scored.json").is_file(),
         "community_index": (site_dir / "community" / "index.html").is_file(),
+        "theater_index": (site_dir / "theater" / "index.html").is_file(),
+        "music_index": (site_dir / "music" / "index.html").is_file(),
+        "tours_index": (site_dir / "tours" / "index.html").is_file(),
         "community_latest": (site_dir / "community" / "latest.json").is_file(),
         "community_css": (site_dir / "community" / "assets" / "community.css").is_file(),
         "community_js": (site_dir / "community" / "assets" / "community.js").is_file(),
@@ -160,6 +255,9 @@ def build_site(
     report["ok"] = all([
         report["root_index"],
         report["community_index"],
+        report["theater_index"],
+        report["music_index"],
+        report["tours_index"],
         report["community_latest"],
         report["community_css"],
         report["community_js"],
