@@ -902,12 +902,78 @@ WORDPRESS_EVENT_ENDPOINTS = (
 )
 
 
-def _from_eventon(records: List[Dict[str, Any]], source_url: str) -> List[Dict[str, Any]]:
+def _resolve_berlin_event_type_ids(origin: str) -> List[int]:
+    """Resolve WordPress EventON ``event_type`` term IDs tagged for Berlin."""
+    body = fetch_plain(
+        origin + "/wp-json/wp/v2/event_type?search=berlin&per_page=50",
+        timeout=20,
+        retries=1,
+        quiet=True,
+    )
+    if not body:
+        return []
+    try:
+        terms = json.loads(body)
+    except (json.JSONDecodeError, TypeError):
+        return []
+    if not isinstance(terms, list):
+        return []
+    ids = []
+    for term in terms:
+        if not isinstance(term, dict):
+            continue
+        term_id = term.get("id")
+        slug = str(term.get("slug") or "").lower()
+        name = str(term.get("name") or "").lower()
+        if isinstance(term_id, int) and ("berlin" in slug or "berlin" in name):
+            ids.append(term_id)
+    return sorted(set(ids))
+
+
+def _from_eventon(
+    records: List[Dict[str, Any]],
+    source_url: str,
+    berlin_only: bool = False,
+    berlin_type_ids: Optional[List[int]] = None,
+) -> List[Dict[str, Any]]:
+    berlin_id_set = set(berlin_type_ids or [])
     events = []
     for record in records:
         if not isinstance(record, dict):
             continue
         meta = record.get("meta") or {}
+
+        embedded_terms = [
+            t
+            for grp in (record.get("_embedded") or {}).get("wp:term", []) or []
+            if isinstance(grp, list)
+            for t in grp
+            if isinstance(t, dict)
+        ]
+        location_terms = [
+            clean_text(t.get("name") or "")
+            for t in embedded_terms
+            if t.get("taxonomy") == "event_location" and clean_text(t.get("name") or "")
+        ]
+        type_terms = [t for t in embedded_terms if t.get("taxonomy") == "event_type"]
+
+        if berlin_only:
+            city = str(meta.get("_evcal_location_city") or "").strip().lower()
+            if city and "berlin" not in city:
+                continue
+            if type_terms:
+                has_berlin_term = any(
+                    "berlin" in str(t.get("slug") or "").lower()
+                    or "berlin" in str(t.get("name") or "").lower()
+                    for t in type_terms
+                )
+                if not has_berlin_term:
+                    continue
+            elif berlin_id_set:
+                rec_types = set(record.get("event_type") or [])
+                if not (rec_types & berlin_id_set):
+                    continue
+
         start = meta.get("evcal_srow") or record.get("date")
         iso, start_time = "", ""
         try:
@@ -919,6 +985,9 @@ def _from_eventon(records: List[Dict[str, Any]], source_url: str) -> List[Dict[s
         title = (record.get("title") or {}).get("rendered") or ""
         body = BeautifulSoup((record.get("content") or {}).get("rendered") or "", "lxml")
         description = body.get_text(" ", strip=True)
+        venue_name = clean_text(meta.get("_evcal_location_name") or "") or (
+            location_terms[0] if location_terms else ""
+        )
         events.append({
             "title": clean_text(title, max_length=200),
             "date": iso,
@@ -927,7 +996,7 @@ def _from_eventon(records: List[Dict[str, Any]], source_url: str) -> List[Dict[s
             "category": "",
             "description": clean_text(description, max_length=400),
             "url": clean_url(record.get("link") or source_url),
-            "venue": clean_text(meta.get("_evcal_location_name") or ""),
+            "venue": venue_name,
             "source_url": source_url,
         })
     return events
@@ -963,9 +1032,21 @@ def fetch_wordpress_events(url: str) -> List[Dict[str, Any]]:
     if not parsed.scheme or not parsed.netloc:
         return []
     origin = f"{parsed.scheme}://{parsed.netloc}"
+    berlin_only = "berlin" in url.lower() or "theclubmap" in parsed.netloc.lower()
 
     for endpoint in WORDPRESS_EVENT_ENDPOINTS:
-        body = fetch_plain(origin + endpoint, timeout=25, retries=1, quiet=True)
+        request_endpoint = endpoint
+        berlin_type_ids: List[int] = []
+        if "ajde_events" in endpoint:
+            request_endpoint += "&_embed=wp:term"
+            if berlin_only:
+                berlin_type_ids = _resolve_berlin_event_type_ids(origin)
+                if berlin_type_ids:
+                    request_endpoint += "&event_type=" + ",".join(
+                        str(tid) for tid in berlin_type_ids
+                    )
+
+        body = fetch_plain(origin + request_endpoint, timeout=25, retries=1, quiet=True)
         if not body:
             continue
         try:
@@ -973,14 +1054,19 @@ def fetch_wordpress_events(url: str) -> List[Dict[str, Any]]:
         except (json.JSONDecodeError, TypeError):
             continue
         if isinstance(payload, list):
-            events = _from_eventon(payload, url)
+            events = _from_eventon(
+                payload,
+                url,
+                berlin_only=berlin_only,
+                berlin_type_ids=berlin_type_ids,
+            )
         elif isinstance(payload, dict):
             events = _from_tribe(payload, url)
         else:
             continue
         events = [e for e in events if e.get("title") and e.get("date")]
         if events:
-            logger.info(f"WordPress REST ({endpoint}) returned {len(events)} events")
+            logger.info(f"WordPress REST ({request_endpoint}) returned {len(events)} events")
             return events
     return []
 

@@ -271,3 +271,54 @@ def test_date_horizon_14_days_weekday_evening_and_weekend_full(monkeypatch):
     # 11 weekdays * 2 evening events + 4 weekends * 3 unique events (shared 18:00 deduped) = 34
     assert len(events) == 34
     assert {e["source_url"] for e in events} == {"https://www.berlin-buehnen.de/en/schedule"}
+
+
+def test_eventon_berlin_only_filters_other_cities_and_recovers_venues():
+    from scripts.generic_event_scraper import _from_eventon
+
+    records = [
+        {
+            "title": {"rendered": "Heideglühen #44"},
+            "link": "https://www.theclubmap.com/events/heidegluehen-44/",
+            "content": {"rendered": "<p>Techno in Berlin</p>"},
+            "meta": {"evcal_srow": "1796486400", "_evcal_location_name": "", "_evcal_location_city": ""},
+            "event_type": [995],
+            "_embedded": {
+                "wp:term": [
+                    [{"taxonomy": "event_location", "name": "Heideglühen"}],
+                    [{"taxonomy": "event_type", "slug": "berlin-party", "name": "BERLIN PARTY TIPS"}],
+                ]
+            },
+        },
+        {
+            "title": {"rendered": "YOTO x AFRO HEAT"},
+            "link": "https://www.theclubmap.com/events/yoto-afro-heat/",
+            "content": {"rendered": "<p>Party</p>"},
+            "meta": {"evcal_srow": "1796486400", "_evcal_location_name": "", "_evcal_location_city": ""},
+            "event_type": [1018],
+            "_embedded": {
+                "wp:term": [
+                    [{"taxonomy": "event_location", "name": "YOTO"}],
+                    [{"taxonomy": "event_type", "slug": "hamburg-party", "name": "HAMBURG"}],
+                ]
+            },
+        },
+        {
+            "title": {"rendered": "Pimpernel All Night Long"},
+            "link": "https://www.theclubmap.com/events/pimpernel/",
+            "content": {"rendered": "<p>Club night</p>"},
+            "meta": {"evcal_srow": "1796486400", "_evcal_location_name": "Pimpernel", "_evcal_location_city": "München"},
+            "event_type": [995],
+            "_embedded": {"wp:term": []},
+        },
+    ]
+
+    events = _from_eventon(
+        records,
+        "https://www.theclubmap.com/berlin-techno-partys/",
+        berlin_only=True,
+        berlin_type_ids=[995],
+    )
+    assert len(events) == 1
+    assert events[0]["title"] == "Heideglühen #44"
+    assert events[0]["venue"] == "Heideglühen"
