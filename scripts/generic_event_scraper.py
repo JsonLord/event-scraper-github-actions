@@ -48,6 +48,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from scripts.firecrawl_client import fetch_firecrawl_html  # noqa: E402
 from event_utils import (  # noqa: E402
     DATE_DE_RE,
     DATE_ISO_RE,
@@ -1408,31 +1409,23 @@ def scrape(url: str) -> List[Dict[str, Any]]:
     else:
         logger.info("Plain GET returned a bot challenge or failed; escalating")
 
-    # Jina before CloakBrowser, on measurement rather than taste. Probe run
-    # 34825099038 on a hosted runner: venturecafeberlin.org refused the
-    # runner that day (169 bytes) and CloakBrowser got its challenge page
-    # (11.8k, 0 events), while this tier came back with the real page and the
-    # event. Across the probe set it kept 33 events to CloakBrowser's 32,
-    # won two sites to CloakBrowser's none, and took 0.5-1.7s per site
-    # against 5-24s. Note the same site answered the *previous* runner
-    # normally - the block is intermittent, which is precisely what makes a
-    # second route worth having rather than a nice-to-have.
+    # Firecrawl first on escalation: handles Cloudflare/Bunny Shield edge
+    # challenges and JS-rendered listings (Rausgegangen, Eventbrite, Berlin
+    # Bühnen) cleanly over REST without brittle local browser binaries.
+    via_firecrawl = fetch_firecrawl_html(url)
+    if via_firecrawl and not is_bot_challenge(via_firecrawl):
+        events = scrape_document(via_firecrawl, url, "Firecrawl HTML")
+        if events:
+            logger.info(f"Found {len(events)} candidate events via the Firecrawl tier")
+            return events
+
+    # Secondary fallback when FIRECRAWL_API_KEY is unset, out of quota, or
+    # Firecrawl returns no usable events.
     via_jina = fetch_jina_html(url)
     if via_jina and not is_bot_challenge(via_jina):
         events = scrape_document(via_jina, url, "Jina Reader HTML")
         if events:
             logger.info(f"Found {len(events)} candidate events via the Jina Reader tier")
-            return events
-
-    # Last resort, and the only one that needs no third party. It has not
-    # uniquely rescued a single site in any probe run so far, but it is what
-    # remains if the Jina key is missing, out of quota, or the service is
-    # down, so it stays.
-    rendered = render_with_cloakbrowser(url)
-    if rendered:
-        events = scrape_document(rendered, url, "rendered DOM")
-        if events:
-            logger.info(f"Found {len(events)} candidate events from the rendered DOM")
             return events
 
     logger.warning(f"No events could be extracted from {url}")
@@ -1478,21 +1471,31 @@ def main():
 
     args = parser.parse_args()
 
-    from scripts.raus_html import is_listing, is_raus_record, direct_pipeline, direct_http, publication_gate, identity, sort_key
+    from scripts.raus_html import is_listing, is_raus_record, direct_pipeline, direct_http, parse_listing, publication_gate, identity, sort_key
     from datetime import timezone
     window_start, window_end = scrape_window(args.date_days)
     raus_diagnostics = None
     raus_http = None
+    firecrawl_snapshot = ""
     observed_now = datetime.now(timezone.utc)
     if is_listing(args.url):
         from scripts.raus_html import BERLIN
         window_start = observed_now.astimezone(BERLIN).date()
-        window_end = window_start + timedelta(days=max(0,min(args.date_days,7)))
+        window_end = window_start + timedelta(days=max(0, min(args.date_days, 14)))
     try:
         if is_listing(args.url):
             raus_http = direct_http()
             events, raus_diagnostics = direct_pipeline(args.url, observed_now, window_start,
                 window_end, http=raus_http, max_price=args.price_max)
+            if not events:
+                fc_html = fetch_firecrawl_html(args.url)
+                if fc_html and not is_bot_challenge(fc_html):
+                    fc_events = _attach_listing_images(parse_listing(fc_html, args.url), fc_html, args.url)
+                    if fc_events:
+                        logger.info(f"Firecrawl rescued {len(fc_events)} candidate events for Rausgegangen")
+                        events = fc_events
+                        raus_diagnostics = None
+                        firecrawl_snapshot = fc_html
         else:
             events = (scrape_date_horizon(args.url, args.date_days)
                       if args.date_horizon else scrape(args.url))
@@ -1547,8 +1550,9 @@ def main():
     if args.save_html:
         html_output = args.html_output or "data/html/generic.html"
         os.makedirs(os.path.dirname(html_output), exist_ok=True)
-        snapshot = (raus_http.documents.get(args.url, ('',''))[1] if raus_http is not None
-                    else fetch_plain(args.url) or "")
+        snapshot = (firecrawl_snapshot
+                    or (raus_http.documents.get(args.url, ('',''))[1] if raus_http is not None
+                        else fetch_plain(args.url) or ""))
         with open(html_output, "w", encoding="utf-8") as f:
             f.write(snapshot)
 
