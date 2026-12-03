@@ -12,6 +12,7 @@ import logging
 import random
 import re
 import sys
+import time
 from collections import defaultdict
 from pathlib import Path
 from urllib.parse import urlparse
@@ -66,7 +67,8 @@ def analyse(html: str, url: str) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", default="data/events_scored.json")
-    parser.add_argument("--per-host", type=int, default=3)
+    parser.add_argument("--per-host", type=int, default=2)
+    parser.add_argument("--pause", type=float, default=8.0, help="seconds between calls (Firecrawl rate limit)")
     parser.add_argument("--max-fetches", type=int, default=40)
     parser.add_argument("--out", default="price_probe_report.json")
     args = parser.parse_args()
@@ -93,6 +95,7 @@ def main() -> int:
     report = []
     for url in picks:
         html = client.scrape_html(url)
+        time.sleep(args.pause)
         row = analyse(html, url) if html else {"url": url, "tier": "fetch_failed"}
         report.append(row)
         print(f"{urlparse(url).netloc:32} {row['tier']:12} "
