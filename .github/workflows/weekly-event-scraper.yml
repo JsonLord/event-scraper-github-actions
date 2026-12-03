@@ -366,6 +366,14 @@ jobs:
       # proximity weighting), then ordered by day and, within each day,
       # from free to dearest.
       - name: Score and categorize events
+        env:
+          # Detail-page price lookup for events whose listing shows no price.
+          # Plain GET first; Firecrawl only for pages that refuse it, paced
+          # inside the resolver and capped here. Set the first value to 0 to
+          # switch the whole step off.
+          PRICE_RESOLVE_MAX_FETCHES: "150"
+          PRICE_RESOLVE_MAX_FIRECRAWL: "40"
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
         run: |
           python scripts/score_events.py \
             --input docs/events.json \
