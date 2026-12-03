@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import logging
 import random
 import re
 import sys
@@ -69,6 +70,7 @@ def main() -> int:
     parser.add_argument("--max-fetches", type=int, default=40)
     parser.add_argument("--out", default="price_probe_report.json")
     args = parser.parse_args()
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 
     client = FirecrawlClient()
     if not client.enabled:
