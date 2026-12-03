@@ -91,7 +91,7 @@
     return tags.indexOf(target) !== -1;
   }
 
-  function matchesLane(tags, view) {
+  function matchesLane(tags, view, eventIsFree) {
     if (!tags || !tags.length) return false;
     if (view === "theater") {
       return hasTag(tags, "theater");
@@ -106,11 +106,11 @@
     if (view === "tours") {
       return hasTag(tags, "guided tours");
     }
-    // Default "community" view: participating workshops, culture, general.
-    // Participating workshops always appear on the main community page;
-    // non-workshop theater plays and guided tours stay on their own subpages.
+    // Default "community" view: free participating workshops, plus culture & general.
+    // Participating workshops on the community tab must be free; non-workshop
+    // theater plays and guided tours stay on their own subpages.
     if (hasTag(tags, "participating workshops")) {
-      return true;
+      return Boolean(eventIsFree);
     }
     var inCommunity = hasTag(tags, "culture") || hasTag(tags, "general");
     if (!inCommunity) return false;
@@ -471,7 +471,9 @@
       rangeDates.length ? fmtRange(rangeDates[0], rangeDates[rangeDates.length - 1]) : "";
 
     var workshops = state.view === "community"
-      ? events.filter(function (e) { return hasTag(e.tags || [], "participating workshops"); })
+      ? events.filter(function (e) {
+          return hasTag(e.tags || [], "participating workshops") && isFree(e);
+        })
       : [];
     var free = events.filter(isFree);
     fillGrid("workshops-grid", workshops);
@@ -485,7 +487,7 @@
       document.getElementById("week-sub").textContent =
         meta.sub + " Showing " + events.length +
         (events.length === 1 ? " event" : " events") +
-        (workshops.length ? " (" + workshops.length + " workshops, " + free.length + " free)." :
+        (workshops.length ? " (" + workshops.length + " free workshops, " + free.length + " free total)." :
           (free.length ? " (" + free.length + " free)." : "."));
     } else {
       fillGrid("workshops-grid", []);
@@ -511,9 +513,9 @@
     raw.forEach(function (ev) {
       if (!ev || !ev.title || !ev.date) return;
       if (ev.event_status === "cancelled") return;
-      var tags = contentTags(ev);
-      if (!matchesLane(tags, state.view)) return;
-      adapted.push(adaptScoredEvent(ev, state.view));
+      var card = adaptScoredEvent(ev, state.view);
+      if (!matchesLane(card.tags, state.view, isFree(card))) return;
+      adapted.push(card);
     });
     state.allEvents = adapted;
 
