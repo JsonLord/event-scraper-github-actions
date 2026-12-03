@@ -156,3 +156,118 @@ def test_raus_html_parses_span_h5_and_14_day_window():
     assert events[0]["date"] == "2026-12-14"
     assert events[0]["time"] == "20:00"
     assert events[0]["venue"] == "Silent Green"
+
+
+def test_berlin_buehnen_adapter_accepts_en_schedule_paths():
+    html = """
+    <hylo-router-link class="event-list-item"
+      href="/en/schedule/opening-tanznacht-forum-2026/events/380061/">
+      <time datetime="2026-12-04 18:00"></time>
+      <h3>Opening: Tanznacht Forum 2026</h3>
+      <div slot="end">
+        <h4>Tanzfabrik Berlin STAGE</h4>
+        <h3>Opening: Tanznacht Forum 2026</h3>
+      </div>
+    </hylo-router-link>
+    """
+    rows = official_programme_cards(
+        html, "https://www.berlin-buehnen.de/en/schedule?date=2026-12-04&starttime=18:00"
+    )
+    assert rows is not None and len(rows) == 1
+    assert rows[0]["title"] == "Opening: Tanznacht Forum 2026"
+    assert rows[0]["date"] == "2026-12-04"
+    assert rows[0]["time"] == "18:00"
+    assert rows[0]["venue"] == "Tanzfabrik Berlin STAGE"
+    assert rows[0]["url"] == "https://www.berlin-buehnen.de/en/schedule/opening-tanznacht-forum-2026/events/380061/"
+
+
+def test_date_horizon_14_days_weekday_evening_and_weekend_full(monkeypatch):
+    from urllib.parse import parse_qs, urlsplit
+    from scripts import generic_event_scraper as scraper
+
+    assert scraper.MAX_HORIZON_DAYS == 14
+
+    calls = []
+
+    def fake_scrape(url):
+        calls.append(url)
+        q = parse_qs(urlsplit(url).query)
+        day = q["date"][0]
+        is_evening = q.get("starttime") == ["18:00"]
+        if is_evening:
+            return [
+                {
+                    "title": f"Evening Show {day}",
+                    "date": day,
+                    "time": "19:30",
+                    "price": None,
+                    "category": "",
+                    "description": "",
+                    "url": f"https://www.berlin-buehnen.de/en/schedule/evening-{day}/events/1/",
+                    "venue": "Berliner Ensemble",
+                    "source_url": url,
+                },
+                {
+                    "title": f"Shared 18:00 Show {day}",
+                    "date": day,
+                    "time": "18:00",
+                    "price": None,
+                    "category": "",
+                    "description": "",
+                    "url": f"https://www.berlin-buehnen.de/en/schedule/shared-{day}/events/2/",
+                    "venue": "Volksbühne",
+                    "source_url": url,
+                },
+            ]
+        return [
+            {
+                "title": f"Matinee {day}",
+                "date": day,
+                "time": "14:00",
+                "price": None,
+                "category": "",
+                "description": "",
+                "url": f"https://www.berlin-buehnen.de/en/schedule/matinee-{day}/events/3/",
+                "venue": "Schaubühne",
+                "source_url": url,
+            },
+            {
+                "title": f"Shared 18:00 Show {day}",
+                "date": day,
+                "time": "18:00",
+                "price": None,
+                "category": "",
+                "description": "",
+                "url": f"https://www.berlin-buehnen.de/en/schedule/shared-{day}/events/2/",
+                "venue": "Volksbühne",
+                "source_url": url,
+            },
+        ]
+
+    monkeypatch.setattr(scraper, "scrape", fake_scrape)
+    # 2026-12-03 is a Thursday; 14-day horizon spans Dec 3 .. Dec 17 (15 dates):
+    # Weekends in range: Dec 5 (Sat), Dec 6 (Sun), Dec 12 (Sat), Dec 13 (Sun) -> 4 weekend days
+    # Weekdays in range: 11 weekdays -> 11*1 + 4*2 = 19 fetches total.
+    events = scraper.scrape_date_horizon(
+        "https://www.berlin-buehnen.de/en/schedule",
+        days=14,
+        start_day=date(2026, 12, 3),
+        weekday_evening_param="starttime=18:00",
+    )
+
+    assert len(calls) == 19
+    by_day = {}
+    for u in calls:
+        q = parse_qs(urlsplit(u).query)
+        by_day.setdefault(q["date"][0], []).append(q.get("starttime", [None])[0])
+
+    assert len(by_day) == 15
+    for day_str, starttimes in by_day.items():
+        if date.fromisoformat(day_str).weekday() >= 5:
+            assert starttimes == [None, "18:00"], f"Weekend {day_str} should fetch full + evening"
+        else:
+            assert starttimes == ["18:00"], f"Weekday {day_str} should fetch evening only"
+
+    # 11 weekdays * 2 evening events + 4 weekends * 3 unique events (shared 18:00 deduped) = 34
+    assert len(events) == 34
+    assert {e["source_url"] for e in events} == {"https://www.berlin-buehnen.de/en/schedule"}

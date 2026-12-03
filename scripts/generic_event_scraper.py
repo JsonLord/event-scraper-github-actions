@@ -1300,10 +1300,19 @@ DATE_PARAM_FORMATS = (
 # that already expresses a range does not need a per-day horizon anyway.
 RANGE_PARAMS = ("start_date", "end_date", "from", "to", "bis", "von")
 
-# A week is the scrape window, and the reference implementation caps its own
-# horizon at 7 days too. Beyond that the extra requests buy nothing the
-# window would keep.
-MAX_HORIZON_DAYS = 7
+# Two-week scraping horizon matching the weekly workflow's 14-day window.
+MAX_HORIZON_DAYS = 14
+
+
+def _with_query_param(url: str, param: str) -> str:
+    """Return ``url`` with an extra ``key=value`` query parameter applied."""
+    if not param or "=" not in param:
+        return url
+    key, value = param.split("=", 1)
+    parsed = urlparse(url)
+    query = dict(parse_qsl(parsed.query, keep_blank_values=True))
+    query[key.strip()] = value.strip()
+    return urlunparse(parsed._replace(query=urlencode(query)))
 
 
 def build_date_url(base_url: str, target: date) -> str:
@@ -1329,36 +1338,52 @@ def build_date_url(base_url: str, target: date) -> str:
     return urlunparse(parsed._replace(query=urlencode(query)))
 
 
-def scrape_date_horizon(url: str, days: int, start_day: Optional[date] = None) -> List[Dict[str, Any]]:
+def scrape_date_horizon(
+    url: str,
+    days: int,
+    start_day: Optional[date] = None,
+    weekday_evening_param: Optional[str] = None,
+) -> List[Dict[str, Any]]:
     """Crawl a schedule one day at a time and merge the days.
 
     Sites that render a single day per request hide most of their programme
     from a one-shot fetch. berlin-buehnen.de is the case this was ported for:
-    measured on a hosted runner, its undated listing yields 32 events while
-    the same URL with ``?date=`` four days out yields 36 - a different page
-    with different rows, not a superset.
+    each day's HTML response caps at 24 chronological cards (09:00-18:00),
+    pushing evening performances behind a client-side "Show more" button.
+
+    When ``weekday_evening_param`` (e.g. ``"starttime=18:00"``) is supplied:
+      - Weekdays (Mon-Fri): fetch only the evening-filtered schedule (skipping
+        daytime school/kids matinees).
+      - Weekends (Sat-Sun): fetch BOTH the full-day schedule and the
+        evening-filtered schedule and merge/deduplicate them.
 
     Each day goes through the ordinary scrape(), so it inherits the whole
-    tier chain and all six extractors. There is no model in this path: the
-    reference implementation used an LLM to reassemble events from markdown
-    fragments, which is unnecessary when the HTML is parsed directly.
+    tier chain and all six extractors.
     """
     days = max(0, min(days, MAX_HORIZON_DAYS))
     today = start_day or date.today()
     batches, seen_urls = [], set()
 
     for offset in range(days + 1):
-        day_url = build_date_url(url, today + timedelta(days=offset))
-        if day_url in seen_urls:
-            continue
-        seen_urls.add(day_url)
-        try:
-            found = scrape(day_url)
-        except Exception as e:  # noqa: BLE001 - one bad day must not lose the rest
-            logger.warning(f"Date horizon: day +{offset} failed ({e})")
-            continue
-        logger.info(f"Date horizon: day +{offset} ({day_url}) -> {len(found)} candidates")
-        batches.append(found)
+        target = today + timedelta(days=offset)
+        base_day_url = build_date_url(url, target)
+        if weekday_evening_param:
+            evening_url = _with_query_param(base_day_url, weekday_evening_param)
+            day_urls = [base_day_url, evening_url] if target.weekday() >= 5 else [evening_url]
+        else:
+            day_urls = [base_day_url]
+
+        for day_url in day_urls:
+            if day_url in seen_urls:
+                continue
+            seen_urls.add(day_url)
+            try:
+                found = scrape(day_url)
+            except Exception as e:  # noqa: BLE001 - one bad day must not lose the rest
+                logger.warning(f"Date horizon: day +{offset} ({day_url}) failed ({e})")
+                continue
+            logger.info(f"Date horizon: day +{offset} ({day_url}) -> {len(found)} candidates")
+            batches.append(found)
 
     # Merge FIRST, normalise after. _merge keys on (url, title), so rewriting
     # the dated URLs to the base before merging collapses the same show on
@@ -1379,7 +1404,7 @@ def scrape_date_horizon(url: str, days: int, start_day: Optional[date] = None) -
             event["url"] = url
         event["source_url"] = url
 
-    logger.info(f"Date horizon: {len(merged)} candidates across {len(batches)} day(s)")
+    logger.info(f"Date horizon: {len(merged)} candidates across {len(batches)} fetch(es)")
     return merged
 
 
@@ -1449,6 +1474,11 @@ def main():
              "appending one to a site that ignores it multiplies requests for "
              "nothing.")
     parser.add_argument(
+        "--weekday-evening-param", default="",
+        help="Optional query parameter (e.g. 'starttime=18:00') used with "
+             "--date-horizon: weekdays fetch only the evening-filtered URL, "
+             "while weekends fetch both full-day and evening-filtered URLs.")
+    parser.add_argument(
         "--price-enrich-limit", type=int, default=MAX_PRICE_ENRICH_FETCHES,
         help="Max per-event detail-page fetches for events with no listed price "
              f"(default {MAX_PRICE_ENRICH_FETCHES}; 0 disables)",
@@ -1497,8 +1527,15 @@ def main():
                         raus_diagnostics = None
                         firecrawl_snapshot = fc_html
         else:
-            events = (scrape_date_horizon(args.url, args.date_days)
-                      if args.date_horizon else scrape(args.url))
+            events = (
+                scrape_date_horizon(
+                    args.url,
+                    args.date_days,
+                    weekday_evening_param=args.weekday_evening_param or None,
+                )
+                if args.date_horizon
+                else scrape(args.url)
+            )
     except Exception as e:
         logger.error(f"Scraping failed: {e}")
         events = []

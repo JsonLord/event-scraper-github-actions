@@ -99,7 +99,7 @@ def berlin_buehnen_cards(soup, source_url):
         if (parsed.scheme!='https' or parsed.username or parsed.password or
             parsed.netloc not in ('www.berlin-buehnen.de','berlin-buehnen.de') or
             parsed.query or parsed.fragment or
-            not re.fullmatch(r'/de/spielplan/[^/]+/events/\d+/',parsed.path)):
+            not re.fullmatch(r'/(?:de/spielplan|en/schedule)/[^/]+/events/\d+/',parsed.path)):
             continue
         titles={clean_text(h.get_text(' ',strip=True)) for h in card.select('h3')}
         stamps={t['datetime'].strip() for t in card.select('time[datetime]')}
