@@ -443,3 +443,48 @@ def test_a_title_that_merely_starts_like_a_divider_survives():
                   "Doppelgaenger", "Donnerwetter", "Saturnalia", "Marathon",
                   "August Blues", "December Sessions"):
         assert not looks_synthetic_title(title), title
+
+
+def test_dedupe_merges_production_page_and_ticket_shop_rows():
+    events = [
+        {"title": "Die Holländerinnen", "date": "2026-12-09", "time": "19:30", "venue": "",
+         "url": "https://www.deutschestheater.de/p/h", "has_detail_link": True,
+         "source_url": "https://www.deutschestheater.de/programm/spielplan"},
+        {"title": "Die Holländerinnen", "date": "2026-12-09", "time": "20:00", "venue": "",
+         "url": "https://ticket.deutschestheater.de/shop?event=1", "has_detail_link": True,
+         "source_url": "https://www.deutschestheater.de/programm/spielplan"},
+    ]
+    merged = dedupe_events(events)
+    assert len(merged) == 1
+    assert merged[0]["time"] == "20:00"  # performance start, not the introduction
+
+
+def test_dedupe_treats_midnight_as_unknown_time():
+    events = [
+        {"title": "Führung", "date": "2026-12-05", "time": "00:00", "venue": "", "url": "u1"},
+        {"title": "Führung", "date": "2026-12-05", "time": "16:00", "venue": "", "url": "u2"},
+    ]
+    merged = dedupe_events(events)
+    assert [e["time"] for e in merged] == ["16:00"]
+
+
+def test_dedupe_keeps_distinct_showtimes():
+    events = [
+        {"title": "Little Lord", "date": "2026-12-05", "time": "15:00", "venue": "BlueMax", "url": "u1"},
+        {"title": "Little Lord", "date": "2026-12-05", "time": "19:30", "venue": "BlueMax", "url": "u2"},
+    ]
+    assert len(dedupe_events(events)) == 2
+
+
+def test_dedupe_keeps_same_time_at_different_venues():
+    events = [
+        {"title": "Konzert", "date": "2026-12-05", "time": "20:00", "venue": "A", "url": "u1"},
+        {"title": "Konzert", "date": "2026-12-05", "time": "20:15", "venue": "B", "url": "u2"},
+    ]
+    assert len(dedupe_events(events)) == 2
+
+
+def test_single_venue_source_supplies_default_venue():
+    from scripts.event_utils import default_venue_for_source
+    assert default_venue_for_source("https://www.staatsoper-berlin.de/") == "Staatsoper Unter den Linden"
+    assert default_venue_for_source("https://www.berlin-buehnen.de/en/schedule") == ""
