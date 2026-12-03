@@ -371,7 +371,7 @@ jobs:
           # Plain GET first; Firecrawl only for pages that refuse it, paced
           # inside the resolver and capped here. Set the first value to 0 to
           # switch the whole step off.
-          PRICE_RESOLVE_MAX_FETCHES: "150"
+          PRICE_RESOLVE_MAX_FETCHES: "500"
           PRICE_RESOLVE_MAX_FIRECRAWL: "40"
           FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
         run: |
