@@ -364,15 +364,16 @@ def event_stream(primary: List[str], secondary: List[str]) -> str:
 
     A title match wins over a description-only one, so a dance class whose
     blurb happens to say "workout" stays in the main table rather than being
-    filed under sport.
+    filed under sport. Participating workshops (weight 15) likewise stay on the
+    main page rather than being split off into sport or networking.
     """
     if "sport" in primary:
-        # A dance event that also mentions sport is dancing first: dancing is
-        # the strongest stated preference, sport is a separate interest.
-        if "dancing" in primary:
+        if "dancing" in primary or "participating workshops" in primary:
             return "main"
         return "sport"
     if "entrepreneurial events" in primary:
+        if "participating workshops" in primary:
+            return "main"
         return "network"
     if "sport" in secondary and not primary:
         return "sport"

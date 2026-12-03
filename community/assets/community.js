@@ -107,16 +107,14 @@
       return hasTag(tags, "guided tours");
     }
     // Default "community" view: participating workshops, culture, general.
-    // Keep dedicated theater plays and guided tours on their own subpages
-    // unless participating workshops is the primary tag.
-    var inCommunity = (
-      hasTag(tags, "participating workshops") ||
-      hasTag(tags, "culture") ||
-      hasTag(tags, "general")
-    );
+    // Participating workshops always appear on the main community page;
+    // non-workshop theater plays and guided tours stay on their own subpages.
+    if (hasTag(tags, "participating workshops")) {
+      return true;
+    }
+    var inCommunity = hasTag(tags, "culture") || hasTag(tags, "general");
     if (!inCommunity) return false;
-    if ((hasTag(tags, "theater") || hasTag(tags, "guided tours")) &&
-        tags[0] !== "participating workshops") {
+    if (hasTag(tags, "theater") || hasTag(tags, "guided tours")) {
       return false;
     }
     return true;
@@ -426,7 +424,15 @@
       (groups[label] = groups[label] || []).push(event);
     });
 
+    var PRIORITY = {
+      "Participating workshops": 1,
+      "Culture": 2,
+      "General": 3
+    };
     var labels = Object.keys(groups).sort(function (a, b) {
+      var pa = PRIORITY[a] || 99;
+      var pb = PRIORITY[b] || 99;
+      if (pa !== pb) return pa - pb;
       if (groups[b].length !== groups[a].length) return groups[b].length - groups[a].length;
       return a.localeCompare(b);
     });
@@ -464,7 +470,11 @@
     document.getElementById("week-range").textContent =
       rangeDates.length ? fmtRange(rangeDates[0], rangeDates[rangeDates.length - 1]) : "";
 
+    var workshops = state.view === "community"
+      ? events.filter(function (e) { return hasTag(e.tags || [], "participating workshops"); })
+      : [];
     var free = events.filter(isFree);
+    fillGrid("workshops-grid", workshops);
     fillGrid("free-grid", free);
     fillGrid("selection-grid", events);
     fillGrid("affordable-grid", events.filter(function (e) { return !isFree(e); }));
@@ -475,8 +485,10 @@
       document.getElementById("week-sub").textContent =
         meta.sub + " Showing " + events.length +
         (events.length === 1 ? " event" : " events") +
-        (free.length ? " (" + free.length + " free)." : ".");
+        (workshops.length ? " (" + workshops.length + " workshops, " + free.length + " free)." :
+          (free.length ? " (" + free.length + " free)." : "."));
     } else {
+      fillGrid("workshops-grid", []);
       fillGrid("free-grid", []);
       fillGrid("selection-grid", []);
       fillGrid("affordable-grid", []);
