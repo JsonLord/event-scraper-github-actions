@@ -48,6 +48,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from scripts.firecrawl_client import fetch_firecrawl_html  # noqa: E402
 from event_utils import (  # noqa: E402
     DATE_DE_RE,
     DATE_ISO_RE,
@@ -901,12 +902,78 @@ WORDPRESS_EVENT_ENDPOINTS = (
 )
 
 
-def _from_eventon(records: List[Dict[str, Any]], source_url: str) -> List[Dict[str, Any]]:
+def _resolve_berlin_event_type_ids(origin: str) -> List[int]:
+    """Resolve WordPress EventON ``event_type`` term IDs tagged for Berlin."""
+    body = fetch_plain(
+        origin + "/wp-json/wp/v2/event_type?search=berlin&per_page=50",
+        timeout=20,
+        retries=1,
+        quiet=True,
+    )
+    if not body:
+        return []
+    try:
+        terms = json.loads(body)
+    except (json.JSONDecodeError, TypeError):
+        return []
+    if not isinstance(terms, list):
+        return []
+    ids = []
+    for term in terms:
+        if not isinstance(term, dict):
+            continue
+        term_id = term.get("id")
+        slug = str(term.get("slug") or "").lower()
+        name = str(term.get("name") or "").lower()
+        if isinstance(term_id, int) and ("berlin" in slug or "berlin" in name):
+            ids.append(term_id)
+    return sorted(set(ids))
+
+
+def _from_eventon(
+    records: List[Dict[str, Any]],
+    source_url: str,
+    berlin_only: bool = False,
+    berlin_type_ids: Optional[List[int]] = None,
+) -> List[Dict[str, Any]]:
+    berlin_id_set = set(berlin_type_ids or [])
     events = []
     for record in records:
         if not isinstance(record, dict):
             continue
         meta = record.get("meta") or {}
+
+        embedded_terms = [
+            t
+            for grp in (record.get("_embedded") or {}).get("wp:term", []) or []
+            if isinstance(grp, list)
+            for t in grp
+            if isinstance(t, dict)
+        ]
+        location_terms = [
+            clean_text(t.get("name") or "")
+            for t in embedded_terms
+            if t.get("taxonomy") == "event_location" and clean_text(t.get("name") or "")
+        ]
+        type_terms = [t for t in embedded_terms if t.get("taxonomy") == "event_type"]
+
+        if berlin_only:
+            city = str(meta.get("_evcal_location_city") or "").strip().lower()
+            if city and "berlin" not in city:
+                continue
+            if type_terms:
+                has_berlin_term = any(
+                    "berlin" in str(t.get("slug") or "").lower()
+                    or "berlin" in str(t.get("name") or "").lower()
+                    for t in type_terms
+                )
+                if not has_berlin_term:
+                    continue
+            elif berlin_id_set:
+                rec_types = set(record.get("event_type") or [])
+                if not (rec_types & berlin_id_set):
+                    continue
+
         start = meta.get("evcal_srow") or record.get("date")
         iso, start_time = "", ""
         try:
@@ -918,6 +985,9 @@ def _from_eventon(records: List[Dict[str, Any]], source_url: str) -> List[Dict[s
         title = (record.get("title") or {}).get("rendered") or ""
         body = BeautifulSoup((record.get("content") or {}).get("rendered") or "", "lxml")
         description = body.get_text(" ", strip=True)
+        venue_name = clean_text(meta.get("_evcal_location_name") or "") or (
+            location_terms[0] if location_terms else ""
+        )
         events.append({
             "title": clean_text(title, max_length=200),
             "date": iso,
@@ -926,7 +996,7 @@ def _from_eventon(records: List[Dict[str, Any]], source_url: str) -> List[Dict[s
             "category": "",
             "description": clean_text(description, max_length=400),
             "url": clean_url(record.get("link") or source_url),
-            "venue": clean_text(meta.get("_evcal_location_name") or ""),
+            "venue": venue_name,
             "source_url": source_url,
         })
     return events
@@ -962,9 +1032,21 @@ def fetch_wordpress_events(url: str) -> List[Dict[str, Any]]:
     if not parsed.scheme or not parsed.netloc:
         return []
     origin = f"{parsed.scheme}://{parsed.netloc}"
+    berlin_only = "berlin" in url.lower() or "theclubmap" in parsed.netloc.lower()
 
     for endpoint in WORDPRESS_EVENT_ENDPOINTS:
-        body = fetch_plain(origin + endpoint, timeout=25, retries=1, quiet=True)
+        request_endpoint = endpoint
+        berlin_type_ids: List[int] = []
+        if "ajde_events" in endpoint:
+            request_endpoint += "&_embed=wp:term"
+            if berlin_only:
+                berlin_type_ids = _resolve_berlin_event_type_ids(origin)
+                if berlin_type_ids:
+                    request_endpoint += "&event_type=" + ",".join(
+                        str(tid) for tid in berlin_type_ids
+                    )
+
+        body = fetch_plain(origin + request_endpoint, timeout=25, retries=1, quiet=True)
         if not body:
             continue
         try:
@@ -972,14 +1054,19 @@ def fetch_wordpress_events(url: str) -> List[Dict[str, Any]]:
         except (json.JSONDecodeError, TypeError):
             continue
         if isinstance(payload, list):
-            events = _from_eventon(payload, url)
+            events = _from_eventon(
+                payload,
+                url,
+                berlin_only=berlin_only,
+                berlin_type_ids=berlin_type_ids,
+            )
         elif isinstance(payload, dict):
             events = _from_tribe(payload, url)
         else:
             continue
         events = [e for e in events if e.get("title") and e.get("date")]
         if events:
-            logger.info(f"WordPress REST ({endpoint}) returned {len(events)} events")
+            logger.info(f"WordPress REST ({request_endpoint}) returned {len(events)} events")
             return events
     return []
 
@@ -1299,10 +1386,19 @@ DATE_PARAM_FORMATS = (
 # that already expresses a range does not need a per-day horizon anyway.
 RANGE_PARAMS = ("start_date", "end_date", "from", "to", "bis", "von")
 
-# A week is the scrape window, and the reference implementation caps its own
-# horizon at 7 days too. Beyond that the extra requests buy nothing the
-# window would keep.
-MAX_HORIZON_DAYS = 7
+# Two-week scraping horizon matching the weekly workflow's 14-day window.
+MAX_HORIZON_DAYS = 14
+
+
+def _with_query_param(url: str, param: str) -> str:
+    """Return ``url`` with an extra ``key=value`` query parameter applied."""
+    if not param or "=" not in param:
+        return url
+    key, value = param.split("=", 1)
+    parsed = urlparse(url)
+    query = dict(parse_qsl(parsed.query, keep_blank_values=True))
+    query[key.strip()] = value.strip()
+    return urlunparse(parsed._replace(query=urlencode(query)))
 
 
 def build_date_url(base_url: str, target: date) -> str:
@@ -1328,36 +1424,52 @@ def build_date_url(base_url: str, target: date) -> str:
     return urlunparse(parsed._replace(query=urlencode(query)))
 
 
-def scrape_date_horizon(url: str, days: int, start_day: Optional[date] = None) -> List[Dict[str, Any]]:
+def scrape_date_horizon(
+    url: str,
+    days: int,
+    start_day: Optional[date] = None,
+    weekday_evening_param: Optional[str] = None,
+) -> List[Dict[str, Any]]:
     """Crawl a schedule one day at a time and merge the days.
 
     Sites that render a single day per request hide most of their programme
     from a one-shot fetch. berlin-buehnen.de is the case this was ported for:
-    measured on a hosted runner, its undated listing yields 32 events while
-    the same URL with ``?date=`` four days out yields 36 - a different page
-    with different rows, not a superset.
+    each day's HTML response caps at 24 chronological cards (09:00-18:00),
+    pushing evening performances behind a client-side "Show more" button.
+
+    When ``weekday_evening_param`` (e.g. ``"starttime=18:00"``) is supplied:
+      - Weekdays (Mon-Fri): fetch only the evening-filtered schedule (skipping
+        daytime school/kids matinees).
+      - Weekends (Sat-Sun): fetch BOTH the full-day schedule and the
+        evening-filtered schedule and merge/deduplicate them.
 
     Each day goes through the ordinary scrape(), so it inherits the whole
-    tier chain and all six extractors. There is no model in this path: the
-    reference implementation used an LLM to reassemble events from markdown
-    fragments, which is unnecessary when the HTML is parsed directly.
+    tier chain and all six extractors.
     """
     days = max(0, min(days, MAX_HORIZON_DAYS))
     today = start_day or date.today()
     batches, seen_urls = [], set()
 
     for offset in range(days + 1):
-        day_url = build_date_url(url, today + timedelta(days=offset))
-        if day_url in seen_urls:
-            continue
-        seen_urls.add(day_url)
-        try:
-            found = scrape(day_url)
-        except Exception as e:  # noqa: BLE001 - one bad day must not lose the rest
-            logger.warning(f"Date horizon: day +{offset} failed ({e})")
-            continue
-        logger.info(f"Date horizon: day +{offset} ({day_url}) -> {len(found)} candidates")
-        batches.append(found)
+        target = today + timedelta(days=offset)
+        base_day_url = build_date_url(url, target)
+        if weekday_evening_param:
+            evening_url = _with_query_param(base_day_url, weekday_evening_param)
+            day_urls = [base_day_url, evening_url] if target.weekday() >= 5 else [evening_url]
+        else:
+            day_urls = [base_day_url]
+
+        for day_url in day_urls:
+            if day_url in seen_urls:
+                continue
+            seen_urls.add(day_url)
+            try:
+                found = scrape(day_url)
+            except Exception as e:  # noqa: BLE001 - one bad day must not lose the rest
+                logger.warning(f"Date horizon: day +{offset} ({day_url}) failed ({e})")
+                continue
+            logger.info(f"Date horizon: day +{offset} ({day_url}) -> {len(found)} candidates")
+            batches.append(found)
 
     # Merge FIRST, normalise after. _merge keys on (url, title), so rewriting
     # the dated URLs to the base before merging collapses the same show on
@@ -1378,7 +1490,7 @@ def scrape_date_horizon(url: str, days: int, start_day: Optional[date] = None) -
             event["url"] = url
         event["source_url"] = url
 
-    logger.info(f"Date horizon: {len(merged)} candidates across {len(batches)} day(s)")
+    logger.info(f"Date horizon: {len(merged)} candidates across {len(batches)} fetch(es)")
     return merged
 
 
@@ -1408,31 +1520,23 @@ def scrape(url: str) -> List[Dict[str, Any]]:
     else:
         logger.info("Plain GET returned a bot challenge or failed; escalating")
 
-    # Jina before CloakBrowser, on measurement rather than taste. Probe run
-    # 34825099038 on a hosted runner: venturecafeberlin.org refused the
-    # runner that day (169 bytes) and CloakBrowser got its challenge page
-    # (11.8k, 0 events), while this tier came back with the real page and the
-    # event. Across the probe set it kept 33 events to CloakBrowser's 32,
-    # won two sites to CloakBrowser's none, and took 0.5-1.7s per site
-    # against 5-24s. Note the same site answered the *previous* runner
-    # normally - the block is intermittent, which is precisely what makes a
-    # second route worth having rather than a nice-to-have.
+    # Firecrawl first on escalation: handles Cloudflare/Bunny Shield edge
+    # challenges and JS-rendered listings (Rausgegangen, Eventbrite, Berlin
+    # Bühnen) cleanly over REST without brittle local browser binaries.
+    via_firecrawl = fetch_firecrawl_html(url)
+    if via_firecrawl and not is_bot_challenge(via_firecrawl):
+        events = scrape_document(via_firecrawl, url, "Firecrawl HTML")
+        if events:
+            logger.info(f"Found {len(events)} candidate events via the Firecrawl tier")
+            return events
+
+    # Secondary fallback when FIRECRAWL_API_KEY is unset, out of quota, or
+    # Firecrawl returns no usable events.
     via_jina = fetch_jina_html(url)
     if via_jina and not is_bot_challenge(via_jina):
         events = scrape_document(via_jina, url, "Jina Reader HTML")
         if events:
             logger.info(f"Found {len(events)} candidate events via the Jina Reader tier")
-            return events
-
-    # Last resort, and the only one that needs no third party. It has not
-    # uniquely rescued a single site in any probe run so far, but it is what
-    # remains if the Jina key is missing, out of quota, or the service is
-    # down, so it stays.
-    rendered = render_with_cloakbrowser(url)
-    if rendered:
-        events = scrape_document(rendered, url, "rendered DOM")
-        if events:
-            logger.info(f"Found {len(events)} candidate events from the rendered DOM")
             return events
 
     logger.warning(f"No events could be extracted from {url}")
@@ -1456,6 +1560,11 @@ def main():
              "appending one to a site that ignores it multiplies requests for "
              "nothing.")
     parser.add_argument(
+        "--weekday-evening-param", default="",
+        help="Optional query parameter (e.g. 'starttime=18:00') used with "
+             "--date-horizon: weekdays fetch only the evening-filtered URL, "
+             "while weekends fetch both full-day and evening-filtered URLs.")
+    parser.add_argument(
         "--price-enrich-limit", type=int, default=MAX_PRICE_ENRICH_FETCHES,
         help="Max per-event detail-page fetches for events with no listed price "
              f"(default {MAX_PRICE_ENRICH_FETCHES}; 0 disables)",
@@ -1478,24 +1587,41 @@ def main():
 
     args = parser.parse_args()
 
-    from scripts.raus_html import is_listing, is_raus_record, direct_pipeline, direct_http, publication_gate, identity, sort_key
+    from scripts.raus_html import is_listing, is_raus_record, direct_pipeline, direct_http, parse_listing, publication_gate, identity, sort_key
     from datetime import timezone
     window_start, window_end = scrape_window(args.date_days)
     raus_diagnostics = None
     raus_http = None
+    firecrawl_snapshot = ""
     observed_now = datetime.now(timezone.utc)
     if is_listing(args.url):
         from scripts.raus_html import BERLIN
         window_start = observed_now.astimezone(BERLIN).date()
-        window_end = window_start + timedelta(days=max(0,min(args.date_days,7)))
+        window_end = window_start + timedelta(days=max(0, min(args.date_days, 14)))
     try:
         if is_listing(args.url):
             raus_http = direct_http()
             events, raus_diagnostics = direct_pipeline(args.url, observed_now, window_start,
                 window_end, http=raus_http, max_price=args.price_max)
+            if not events:
+                fc_html = fetch_firecrawl_html(args.url)
+                if fc_html and not is_bot_challenge(fc_html):
+                    fc_events = _attach_listing_images(parse_listing(fc_html, args.url), fc_html, args.url)
+                    if fc_events:
+                        logger.info(f"Firecrawl rescued {len(fc_events)} candidate events for Rausgegangen")
+                        events = fc_events
+                        raus_diagnostics = None
+                        firecrawl_snapshot = fc_html
         else:
-            events = (scrape_date_horizon(args.url, args.date_days)
-                      if args.date_horizon else scrape(args.url))
+            events = (
+                scrape_date_horizon(
+                    args.url,
+                    args.date_days,
+                    weekday_evening_param=args.weekday_evening_param or None,
+                )
+                if args.date_horizon
+                else scrape(args.url)
+            )
     except Exception as e:
         logger.error(f"Scraping failed: {e}")
         events = []
@@ -1547,8 +1673,9 @@ def main():
     if args.save_html:
         html_output = args.html_output or "data/html/generic.html"
         os.makedirs(os.path.dirname(html_output), exist_ok=True)
-        snapshot = (raus_http.documents.get(args.url, ('',''))[1] if raus_http is not None
-                    else fetch_plain(args.url) or "")
+        snapshot = (firecrawl_snapshot
+                    or (raus_http.documents.get(args.url, ('',''))[1] if raus_http is not None
+                        else fetch_plain(args.url) or ""))
         with open(html_output, "w", encoding="utf-8") as f:
             f.write(snapshot)
 

@@ -182,9 +182,58 @@
     color: var(--muted);
     font-size: 12.5px;
   }
+  .site-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 18px;
+    padding: 11px clamp(16px, 4vw, 40px);
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+  }
+  .site-brand {
+    font-weight: 800;
+    font-size: 14.5px;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .site-nav a {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .site-nav a:hover { background: var(--chip-bg); color: var(--text); }
+  .site-nav a[aria-current="page"] {
+    background: var(--accent);
+    color: var(--accent-contrast);
+    border-color: var(--accent);
+  }
 </style>
 </head>
 <body>
+<div class="site-topbar">
+  <a class="site-brand" href="./">Berlin Events</a>
+  <nav class="site-nav" aria-label="Event pages">
+    <a href="community/">Community</a>
+    <a href="theater/">Theater</a>
+    <a href="music/">Music &amp; Dance</a>
+    <a href="tours/">Guided Tours</a>
+    <a href="./" aria-current="page">Full Table</a>
+  </nav>
+</div>
 <header>
   <h1>Berlin Events - Next Week</h1>
   <div class="sub" id="subtitle">Loading events…</div>
@@ -193,6 +242,13 @@
 <div class="controls">
   <input type="search" id="search" placeholder="Search title, venue, category, description…">
   <label class="toggle"><input type="checkbox" id="freeOnly"> Free only</label>
+  <label class="toggle">Availability
+    <select id="availability">
+      <option value="hide" selected>Hide sold out</option>
+      <option value="all">Show all</option>
+      <option value="only">Sold out only</option>
+    </select>
+  </label>
   <button id="exportBtn" class="primary" disabled>Add selected to calendar (.ics)</button>
 </div>
 
@@ -213,7 +269,7 @@
 
 <script>
 (function () {
-  var state = { events: [], sortKey: "date", sortDir: "asc", search: "", freeOnly: false, selected: new Set() };
+  var state = { events: [], sortKey: "date", sortDir: "asc", search: "", freeOnly: false, availability: "hide", selected: new Set() };
 
   function fmtDateTime(ev) {
     var d = ev.date || "";
@@ -244,9 +300,19 @@
     return (ev[key] || "").toString().toLowerCase();
   }
 
+  var SOLD_OUT_RE = /ausverkauft|sold[\s-]*out|ausgebucht|fully booked|no tickets? left/i;
+
+  // The scorer sets ticket_status from offers and listing text; the text check
+  // also catches rows scraped before that field existed.
+  function isSoldOut(ev) {
+    if (ev.ticket_status === "sold_out") return true;
+    if (ev.ticket_status === "available") return false;
+    return SOLD_OUT_RE.test([ev.description, ev.price_label].join(" "));
+  }
+
   function matchesSearch(ev, q) {
     if (!q) return true;
-    var hay = [ev.title, ev.venue, ev.description, ev.category, ev.price_label]
+    var hay = [ev.title, ev.venue, ev.description, ev.category, ev.price_label, isSoldOut(ev) ? "sold out ausverkauft" : ""]
       .concat(ev.matched_categories || [], [sourceName(ev)])
       .join(" ")
       .toLowerCase();
@@ -342,6 +408,8 @@
 
   function passesFilters(ev) {
     if (state.freeOnly && ev.price !== 0) return false;
+    if (state.availability === "hide" && isSoldOut(ev)) return false;
+    if (state.availability === "only" && !isSoldOut(ev)) return false;
     return matchesSearch(ev, state.search);
   }
 
@@ -446,6 +514,13 @@
     var tdPrice = document.createElement("td");
     tdPrice.textContent = ev.price_label || (ev.price === 0 ? "Free" : (ev.price != null ? "€" + ev.price : "Check site"));
     if (ev.price == null) tdPrice.className = "muted";
+    if (isSoldOut(ev)) {
+      var badge = document.createElement("span");
+      badge.className = "chip";
+      badge.textContent = "Sold out";
+      tdPrice.appendChild(document.createTextNode(" "));
+      tdPrice.appendChild(badge);
+    }
     tr.appendChild(tdPrice);
 
     var tdSource = document.createElement("td");
@@ -616,6 +691,11 @@
 
   document.getElementById("freeOnly").addEventListener("change", function (e) {
     state.freeOnly = e.target.checked;
+    render();
+  });
+
+  document.getElementById("availability").addEventListener("change", function (e) {
+    state.availability = e.target.value;
     render();
   });
 

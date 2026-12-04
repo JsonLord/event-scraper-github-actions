@@ -1,9 +1,14 @@
-/* Community picks frontend.
+/* Community & category-lane frontend.
  *
- * Reads latest.json — the promoted, human-approved issue — and renders it.
- * It never fetches a candidate file: an unapproved event must not be reachable
- * from the page at all, so the "empty state" case is a real, expected state
- * rather than a bug. No event data is hardcoded here.
+ * Supports two data modes:
+ * 1. Scraper-backed category lanes (<body data-view="..." data-scored-url="../events_scored.json">):
+ *    - community: participating workshops, culture, general
+ *    - theater:   theater (including music & theater combinations)
+ *    - music:     music & dancing only (music alone, dancing alone, or music + dancing;
+ *                 any other tag combination such as music + theater is excluded)
+ *    - tours:     guided tours
+ * 2. Promoted editorial issue fallback (fetches latest.json when data-scored-url is absent).
+ *    It never fetches draft review files, and no event data is hardcoded here.
  *
  * Everything is built with createElement/textContent rather than innerHTML:
  * titles, descriptions and reasons all come from scraped pages, and a venue
@@ -14,8 +19,138 @@
 
   var DATA_URL = "latest.json";
   var FREE_STATUSES = { confirmed_free: true, donation_based: true };
+  var SOLD_OUT_RE = /ausverkauft|sold[\s-]*out|ausgebucht|fully booked|no tickets? left/i;
 
-  var state = { issue: null, events: [] };
+  var LANE_META = {
+    community: {
+      eyebrow: "Community · Workshops · Culture · General",
+      heading: "Community picks in Berlin",
+      sub: "Participating workshops, cultural exhibitions and general city gatherings."
+    },
+    theater: {
+      eyebrow: "Berlin Stage · Schauspiel · Musiktheater",
+      heading: "Theater in Berlin",
+      sub: "Plays, drama, kabarett and music-theater productions up to €20."
+    },
+    music: {
+      eyebrow: "Concerts · Club Nights · Dance",
+      heading: "Music & Dance in Berlin",
+      sub: "Pure music and dance listings — concerts, DJ sets, ballet and dance floors (excluding theater cross-overs)."
+    },
+    tours: {
+      eyebrow: "Walks · Architecture · Exhibitions",
+      heading: "Guided Tours in Berlin",
+      sub: "City walks, museum tours, backstage visits and Kiezspaziergänge."
+    }
+  };
+
+  var state = {
+    mode: "issue",
+    view: "community",
+    issue: null,
+    allEvents: [],
+    events: [],
+    search: "",
+    freeOnly: false,
+    availability: "hide"
+  };
+
+  // ------------------------------------------------------- tag & lane rules
+
+  function normalizeTag(raw) {
+    return String(raw || "").trim().toLowerCase();
+  }
+
+  // Extract content tags from a scored scraper event, ignoring location badges
+  // ("near Charlottenburg") and schema.org attendance-mode URLs.
+  function contentTags(rawEvent) {
+    var list = Array.isArray(rawEvent.matched_categories) ? rawEvent.matched_categories : [];
+    var cleaned = [];
+    list.forEach(function (item) {
+      var t = normalizeTag(item);
+      if (!t || t === "near charlottenburg" || t.indexOf("http") === 0) return;
+      if (cleaned.indexOf(t) === -1) cleaned.push(t);
+    });
+    if (!cleaned.length) {
+      var fallback = String(rawEvent.category || "general").trim();
+      if (!fallback || fallback.toLowerCase().indexOf("http") === 0) {
+        cleaned.push("general");
+      } else {
+        fallback.split(",").forEach(function (part) {
+          var t = normalizeTag(part);
+          if (t && t !== "near charlottenburg" && cleaned.indexOf(t) === -1) {
+            cleaned.push(t);
+          }
+        });
+      }
+    }
+    return cleaned.length ? cleaned : ["general"];
+  }
+
+  function hasTag(tags, target) {
+    return tags.indexOf(target) !== -1;
+  }
+
+  function matchesLane(tags, view, eventIsFree) {
+    if (!tags || !tags.length) return false;
+    if (view === "theater") {
+      return hasTag(tags, "theater");
+    }
+    if (view === "music") {
+      // Pure music and/or dancing tags only; any other tag (e.g. theater,
+      // musical, culture, participating workshops, guided tours) is excluded.
+      return tags.every(function (t) {
+        return t === "music" || t === "dancing";
+      });
+    }
+    if (view === "tours") {
+      return hasTag(tags, "guided tours");
+    }
+    // Default "community" view: free participating workshops, plus culture & general.
+    // Participating workshops on the community tab must be free; non-workshop
+    // theater plays and guided tours stay on their own subpages.
+    if (hasTag(tags, "participating workshops")) {
+      return Boolean(eventIsFree);
+    }
+    var inCommunity = hasTag(tags, "culture") || hasTag(tags, "general");
+    if (!inCommunity) return false;
+    if (hasTag(tags, "theater") || hasTag(tags, "guided tours")) {
+      return false;
+    }
+    return true;
+  }
+
+  function laneCategoryLabel(tags, view) {
+    if (view === "music") {
+      var hasM = hasTag(tags, "music");
+      var hasD = hasTag(tags, "dancing");
+      if (hasM && hasD) return "Music & dance";
+      if (hasD) return "Dance";
+      return "Music";
+    }
+    if (view === "theater") {
+      if (hasTag(tags, "music") || hasTag(tags, "musical")) return "Music & theater";
+      if (hasTag(tags, "dancing")) return "Dance & theater";
+      if (hasTag(tags, "culture")) return "Culture & theater";
+      return "Theater";
+    }
+    if (view === "tours") {
+      if (hasTag(tags, "culture")) return "Museum & exhibition tours";
+      if (hasTag(tags, "theater")) return "Backstage & theater tours";
+      return "Guided tours";
+    }
+    if (hasTag(tags, "participating workshops")) return "Participating workshops";
+    if (hasTag(tags, "culture")) return "Culture";
+    return "General";
+  }
+
+  if (typeof window !== "undefined") {
+    window.BerlinCommunityLanes = {
+      contentTags: contentTags,
+      matchesLane: matchesLane,
+      laneCategoryLabel: laneCategoryLabel
+    };
+  }
 
   // ---------------------------------------------------------------- utils
 
@@ -36,12 +171,6 @@
     return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
   }
 
-  function fmtDay(value) {
-    var d = parseIsoDate(value);
-    if (!d) return "Date to be confirmed";
-    return DAY_NAMES[d.getDay()] + ", " + d.getDate() + " " + MONTH_NAMES[d.getMonth()];
-  }
-
   function fmtShortDay(value) {
     var d = parseIsoDate(value);
     if (!d) return "";
@@ -53,7 +182,7 @@
     if (!a || !b) return "";
     var sameMonth = a.getMonth() === b.getMonth() && a.getFullYear() === b.getFullYear();
     var left = a.getDate() + ". " + (sameMonth ? "" : MONTH_NAMES[a.getMonth()] + " ");
-    return left + "- " + b.getDate() + ". " + MONTH_NAMES[b.getMonth()] + " " + b.getFullYear();
+    return left + "\u2013 " + b.getDate() + ". " + MONTH_NAMES[b.getMonth()] + " " + b.getFullYear();
   }
 
   function fmtTimestamp(value) {
@@ -69,12 +198,14 @@
   function priceClass(event) {
     if (event.price_status === "confirmed_free") return "is-free";
     if (event.price_status === "donation_based") return "is-donation";
+    if (event.price_status === "unknown") return "is-unknown";
     return "";
   }
 
   function priceBadgeClass(event) {
     if (event.price_status === "confirmed_free") return "badge badge-free";
     if (event.price_status === "donation_based") return "badge badge-donation";
+    if (event.price_status === "unknown") return "badge badge-unknown";
     return "badge badge-paid";
   }
 
@@ -82,9 +213,13 @@
     return FREE_STATUSES[event.price_status] === true && !event.price_eur;
   }
 
+  function isSoldOut(event) {
+    if (event.ticket_status === "sold_out" || event.sold_out === true) return true;
+    if (event.ticket_status === "available") return false;
+    return SOLD_OUT_RE.test([event.recommendation_reason, event.price_label].join(" "));
+  }
+
   function safeUrl(value) {
-    // Only http(s) links are rendered; anything else (javascript:, data:) is
-    // dropped rather than trusted, since the URL came from a scraped page.
     if (!value) return "";
     try {
       var parsed = new URL(String(value), window.location.href);
@@ -107,6 +242,40 @@
     return words.slice(0, 2).map(function (w) { return w.charAt(0); }).join("");
   }
 
+  function adaptScoredEvent(ev, view) {
+    var tags = contentTags(ev);
+    var near = Array.isArray(ev.matched_categories) &&
+      ev.matched_categories.some(function (c) { return normalizeTag(c) === "near charlottenburg"; });
+    var priceStatus = "confirmed_paid";
+    if (ev.price_status === "free" || ev.price_status_canonical === "confirmed_free" ||
+        ev.free_admission_confirmed || ev.price === 0) {
+      priceStatus = "confirmed_free";
+    } else if (ev.price_status_canonical === "donation_based" || ev.price_status === "donation_based") {
+      priceStatus = "donation_based";
+    } else if (ev.price === null || ev.price === undefined) {
+      priceStatus = "unknown";
+    }
+    var priceLabel = ev.price_label ||
+      (ev.price === 0 ? "Free" : (ev.price != null ? "€" + ev.price : "Check site"));
+    return {
+      title: ev.title,
+      date: ev.date,
+      time: ev.time || "",
+      venue: ev.venue || "",
+      district: near ? "Near Charlottenburg" : (ev.district || ""),
+      event_url: ev.url || ev.event_url || "",
+      official_source_url: ev.source_url || ev.official_source_url || ev.url || "",
+      image_url: ev.image_url || "",
+      recommendation_reason: ev.description || ev.recommendation_reason || "",
+      price_eur: typeof ev.price === "number" ? ev.price : null,
+      price_status: priceStatus,
+      price_label: priceLabel,
+      ticket_status: ev.ticket_status || "unknown",
+      tags: tags,
+      category_label: laneCategoryLabel(tags, view)
+    };
+  }
+
   // -------------------------------------------------------------- card UI
 
   function buildMedia(event) {
@@ -120,9 +289,6 @@
       img.loading = "lazy";
       img.decoding = "async";
       img.referrerPolicy = "no-referrer";
-      // A dead image is common (organisers rotate artwork), so fall back to
-      // the same placeholder a card with no image uses rather than showing a
-      // broken-image glyph.
       img.addEventListener("error", function () {
         media.classList.add("is-placeholder");
         img.remove();
@@ -136,13 +302,15 @@
 
     var badges = el("div", "badge-row");
     badges.appendChild(el("span", priceBadgeClass(event), event.price_label || "Price"));
+    if (isSoldOut(event)) {
+      badges.appendChild(el("span", "badge badge-soldout", "Sold out"));
+    }
     media.appendChild(badges);
     return media;
   }
 
   function buildCard(event) {
     var card = el("article", "card");
-
     card.appendChild(buildMedia(event));
 
     var body = el("div", "card-body");
@@ -173,25 +341,34 @@
     if (!event.venue && !event.district) where.textContent = "Location to be confirmed";
     body.appendChild(where);
 
+    if (event.tags && event.tags.length) {
+      var tagRow = el("div", "tag-row");
+      event.tags.forEach(function (t) {
+        tagRow.appendChild(el("span", "tag-chip", t));
+      });
+      body.appendChild(tagRow);
+    }
+
     if (event.recommendation_reason) {
       body.appendChild(el("p", "card-reason", event.recommendation_reason));
     }
 
     var foot = el("div", "card-foot");
-    foot.appendChild(el("span", "card-price " + priceClass(event), event.price_label || ""));
+    var footPrice = (event.price_label || "") + (isSoldOut(event) ? " · Sold out" : "");
+    foot.appendChild(el("span", "card-price " + priceClass(event), footPrice));
     if (link) {
       var out = document.createElement("a");
       out.className = "card-link";
       out.href = link;
       out.target = "_blank";
       out.rel = "noopener noreferrer";
-      out.textContent = "Official page →";
+      out.textContent = "Event page →";
       foot.appendChild(out);
     }
     body.appendChild(foot);
 
     var host = hostOf(event.official_source_url || event.event_url);
-    if (host) body.appendChild(el("span", "verified-note", "Checked on " + host));
+    if (host) body.appendChild(el("span", "verified-note", "Source: " + host));
 
     card.appendChild(body);
     return card;
@@ -199,13 +376,12 @@
 
   function fillGrid(id, events) {
     var grid = document.getElementById(id);
+    if (!grid) return;
     grid.replaceChildren();
     events.forEach(function (event) { grid.appendChild(buildCard(event)); });
-    toggleSection(id, events.length > 0);
+    toggleSection(id.replace(/-grid$/, ""), events.length > 0);
   }
 
-  // A section with nothing in it is hidden entirely rather than shown empty,
-  // and its nav chip goes with it so the nav never offers a dead anchor.
   function toggleSection(id, show) {
     var node = document.getElementById(id);
     if (!node) return;
@@ -214,19 +390,49 @@
     if (navLink) navLink.hidden = !show;
   }
 
+  // ------------------------------------------------------------ filtering
+
+  function passesInteractiveFilters(event) {
+    if (state.freeOnly && !isFree(event)) return false;
+    var sold = isSoldOut(event);
+    if (state.availability === "hide" && sold) return false;
+    if (state.availability === "only" && !sold) return false;
+    if (state.search) {
+      var hay = [
+        event.title,
+        event.venue,
+        event.district,
+        event.recommendation_reason,
+        event.price_label,
+        sold ? "sold out ausverkauft" : ""
+      ].concat(event.tags || []).join(" ").toLowerCase();
+      if (hay.indexOf(state.search.toLowerCase()) === -1) return false;
+    }
+    return true;
+  }
+
   // ------------------------------------------------------------ sections
 
   function renderCategories(events) {
     var host = document.getElementById("category-groups");
+    if (!host) return;
     host.replaceChildren();
 
     var groups = {};
     events.forEach(function (event) {
-      var label = event.category_label || "Other distinctive experiences";
+      var label = event.category_label || "Other experiences";
       (groups[label] = groups[label] || []).push(event);
     });
 
+    var PRIORITY = {
+      "Participating workshops": 1,
+      "Culture": 2,
+      "General": 3
+    };
     var labels = Object.keys(groups).sort(function (a, b) {
+      var pa = PRIORITY[a] || 99;
+      var pb = PRIORITY[b] || 99;
+      if (pa !== pb) return pa - pb;
       if (groups[b].length !== groups[a].length) return groups[b].length - groups[a].length;
       return a.localeCompare(b);
     });
@@ -245,54 +451,103 @@
       host.appendChild(block);
     });
 
-    toggleSection("categories", events.length > 0);
+    toggleSection("categories", events.length > 0 && labels.length > 1);
   }
 
-  function renderIssue(issue) {
-    var events = (issue.events || []).filter(function (event) {
-      return event && event.title && event.date;
-    });
-    state.issue = issue;
+  function renderVisible() {
+    var events = state.allEvents.filter(passesInteractiveFilters);
     state.events = events;
 
-    var week = issue.issue_week || {};
-    document.getElementById("week-range").textContent =
-      week.start ? fmtRange(week.start, week.end) : "";
-    document.getElementById("week-heading").textContent = "This week in Berlin";
-    var freeCount = events.filter(isFree).length;
-    document.getElementById("week-sub").textContent =
-      events.length + (events.length === 1 ? " event" : " events") +
-      ", each confirmed on the organiser's own page" +
-      (freeCount ? " \u2014 " + freeCount + " of them free to attend." : ".");
+    var meta = LANE_META[state.view] || LANE_META.community;
+    var eyebrowEl = document.getElementById("page-eyebrow");
+    if (eyebrowEl && state.mode === "scored") eyebrowEl.textContent = meta.eyebrow;
+    document.getElementById("week-heading").textContent =
+      state.mode === "scored" ? meta.heading : "This week in Berlin";
 
+    var dates = events.map(function (e) { return e.date; }).filter(Boolean).sort();
+    var allDates = state.allEvents.map(function (e) { return e.date; }).filter(Boolean).sort();
+    var rangeDates = dates.length ? dates : allDates;
+    document.getElementById("week-range").textContent =
+      rangeDates.length ? fmtRange(rangeDates[0], rangeDates[rangeDates.length - 1]) : "";
+
+    var workshops = state.view === "community"
+      ? events.filter(function (e) {
+          return hasTag(e.tags || [], "participating workshops") && isFree(e);
+        })
+      : [];
     var free = events.filter(isFree);
+    fillGrid("workshops-grid", workshops);
     fillGrid("free-grid", free);
     fillGrid("selection-grid", events);
     fillGrid("affordable-grid", events.filter(function (e) { return !isFree(e); }));
     renderCategories(events);
 
-    document.getElementById("freshness").textContent =
-      "Published " + (fmtTimestamp(issue.published_at) || "recently") +
-      " · week of " + (week.start || "?") + " to " + (week.end || "?") +
-      " · " + events.length + " approved events.";
-
-    document.getElementById("empty").hidden = events.length > 0;
-    if (!events.length) {
+    if (events.length) {
+      document.getElementById("empty").hidden = true;
       document.getElementById("week-sub").textContent =
-        "No events were approved for publication this week.";
+        meta.sub + " Showing " + events.length +
+        (events.length === 1 ? " event" : " events") +
+        (workshops.length ? " (" + workshops.length + " free workshops, " + free.length + " free total)." :
+          (free.length ? " (" + free.length + " free)." : "."));
+    } else {
+      fillGrid("workshops-grid", []);
+      fillGrid("free-grid", []);
+      fillGrid("selection-grid", []);
+      fillGrid("affordable-grid", []);
+      toggleSection("categories", false);
+      showEmpty(
+        state.allEvents.length ? "No events match your current filters" : "No matching events right now",
+        state.allEvents.length
+          ? "Try clearing the search box, turning off Free only, or switching Availability to Show all."
+          : "No events in this category lane were found in the latest Berlin synthesis."
+      );
     }
+
     document.getElementById("status").replaceChildren();
   }
 
-  var EMPTY_COPY = "This page only ever shows events a human editor has approved " +
-    "for publication. Candidates are not displayed here, so an empty week means " +
-    "the weekly review has not been published yet \u2014 not that Berlin has nothing on.";
+  function renderScoredPayload(payload) {
+    state.mode = "scored";
+    var raw = (payload && payload.events) || [];
+    var adapted = [];
+    raw.forEach(function (ev) {
+      if (!ev || !ev.title || !ev.date) return;
+      if (ev.event_status === "cancelled") return;
+      var card = adaptScoredEvent(ev, state.view);
+      if (!matchesLane(card.tags, state.view, isFree(card))) return;
+      adapted.push(card);
+    });
+    state.allEvents = adapted;
+
+    var generated = payload && payload.generated_at ? payload.generated_at : "recently";
+    document.getElementById("freshness").textContent =
+      "Updated " + generated + " · " + adapted.length +
+      " events in this view (from " + raw.length + " scored Berlin events).";
+
+    renderVisible();
+  }
+
+  function renderIssue(issue) {
+    state.mode = "issue";
+    state.issue = issue;
+    state.allEvents = (issue.events || []).filter(function (event) {
+      return event && event.title && event.date;
+    });
+    var week = issue.issue_week || {};
+    document.getElementById("freshness").textContent =
+      "Published " + (fmtTimestamp(issue.published_at) || "recently") +
+      " · week of " + (week.start || "?") + " to " + (week.end || "?") +
+      " · " + state.allEvents.length + " approved events.";
+    renderVisible();
+  }
+
+  var EMPTY_COPY = "No events matched this view in the current synthesis.";
 
   function showEmpty(heading, copy) {
     document.getElementById("status").replaceChildren();
     document.getElementById("empty").hidden = false;
     document.getElementById("empty-heading").textContent =
-      heading || "No approved issue for this week yet";
+      heading || "No matching events right now";
     document.getElementById("empty-copy").textContent = copy || EMPTY_COPY;
   }
 
@@ -302,10 +557,34 @@
     status.appendChild(el("p", "status-error", message));
   }
 
+  function wireControls() {
+    var searchEl = document.getElementById("lane-search");
+    if (searchEl) {
+      searchEl.addEventListener("input", function (e) {
+        state.search = e.target.value || "";
+        renderVisible();
+      });
+    }
+    var freeEl = document.getElementById("lane-free");
+    if (freeEl) {
+      freeEl.addEventListener("change", function (e) {
+        state.freeOnly = Boolean(e.target.checked);
+        renderVisible();
+      });
+    }
+    var availEl = document.getElementById("lane-availability");
+    if (availEl) {
+      availEl.addEventListener("change", function (e) {
+        state.availability = e.target.value || "hide";
+        renderVisible();
+      });
+    }
+  }
+
   // ----------------------------------------------------------------- boot
 
-  function load() {
-    fetch(DATA_URL, { cache: "no-cache" })
+  function loadIssueFallback() {
+    return fetch(DATA_URL, { cache: "no-cache" })
       .then(function (response) {
         if (response.status === 404) {
           showEmpty("No approved issue for this week yet");
@@ -317,19 +596,38 @@
       .then(function (issue) {
         if (!issue) return;
         if (!issue.events || !issue.events.length) {
-          showEmpty("This week's issue contains no events",
-            "The published issue was reviewed and approved, but no event met the " +
-            "publication rules for this week. Nothing was padded to fill it.");
+          showEmpty("This week's issue contains no events");
           return;
         }
         renderIssue(issue);
-      })
-      .catch(function (error) {
-        showError("Could not load this week's picks (" + error.message + ").");
-        showEmpty("The published data could not be read",
-          "The page reached latest.json but could not parse it. This is a bug in the " +
-          "published file, not an empty week.");
       });
+  }
+
+  function load() {
+    var body = document.body;
+    state.view = (body && body.getAttribute("data-view")) || "community";
+    var scoredUrl = body && body.getAttribute("data-scored-url");
+    wireControls();
+
+    if (scoredUrl) {
+      fetch(scoredUrl, { cache: "no-cache" })
+        .then(function (response) {
+          if (!response.ok) throw new Error("HTTP " + response.status);
+          return response.json();
+        })
+        .then(renderScoredPayload)
+        .catch(function (error) {
+          showError("Could not load events (" + error.message + ").");
+          showEmpty("The event data could not be read",
+            "Could not load events_scored.json for this category page.");
+        });
+      return;
+    }
+
+    loadIssueFallback().catch(function (error) {
+      showError("Could not load this week's picks (" + error.message + ").");
+      showEmpty("The published data could not be read");
+    });
   }
 
   if (document.readyState === "loading") {

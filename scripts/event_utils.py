@@ -642,6 +642,39 @@ def _clean_venue_candidate(raw: str) -> str:
     return venue[:80]
 
 
+# Sources that publish for exactly one venue never repeat its name on each
+# card, so the venue column was blank for all of their rows (Staatsoper 46,
+# Deutsches Theater 39, ufaFabrik 17, ...). Keyed by the source page's host.
+# Only single-venue sites belong here: aggregators (oper-in-berlin, dice.fm,
+# meetup, berlin-buehnen, rausgegangen) host many venues, and a wrong default
+# would be worse than a blank.
+SOURCE_DEFAULT_VENUES = {
+    "www.staatsoper-berlin.de": "Staatsoper Unter den Linden",
+    "www.deutschestheater.de": "Deutsches Theater",
+    "ufafabrik.de": "ufaFabrik",
+    "renaissance-theater.de": "Renaissance-Theater",
+    "ausland.berlin": "Ausland",
+    "www.hebbel-am-ufer.de": "HAU Hebbel am Ufer",
+    "www.silent-green.net": "silent green Kulturquartier",
+    "club.ritterbutzke.com": "Ritter Butzke",
+    "www.orangerie-nk.de": "Orangerie Neukölln",
+    "www.freilandlabor-britz.de": "Freilandlabor Britz",
+    "www.zku-berlin.org": "ZK/U Berlin",
+    "savvy-contemporary.com": "SAVVY Contemporary",
+    "werk9.de": "Werk9",
+    "lakestudiosberlin.com": "Lake Studios Berlin",
+    "www.volksbuehne-berlin.de": "Volksbühne Berlin",
+    "www.staatsballett-berlin.de": "Staatsballett Berlin",
+    "improfabrik.de": "Improfabrik",
+}
+
+
+def default_venue_for_source(source_url: Any) -> str:
+    """The single venue a source page publishes for, or "" for aggregators."""
+    host = urlparse(str(source_url or "")).netloc.lower()
+    return SOURCE_DEFAULT_VENUES.get(host, "")
+
+
 def normalize_venue(venue: Any) -> str:
     """Blank out placeholder venues so they are not published as facts."""
     cleaned = clean_text(venue)
@@ -853,6 +886,8 @@ def validate_event(
 
     if not venue:
         venue = extract_venue(description, title)
+    if not venue:
+        venue = default_venue_for_source(source_url)
 
     # A card string stripped of its date and price chrome often still ends with
     # the venue ("Milonaut Luftschloss Tempelhofer Feld"). The venue has its
@@ -1006,6 +1041,66 @@ def dedupe_events(events: Iterable[Dict[str, Any]]) -> List[Dict[str, Any]]:
             seen_urls[url_key] = event
         seen_keys[key] = event
         out.append(event)
+    return _merge_same_occurrence(out)
+
+
+# A theatre lists a production on its own site (curtain-up or an introduction
+# time) and again in its ticket shop (the performance start). Those differ by
+# up to half an hour, so (title, date, time) keys let both through.
+SAME_OCCURRENCE_MINUTES = 30
+PLACEHOLDER_TIMES = {"", "00:00"}
+
+
+def _minutes(value: Any) -> Optional[int]:
+    match = re.fullmatch(r"(\d{1,2}):(\d{2})", str(value or "").strip())
+    return int(match.group(1)) * 60 + int(match.group(2)) if match else None
+
+
+def _same_occurrence(a: Dict[str, Any], b: Dict[str, Any]) -> bool:
+    from scripts.ticket_evidence import folded
+    venue_a, venue_b = folded(a.get("venue", "")), folded(b.get("venue", ""))
+    if venue_a and venue_b and venue_a != venue_b:
+        return False
+    time_a, time_b = a.get("time") or "", b.get("time") or ""
+    if time_a in PLACEHOLDER_TIMES or time_b in PLACEHOLDER_TIMES:
+        # "00:00" means the source gave no time, not midnight.
+        return True
+    minutes_a, minutes_b = _minutes(time_a), _minutes(time_b)
+    return (
+        minutes_a is not None
+        and minutes_b is not None
+        and abs(minutes_a - minutes_b) <= SAME_OCCURRENCE_MINUTES
+    )
+
+
+def _merge_same_occurrence(events: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Collapse rows that are one performance listed twice with different times.
+
+    Distinct showtimes more than 30 minutes apart (matinee and evening) stay
+    separate rows. The kept row is the first seen; it takes the later time of a
+    near-identical pair (start rather than introduction/doors) and any real time
+    in place of a 00:00 placeholder.
+    """
+    from scripts.ticket_evidence import folded
+    kept: Dict[Tuple[str, Any], List[Dict[str, Any]]] = {}
+    out: List[Dict[str, Any]] = []
+    for event in events:
+        group = kept.setdefault((folded(event.get("title", "")), event.get("date")), [])
+        match = next((other for other in group if _same_occurrence(other, event)), None)
+        if match is None:
+            group.append(event)
+            out.append(event)
+            continue
+        old, new = match.get("time") or "", event.get("time") or ""
+        if old in PLACEHOLDER_TIMES or (new not in PLACEHOLDER_TIMES and (new > old)):
+            match["time"] = new or old
+        alternates = match.setdefault("alternate_source_urls", [])
+        for source in (event.get("source_url"), event.get("url")):
+            if source and source not in (match.get("source_url"), match.get("url")) and source not in alternates:
+                alternates.append(source)
+        for field in ("venue", "offers", "description", "image_url"):
+            if not match.get(field) and event.get(field):
+                match[field] = event[field]
     return out
 
 

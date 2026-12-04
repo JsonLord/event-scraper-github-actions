@@ -87,7 +87,7 @@ def enrich_evidence(event, observed_at=None):
     state_text = text + ' ' + str(event.get('event_status', ''))
     event_status = 'cancelled' if re.search(r'\b(?:abgesagt|cancelled|EventCancelled)\b', state_text, re.I) else 'postponed' if re.search(r'\b(?:verschoben|postponed|EventPostponed)\b', state_text, re.I) else event.get('event_status', 'unknown')
     states = {o.get('availability') for o in offers}
-    ticket = 'sold_out' if re.search(r'\b(?:ausverkauft|sold out)\b', text, re.I) or 'sold_out' in states else 'available' if 'available' in states else 'unknown'
+    ticket = 'sold_out' if re.search(r'\b(?:ausverkauft|ausgebucht|sold out)\b', text, re.I) or 'sold_out' in states else 'available' if 'available' in states else 'unknown'
     if event_status in ('cancelled', 'postponed'):
         ticket = 'unknown'
     evidence = dict(event.get('evidence') or {})

@@ -364,15 +364,16 @@ def event_stream(primary: List[str], secondary: List[str]) -> str:
 
     A title match wins over a description-only one, so a dance class whose
     blurb happens to say "workout" stays in the main table rather than being
-    filed under sport.
+    filed under sport. Participating workshops (weight 15) likewise stay on the
+    main page rather than being split off into sport or networking.
     """
     if "sport" in primary:
-        # A dance event that also mentions sport is dancing first: dancing is
-        # the strongest stated preference, sport is a separate interest.
-        if "dancing" in primary:
+        if "dancing" in primary or "participating workshops" in primary:
             return "main"
         return "sport"
     if "entrepreneurial events" in primary:
+        if "participating workshops" in primary:
+            return "main"
         return "network"
     if "sport" in secondary and not primary:
         return "sport"
@@ -492,6 +493,25 @@ def score_event(event: Dict[str, Any], today: Optional[date] = None) -> Dict[str
     return scored
 
 
+def _resolve_unpriced(events: List[Dict[str, Any]]) -> None:
+    """Opt-in detail-page price lookup (PRICE_RESOLVE_MAX_FETCHES > 0)."""
+    import os
+
+    max_fetches = int(os.environ.get("PRICE_RESOLVE_MAX_FETCHES", "0") or 0)
+    if max_fetches <= 0:
+        return
+    from scripts.firecrawl_client import FirecrawlClient
+    from scripts.price_resolver import resolve_prices
+
+    stats = resolve_prices(
+        events,
+        max_fetches=max_fetches,
+        max_firecrawl=int(os.environ.get("PRICE_RESOLVE_MAX_FIRECRAWL", "50") or 0),
+        client=FirecrawlClient(),
+    )
+    print(f"Price resolver: {stats}")
+
+
 def score_and_filter_events(
     events: List[Dict[str, Any]],
     max_price: float = MAX_PRICE,
@@ -509,6 +529,7 @@ def score_and_filter_events(
             continue
         kept.append(event)
     deduped = kept
+    _resolve_unpriced(deduped)
     scored = [score_event(e, today) for e in deduped]
     # The cap is re-applied AFTER scoring, because `score_event()` calls
     # `enrich_evidence()`, which can *reprices* a row from its own text: a

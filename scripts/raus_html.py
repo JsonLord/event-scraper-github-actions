@@ -70,7 +70,7 @@ def _window(url):
     q = parse_qs(urlsplit(url).query)
     try:
         first, last = (date.fromisoformat(q[k][0]) for k in ('start_date', 'end_date'))
-        if first <= last and (last-first).days <= 7:
+        if first <= last and (last-first).days <= 14:
             return first, last
     except (KeyError, ValueError, IndexError):
         pass
@@ -154,16 +154,16 @@ def parse_listing(html, source_url):
             slugs.discard('')
             if len(slugs) > 1:
                 break
-            headings = card.select('h2,h3,h4,h5,[itemprop="name"]')
+            headings = card.select('span.h5, h2, h3, h4, h5, [itemprop="name"]')
             # A heading inside the event link wins over unrelated card labels.
-            headings = link.select('h2,h3,h4,h5,[itemprop="name"]') or headings
-            titles = {clean_text(h.get_text(' ', strip=True)) for h in headings}
+            headings = link.select('span.h5, h2, h3, h4, h5, [itemprop="name"]') or headings
+            titles = {clean_text(h.get_text(' ', strip=True)) for h in headings if clean_text(h.get_text(' ', strip=True))}
             when = _card_when(card, window)
             if len(titles) == 1 and when:
                 title = next(iter(titles))
                 if not title or looks_synthetic_title(title):
                     break
-                venue = card.select_one('.venue,.event-venue,[itemprop="location"]')
+                venue = card.select_one('.tile-info p.text-bw-medium, .venue, .event-venue, [itemprop="location"]')
                 if not window or window[0].isoformat() <= when[0] <= window[1].isoformat():
                     events.append(dict(title=title, date=when[0], time=when[1], url=url,
                         venue=clean_text(venue.get_text(' ', strip=True)) if venue else '',

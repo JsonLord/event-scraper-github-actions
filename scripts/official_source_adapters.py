@@ -2,7 +2,87 @@
 from urllib.parse import urlsplit,urljoin
 from bs4 import BeautifulSoup
 import re
-from scripts.event_utils import clean_text,normalize_date,parse_time,looks_synthetic_title,parse_price
+from datetime import date, timedelta
+from zoneinfo import ZoneInfo
+from scripts.event_utils import (
+    clean_text,
+    clean_url,
+    normalize_date,
+    parse_date,
+    parse_time,
+    looks_synthetic_title,
+    parse_price,
+)
+
+BERLIN_TZ = ZoneInfo("Europe/Berlin")
+
+
+def eventbrite_cards(soup, source_url, today=None):
+    """Extract Berlin event cards from Eventbrite search/listing HTML."""
+    cards = soup.select(
+        'section.discover-vertical-event-card, div.discover-search-desktop-card, article'
+    )
+    if not cards:
+        return None
+    ref_today = today or date.today()
+    seen = set()
+    out = []
+    for card in cards:
+        link = card.select_one('a[href*="/e/"]')
+        if not link or not link.get("href"):
+            continue
+        raw_href = urljoin(source_url, link["href"])
+        parsed = urlsplit(raw_href)
+        if parsed.scheme not in ("http", "https") or "/e/" not in parsed.path:
+            continue
+        event_url = clean_url(f"{parsed.scheme}://{parsed.netloc}{parsed.path}")
+        if event_url in seen:
+            continue
+        heading = card.select_one("h2, h3")
+        title = clean_text(heading.get_text(" ", strip=True)) if heading else ""
+        if not title or looks_synthetic_title(title):
+            continue
+
+        paragraphs = [
+            clean_text(p.get_text(" ", strip=True))
+            for p in card.select("p")
+            if clean_text(p.get_text(" ", strip=True))
+        ]
+        iso_date, event_time, venue, price = "", "", "", None
+        for text in paragraphs:
+            low = text.lower()
+            if not iso_date:
+                if re.search(r"\b(heute|today)\b", low):
+                    iso_date = ref_today.isoformat()
+                elif re.search(r"\b(morgen|tomorrow)\b", low):
+                    iso_date = (ref_today + timedelta(days=1)).isoformat()
+                else:
+                    iso_date = parse_date(text) or ""
+                if iso_date and not event_time:
+                    event_time = parse_time(text)
+            elif not venue and ("berlin" in low or "·" in text) and not any(
+                skip in low for skip in ("follower", "speichern", "teilen", "save", "share")
+            ):
+                venue = text.split("·")[-1].strip() if "·" in text else text
+            if price is None:
+                price = parse_price(text)
+
+        if not iso_date:
+            continue
+        seen.add(event_url)
+        out.append(
+            dict(
+                title=title,
+                date=iso_date,
+                time=event_time,
+                venue=clean_text(venue),
+                url=event_url,
+                source_url=source_url,
+                price=price,
+                description=card.get_text(" ", strip=True),
+            )
+        )
+    return out or None
 
 
 def berlin_buehnen_cards(soup, source_url):
@@ -19,7 +99,7 @@ def berlin_buehnen_cards(soup, source_url):
         if (parsed.scheme!='https' or parsed.username or parsed.password or
             parsed.netloc not in ('www.berlin-buehnen.de','berlin-buehnen.de') or
             parsed.query or parsed.fragment or
-            not re.fullmatch(r'/de/spielplan/[^/]+/events/\d+/',parsed.path)):
+            not re.fullmatch(r'/(?:de/spielplan|en/schedule)/[^/]+/events/\d+/',parsed.path)):
             continue
         titles={clean_text(h.get_text(' ',strip=True)) for h in card.select('h3')}
         stamps={t['datetime'].strip() for t in card.select('time[datetime]')}
@@ -40,6 +120,8 @@ def berlin_buehnen_cards(soup, source_url):
 def official_programme_cards(html, source_url):
     """Canonical programme layouts; never use subtitle text as venue."""
     host=(urlsplit(source_url).hostname or '').removeprefix('www.')
+    if host.startswith('eventbrite.'):
+        return eventbrite_cards(BeautifulSoup(html,'lxml'), source_url)
     if host not in ('volksbuehne-berlin.de','berlin.museum','berlin-buehnen.de'): return None
     soup=BeautifulSoup(html,'lxml')
     if host=='berlin-buehnen.de':return berlin_buehnen_cards(soup,source_url)

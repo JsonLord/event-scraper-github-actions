@@ -358,3 +358,9 @@ def test_no_scored_event_ever_exceeds_the_cap():
     assert "Cheap" in titles
     assert "Free gig" in titles
     assert "Fee 430" not in titles
+
+
+def test_participating_workshops_stay_on_the_main_page():
+    ev = _event(title="Yoga Workshop & Seminar", url="https://example.de/events/yw")
+    assert "participating workshops" in score_event(ev, TODAY)["matched_categories"]
+    assert score_event(ev, TODAY)["stream"] == "main"
