@@ -1,10 +1,10 @@
 {
-  "count": 851,
-  "generated_at": "2026-12-03",
+  "count": 808,
+  "generated_at": "2026-12-04",
   "stream_counts": {
-    "sport": 22,
+    "sport": 20,
     "network": 13,
-    "main": 816
+    "main": 775
   },
   "events": [
     {
@@ -53,7 +53,7 @@
       "matched_categories": [
         "culture"
       ],
-      "score": 42
+      "score": 24
     },
     {
       "title": "Führung durch die Ausstellung \"ICONIC\"-------- Please note",
@@ -102,7 +102,7 @@
         "culture",
         "guided tours"
       ],
-      "score": 58
+      "score": 40
     },
     {
       "title": "OPEN SHOWROOM POP-UP",
@@ -148,7 +148,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 24
+      "score": 6
     },
     {
       "title": "Tankrabatt Donnerstag",
@@ -194,7 +194,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 70
+      "score": 52
     },
     {
       "title": "Kleinster Weihnachtsmarkt Berlins 🙂✨🎄🍊🧡",
@@ -240,7 +240,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 58
+      "score": 40
     },
     {
       "title": "Wintermarkt der Vielfalt im Heinrich-Heine-Kiez",
@@ -288,7 +288,7 @@
       "matched_categories": [
         "music"
       ],
-      "score": 76
+      "score": 58
     },
     {
       "title": "BuchClub",
@@ -334,7 +334,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 58
+      "score": 40
     },
     {
       "title": "WAS KOCHT DIE WELT ZU WEIHNACHTEN?",
@@ -380,7 +380,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 58
+      "score": 40
     },
     {
       "title": "Lasst uns treffen und Deutsch sprechen",
@@ -426,7 +426,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 70
+      "score": 52
     },
     {
       "title": "Beats & Bites",
@@ -472,7 +472,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 82
+      "score": 64
     },
     {
       "title": "Electronic.thursday with Ian Fog",
@@ -518,7 +518,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 82
+      "score": 64
     },
     {
       "title": "Roller Disco",
@@ -564,7 +564,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 82
+      "score": 64
     },
     {
       "title": "Social Hour: Drinks, Games & Good Vibes (50 FREE Tickets) Social Circle x Tinder",
@@ -613,7 +613,7 @@
         "social gatherings",
         "entrepreneurial events"
       ],
-      "score": 88
+      "score": 70
     },
     {
       "title": "TISCHTENNIS & BIERPONG @GoldenHourBar",
@@ -659,7 +659,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 82
+      "score": 64
     },
     {
       "title": "DJ Billie Pale - Garage, Ska, Exotica & RocknRoll",
@@ -707,7 +707,7 @@
       "matched_categories": [
         "music"
       ],
-      "score": 100
+      "score": 82
     },
     {
       "title": "JM Kart Club",
@@ -753,7 +753,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 82
+      "score": 64
     },
     {
       "title": "Live in the Lobby: IUMA",
@@ -801,7 +801,7 @@
       "matched_categories": [
         "music"
       ],
-      "score": 76
+      "score": 58
     },
     {
       "title": "FREE ENTRY: JAM SESSION - CLUB SPECIAL",
@@ -847,7 +847,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 56
+      "score": 38
     },
     {
       "title": "HUSH - Dating Event x Bingo3000",
@@ -893,7 +893,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 82
+      "score": 64
     },
     {
       "title": "Poetry Slam in der Philipp Schaeffer Bibliothek",
@@ -939,7 +939,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 70
+      "score": 52
     },
     {
       "title": "ACTUALLY FREE: English comedy storytelling night",
@@ -985,7 +985,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 70
+      "score": 52
     },
     {
       "title": "Comedy Universum",
@@ -1031,7 +1031,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 70
+      "score": 52
     },
     {
       "title": "Naked Grapes w/ MYKI",
@@ -1080,7 +1080,7 @@
         "dancing",
         "music"
       ],
-      "score": 74
+      "score": 56
     },
     {
       "title": "Quizshow mit Dragqueen",
@@ -1126,7 +1126,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 82
+      "score": 64
     },
     {
       "title": "Indietanzbar - Djs - Indie,Pop,Wave,Rock,Electro - Eintritt Frei!",
@@ -1174,7 +1174,7 @@
       "matched_categories": [
         "music"
       ],
-      "score": 100
+      "score": 82
     },
     {
       "title": "Die Fische",
@@ -1222,7 +1222,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 90
+      "score": 72
     },
     {
       "title": "Neulich Quiz Night!",
@@ -1279,7 +1279,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 72
+      "score": 54
     },
     {
       "title": "EXPATS in Berlin Comedy Show (+ FREE Shots)",
@@ -1336,7 +1336,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 60
+      "score": 42
     },
     {
       "title": "Quiz #103-3 @ Bar Degendorff - Friedrichshain (DEU/ENG)",
@@ -1393,54 +1393,6 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 46
-    },
-    {
-      "title": "Vor-Führung",
-      "date": "2026-12-03",
-      "time": "00:00",
-      "price": 5.0,
-      "category": "guided tours",
-      "description": "Do. 03.12. Tagesvorschau schliessen 17.45 Vor-Führung 19.00 Die Zauberflöte Tickets",
-      "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/vor-fuehrung.22834/#event-179777",
-      "venue": "",
-      "source_url": "https://www.staatsoper-berlin.de/",
-      "has_detail_link": true,
-      "image_url": "https://thumbor-cache.webfactory.de/2rVit_wgkNssdNWFzdn2kDs_Tik=/150x0/filters:strip_icc():blur(20):quality(10)/https%3A%2F%2Fwww.staatsoper-berlin.de%2Fdownloads-b%2Fde%2Fmedia%2F15327%2F07a48ecbd7cba4f04d5f2638baa8d486%2FSTAATSOPER--%25C2%25AEEbener-4011-1%2520klein.jpg",
-      "image_source": "page_content_image",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": 5.0,
-      "price_max": 5.0,
-      "price_status": "known",
-      "price_label": "€5",
-      "free_admission_confirmed": false,
-      "offers": [],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "unknown",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/vor-fuehrung.22834/#event-179777",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/vor-fuehrung.22834/#event-179777",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "candidate",
-      "last_verified_at": null,
-      "event_id": "sha256:b80a2936542a8cd68b18a65acdde934b929a1b725bd95f749be5067dbe8ed4a9",
-      "price_status_canonical": "confirmed_paid",
-      "price_status_schema": "1.0",
-      "stream": "main",
-      "matched_categories": [
-        "guided tours"
-      ],
       "score": 28
     },
     {
@@ -1485,12 +1437,15 @@
       "event_id": "sha256:9a46be864c05b13836dc6c4e570ceaf7723f65c5498b072fccbf824ed9dba1b4",
       "price_status_canonical": "confirmed_paid",
       "price_status_schema": "1.0",
-      "alternate_source_urls": [],
+      "alternate_source_urls": [
+        "https://www.staatsoper-berlin.de/",
+        "https://www.staatsoper-berlin.de/de/veranstaltungen/vor-fuehrung.22834/#event-179777"
+      ],
       "stream": "main",
       "matched_categories": [
         "guided tours"
       ],
-      "score": 42
+      "score": 24
     },
     {
       "title": "Wundersame Wichtelwelt",
@@ -1549,7 +1504,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 54
+      "score": 36
     },
     {
       "title": "Scheiblettenkind",
@@ -1608,7 +1563,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 74
+      "score": 56
     },
     {
       "title": "»Tentakel ausbilden« – Buchpremiere mit Alexander Graeff & Nadine Kube",
@@ -1654,7 +1609,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 50
+      "score": 32
     },
     {
       "title": "QUIZ.R - PUBQUIZ - 2000er Special Edition (DE/EN)",
@@ -1711,7 +1666,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 72
+      "score": 54
     },
     {
       "title": "Gira – Porträtperformance Natasha Vergilio",
@@ -1770,7 +1725,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 65
+      "score": 47
     },
     {
       "title": "andcompany&Co.: Die Umsiedler*innen: Ackern gegen das Anthropozän",
@@ -1829,7 +1784,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 65
+      "score": 47
     },
     {
       "title": "Die Umsiedler*innen: Ackern gegen das Anthropozän",
@@ -1877,7 +1832,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 93
+      "score": 75
     },
     {
       "title": "Das hässliche Entlein",
@@ -1937,7 +1892,7 @@
         "music",
         "theater"
       ],
-      "score": 63
+      "score": 45
     },
     {
       "title": "Das kleine hässliche Entlein | Schneewittchen",
@@ -1985,7 +1940,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 90
+      "score": 72
     },
     {
       "title": "Farewell Paramour",
@@ -2044,7 +1999,7 @@
       "matched_categories": [
         "social gatherings"
       ],
-      "score": 48
+      "score": 30
     },
     {
       "title": "Gevatter Tod | Rapunzel",
@@ -2092,7 +2047,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 90
+      "score": 72
     },
     {
       "title": "KRISTIN VON DER GOLTZ & ENSEMBLE",
@@ -2152,7 +2107,7 @@
       ],
       "stream": "main",
       "matched_categories": [],
-      "score": 76
+      "score": 58
     },
     {
       "title": "THE SHAPE OF A MAN",
@@ -2201,7 +2156,7 @@
         "culture",
         "dancing"
       ],
-      "score": 95
+      "score": 77
     },
     {
       "title": "THE SHAPE OF A MAN",
@@ -2260,7 +2215,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 65
+      "score": 47
     },
     {
       "title": "Die Elstern",
@@ -2319,7 +2274,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 65
+      "score": 47
     },
     {
       "title": "Die Zauberflöte",
@@ -2364,14 +2319,16 @@
       "price_status_canonical": "confirmed_paid",
       "price_status_schema": "1.0",
       "alternate_source_urls": [
-        "https://www.oper-in-berlin.de/de/spielplan/"
+        "https://www.oper-in-berlin.de/de/spielplan/",
+        "https://www.staatsoper-berlin.de/",
+        "https://www.staatsoper-berlin.de/de/veranstaltungen/die-zauberfloete.15/#event-154024"
       ],
       "stream": "main",
       "matched_categories": [
         "music",
         "theater"
       ],
-      "score": 72
+      "score": 54
     },
     {
       "title": "On FIre! Scorching Stand Up Comedy In English!",
@@ -2428,7 +2385,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 24
+      "score": 6
     },
     {
       "title": "Robin Hood",
@@ -2488,7 +2445,7 @@
         "music",
         "theater"
       ],
-      "score": 51
+      "score": 33
     },
     {
       "title": "Kurator:innen-Führung durch „Tapetenwechsel“",
@@ -2536,7 +2493,7 @@
       "matched_categories": [
         "guided tours"
       ],
-      "score": 30
+      "score": 12
     },
     {
       "title": "andcompany&Co.",
@@ -2584,7 +2541,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 59
+      "score": 41
     },
     {
       "title": "Madama Butterfly",
@@ -2633,7 +2590,7 @@
         "music",
         "theater"
       ],
-      "score": 72
+      "score": 54
     },
     {
       "title": "Madama Butterfly",
@@ -2680,7 +2637,7 @@
       "alternate_source_urls": [],
       "stream": "main",
       "matched_categories": [],
-      "score": 48
+      "score": 30
     },
     {
       "title": "Architecture of Trust",
@@ -2739,7 +2696,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 53
+      "score": 35
     },
     {
       "title": "LEBEN GROPIUSSTADT GEBRAUCHSANWEISUNG",
@@ -2801,7 +2758,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 69
+      "score": 51
     },
     {
       "title": "Entdecke Berlins Geheimnisse: Deine Schatzsuche",
@@ -2858,7 +2815,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 28
+      "score": 10
     },
     {
       "title": "Balkan Christmas Night",
@@ -2968,7 +2925,7 @@
         "music",
         "theater"
       ],
-      "score": 30
+      "score": 12
     },
     {
       "title": "CITY BINGO Entdeckungstour | Berlin Prenzlauer Berg",
@@ -3025,7 +2982,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 28
+      "score": 10
     },
     {
       "title": "CHAIR DANCE CLASS",
@@ -3087,7 +3044,7 @@
         "participating workshops",
         "sport"
       ],
-      "score": 82
+      "score": 64
     },
     {
       "title": "THE MIDNIGHT ARCANA: ANNIVERSARY SHOW",
@@ -3144,7 +3101,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 22
+      "score": 4
     },
     {
       "title": "Fabian. Der Gang vor die Hunde",
@@ -3203,7 +3160,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 62
+      "score": 44
     },
     {
       "title": "Vorverkauf Ermäßigt €15,00",
@@ -3260,7 +3217,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 15
+      "score": 0
     },
     {
       "title": "Eine Mords-Freundin",
@@ -3309,7 +3266,7 @@
         "theater",
         "near Charlottenburg"
       ],
-      "score": 71
+      "score": 53
     },
     {
       "title": "Eine Mords-Freundin",
@@ -3369,7 +3326,7 @@
         "theater",
         "near Charlottenburg"
       ],
-      "score": 55
+      "score": 37
     },
     {
       "title": "Christmas Garden Berlin",
@@ -3429,7 +3386,7 @@
         "outside events",
         "culture"
       ],
-      "score": 38
+      "score": 20
     },
     {
       "title": "Abendkasse Ermäßigt €17,00",
@@ -3486,7 +3443,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 9
+      "score": 0
     },
     {
       "title": "BREAK DANCE",
@@ -3545,7 +3502,7 @@
       "matched_categories": [
         "dancing"
       ],
-      "score": 50
+      "score": 32
     },
     {
       "title": "TWERK DANCE (Open Level)",
@@ -3605,7 +3562,7 @@
         "dancing",
         "music"
       ],
-      "score": 69
+      "score": 51
     },
     {
       "title": "REGGAETON DANCE",
@@ -3665,7 +3622,7 @@
         "dancing",
         "music"
       ],
-      "score": 69
+      "score": 51
     },
     {
       "title": "Führung Spezial Bühnenbild",
@@ -3715,7 +3672,7 @@
         "theater",
         "guided tours"
       ],
-      "score": 34
+      "score": 16
     },
     {
       "title": "iedereen (+ zychodok)",
@@ -3774,7 +3731,7 @@
       "matched_categories": [
         "music"
       ],
-      "score": 48
+      "score": 30
     },
     {
       "title": "Weihnachten mit Bibi & Tina – Das Musical",
@@ -3835,7 +3792,7 @@
         "theater",
         "musical"
       ],
-      "score": 55
+      "score": 37
     },
     {
       "title": "Vorverkauf €19,00",
@@ -3892,7 +3849,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 9
+      "score": 0
     },
     {
       "title": "BLINDED by DELIGHT Grand Show",
@@ -3940,7 +3897,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 37
+      "score": 19
     },
     {
       "title": "BLINDED by DELIGHT Grand Show",
@@ -3999,7 +3956,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 21
+      "score": 3
     },
     {
       "title": "Dating-Schatzsuche Berlin Prenzlauer Berg – Match Mission für 2",
@@ -4056,7 +4013,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 22
+      "score": 4
     },
     {
       "title": "Paarzeit-Schatzsuche Berlin Prenzlauer Berg: Ihr zwei. Eine Stadt. Eine Mission.",
@@ -4113,7 +4070,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 22
+      "score": 4
     },
     {
       "title": "Eintritt €20,00",
@@ -4170,7 +4127,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 9
+      "score": 0
     },
     {
       "title": "Die Weihnachtsgans Auguste",
@@ -4218,7 +4175,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 39
+      "score": 21
     },
     {
       "title": "Schneewittchen | Frau Holle (Schulvorstellung)",
@@ -4266,7 +4223,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 48
+      "score": 30
     },
     {
       "title": "In 80 Tagen um die Welt",
@@ -4314,7 +4271,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 39
+      "score": 21
     },
     {
       "title": "STARTUP PITCH NIGHT 2026",
@@ -4367,7 +4324,7 @@
         "music",
         "culture"
       ],
-      "score": 34
+      "score": 16
     },
     {
       "title": "Yoga Kurs",
@@ -4411,12 +4368,12 @@
       "event_id": "sha256:4a9480ac415232faa21bf7efdb12f4168e29a7cae1cc5e087fdfa4dc31ea6bbf",
       "price_status_canonical": "unknown",
       "price_status_schema": "1.0",
-      "stream": "sport",
+      "stream": "main",
       "matched_categories": [
         "participating workshops",
         "sport"
       ],
-      "score": 63
+      "score": 45
     },
     {
       "title": "A FUTURE HELD IN COMMON",
@@ -4462,7 +4419,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 60
+      "score": 42
     },
     {
       "title": "Das kleine hässliche Entlein | Schneewittchen",
@@ -4510,7 +4467,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 68
+      "score": 50
     },
     {
       "title": "Founder Meet&Greet & Cofounder Search: Red Hats Edition!",
@@ -4562,7 +4519,7 @@
       "matched_categories": [
         "entrepreneurial events"
       ],
-      "score": 64
+      "score": 46
     },
     {
       "title": "Medieval Christmas Market at RAW 🎄🔥 Social Butterfly Club 🦋",
@@ -4610,7 +4567,7 @@
       "matched_categories": [
         "social gatherings"
       ],
-      "score": 68
+      "score": 50
     },
     {
       "title": "Meditations Kurs Sahaja Yoga ( Polnisch/Deutsch )",
@@ -4654,12 +4611,12 @@
       "event_id": "sha256:41dcda594fc2c3d5b43eb464b6bef1b28acb4b2aaa1a6d7d93a4a256e784a32f",
       "price_status_canonical": "unknown",
       "price_status_schema": "1.0",
-      "stream": "sport",
+      "stream": "main",
       "matched_categories": [
         "participating workshops",
         "sport"
       ],
-      "score": 75
+      "score": 57
     },
     {
       "title": "Meet New People and Hangout in Mitte",
@@ -4707,7 +4664,7 @@
       "matched_categories": [
         "social gatherings"
       ],
-      "score": 59
+      "score": 41
     },
     {
       "title": "Cirque du Soleil ALIZÉ",
@@ -4755,7 +4712,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 68
+      "score": 50
     },
     {
       "title": "OPEN YOUR THIRD EYE. PSYCHIC DEVELOPMENT 👁",
@@ -4801,54 +4758,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 54
-    },
-    {
-      "title": "Die Zauberflöte",
-      "date": "2026-12-03",
-      "time": "19:00",
-      "price": null,
-      "category": "general",
-      "description": "19.00 Die Zauberflöte Tickets",
-      "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/die-zauberfloete.15/#event-154024",
-      "venue": "",
-      "source_url": "https://www.staatsoper-berlin.de/",
-      "has_detail_link": true,
-      "image_url": "https://thumbor-cache.webfactory.de/P31BZUviZXhJ4oA7slPaJBWn6Ss=/150x0/filters:strip_icc():blur(20):quality(10)/https%3A%2F%2Fwww.staatsoper-berlin.de%2Fdownloads-b%2Fde%2Fmedia%2F139%2Ffda3f2cbe9b7a6b5843992ec8b8a98d9%2Fzauberfl%25C3%25B6te_09_017.jpg",
-      "image_source": "page_content_image",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": null,
-      "price_max": null,
-      "price_status": "unknown",
-      "price_label": "Check site",
-      "free_admission_confirmed": false,
-      "offers": [],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "unknown",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/die-zauberfloete.15/#event-154024",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/die-zauberfloete.15/#event-154024",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "candidate",
-      "last_verified_at": null,
-      "event_id": "sha256:81ef6c79c551122dafec2241bd0f4821aecf8ed62634ab8637806d5b4014cf13",
-      "price_status_canonical": "unknown",
-      "price_status_schema": "1.0",
-      "alternate_source_urls": [],
-      "stream": "main",
-      "matched_categories": [],
-      "score": 48
+      "score": 36
     },
     {
       "title": "Madama Butterfly",
@@ -4896,7 +4806,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 59
+      "score": 41
     },
     {
       "title": "Soda Social Club",
@@ -4944,7 +4854,7 @@
       "matched_categories": [
         "social gatherings"
       ],
-      "score": 80
+      "score": 62
     },
     {
       "title": "\"Art\" (\"Kunst\")",
@@ -4993,7 +4903,7 @@
         "culture",
         "theater"
       ],
-      "score": 87
+      "score": 69
     },
     {
       "title": "Die Entführung aus dem Serail",
@@ -5042,7 +4952,7 @@
       ],
       "stream": "main",
       "matched_categories": [],
-      "score": 54
+      "score": 36
     },
     {
       "title": "DIE HEXEN VON BERNAU",
@@ -5091,7 +5001,7 @@
         "theater",
         "music"
       ],
-      "score": 90
+      "score": 72
     },
     {
       "title": "Einblicke: Open Space",
@@ -5141,55 +5051,7 @@
         "theater",
         "participating workshops"
       ],
-      "score": 93
-    },
-    {
-      "title": "Eine Minute der Menschheit",
-      "date": "2026-12-03",
-      "time": "19:30",
-      "price": null,
-      "category": "theater",
-      "description": "nach Stanisław Lem REGIE Anita Vulesica 19:30 Uhr Einführung Rangfoyer Uraufführung ab Klasse 10 DT Bühne 03.12.2026 20:00 → 22:00 Uhr Jetzt Karten kaufen",
-      "url": "https://www.deutschestheater.de/programm/produktionen/eine-minute-der-menschheit",
-      "venue": "",
-      "source_url": "https://www.deutschestheater.de/programm/spielplan",
-      "has_detail_link": true,
-      "image_url": "https://www.deutschestheater.de/fileadmin/_processed_/c/8/csm_web_MINUTE_Eike-Walkenhorst_a8dcc2271d.jpg",
-      "image_source": "page_content_image",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": null,
-      "price_max": null,
-      "price_status": "unknown",
-      "price_label": "Check site",
-      "free_admission_confirmed": false,
-      "offers": [],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "unknown",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://www.deutschestheater.de/programm/produktionen/eine-minute-der-menschheit",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://www.deutschestheater.de/programm/produktionen/eine-minute-der-menschheit",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "candidate",
-      "last_verified_at": null,
-      "event_id": "sha256:2679bbec8d128fcc97dae14b1050496054b607805ba540b5ef10bc34d0b4c472",
-      "price_status_canonical": "unknown",
-      "price_status_schema": "1.0",
-      "stream": "main",
-      "matched_categories": [
-        "theater"
-      ],
-      "score": 53
+      "score": 75
     },
     {
       "title": "Gevatter Tod | Rapunzel",
@@ -5237,7 +5099,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 68
+      "score": 50
     },
     {
       "title": "Poesie!",
@@ -5286,7 +5148,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 53
+      "score": 35
     },
     {
       "title": "Poesie! Nr. 1: Anna Vinnitskaya und Björn Kuhligk",
@@ -5334,7 +5196,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 58
+      "score": 40
     },
     {
       "title": "The Abduction from the Seraglio",
@@ -5383,7 +5245,7 @@
         "music",
         "theater"
       ],
-      "score": 78
+      "score": 60
     },
     {
       "title": "The Session",
@@ -5432,7 +5294,7 @@
         "culture",
         "music"
       ],
-      "score": 88
+      "score": 70
     },
     {
       "title": "WIR SIND AM LEBEN - Das Berlin Musical",
@@ -5482,7 +5344,7 @@
         "theater",
         "musical"
       ],
-      "score": 79
+      "score": 61
     },
     {
       "title": "20 Minuten",
@@ -5530,7 +5392,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 59
+      "score": 41
     },
     {
       "title": "20 Minuten",
@@ -5576,7 +5438,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 28
+      "score": 10
     },
     {
       "title": "AI as a Human Question",
@@ -5622,7 +5484,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 54
+      "score": 36
     },
     {
       "title": "Eine Minute der Menschheit",
@@ -5630,13 +5492,13 @@
       "time": "20:00",
       "price": null,
       "category": "theater",
-      "description": "DT Bühne 03.12.2026 20:00 → 22:00 Uhr Jetzt Karten kaufen",
-      "url": "https://ticket.deutschestheater.de/eventim.webshop/webticket/shop?event=22163",
-      "venue": "",
+      "description": "nach Stanisław Lem REGIE Anita Vulesica 19:30 Uhr Einführung Rangfoyer Uraufführung ab Klasse 10 DT Bühne 03.12.2026 20:00 → 22:00 Uhr Jetzt Karten kaufen",
+      "url": "https://www.deutschestheater.de/programm/produktionen/eine-minute-der-menschheit",
+      "venue": "Deutsches Theater Berlin",
       "source_url": "https://www.deutschestheater.de/programm/spielplan",
       "has_detail_link": true,
-      "image_url": "",
-      "image_source": "",
+      "image_url": "https://www.deutschestheater.de/fileadmin/_processed_/c/8/csm_web_MINUTE_Eike-Walkenhorst_a8dcc2271d.jpg",
+      "image_source": "page_content_image",
       "image_verified": null,
       "image_checked_at": "",
       "price_min": null,
@@ -5651,74 +5513,31 @@
       "evidence": {
         "price": {
           "source": "listing_card",
-          "url": "https://ticket.deutschestheater.de/eventim.webshop/webticket/shop?event=22163",
+          "url": "https://www.deutschestheater.de/programm/produktionen/eine-minute-der-menschheit",
           "observed_at": null
         },
         "status": {
           "source": "listing_card",
-          "url": "https://ticket.deutschestheater.de/eventim.webshop/webticket/shop?event=22163",
+          "url": "https://www.deutschestheater.de/programm/produktionen/eine-minute-der-menschheit",
           "observed_at": null
         }
       },
       "observed_at": null,
       "detail_link_status": "candidate",
       "last_verified_at": null,
-      "event_id": "sha256:d0a44e74c8f015bee7ccecec1a610428f367dd46745ce0bfd3f0852f0f942d2f",
+      "event_id": "sha256:2679bbec8d128fcc97dae14b1050496054b607805ba540b5ef10bc34d0b4c472",
       "price_status_canonical": "unknown",
       "price_status_schema": "1.0",
+      "alternate_source_urls": [
+        "https://ticket.deutschestheater.de/eventim.webshop/webticket/shop?event=22163",
+        "https://rausgegangen.de/en/berlin/eventsbydate/?geospatial_query_type=CITY&lat=52.5&lng=13.405&city=berlin&active_city_name=Berlin&start_date=2026-12-03&end_date=2026-12-17",
+        "https://rausgegangen.de/en/events/eine-minute-der-menschheit-14/"
+      ],
       "stream": "main",
       "matched_categories": [
         "theater"
       ],
-      "score": 53
-    },
-    {
-      "title": "Eine Minute der Menschheit",
-      "date": "2026-12-03",
-      "time": "20:00",
-      "price": null,
-      "category": "theater",
-      "description": "19 Today, 03. Dez | 20:00 Eine Minute der Menschheit Deutsches Theater Berlin keine Preisangabe Theater",
-      "url": "https://rausgegangen.de/en/events/eine-minute-der-menschheit-14/",
-      "venue": "Deutsches Theater Berlin",
-      "source_url": "https://rausgegangen.de/en/berlin/eventsbydate/?geospatial_query_type=CITY&lat=52.5&lng=13.405&city=berlin&active_city_name=Berlin&start_date=2026-12-03&end_date=2026-12-17",
-      "has_detail_link": true,
-      "image_url": "https://imageflow.rausgegangen.de/url/https%3A//s3.eu-central-1.amazonaws.com/rausgegangen/1y8yxe5kqsb5.jpg?width=384&height=216&mode=crop&format=webp&fit=cover",
-      "image_source": "event_card_image",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": null,
-      "price_max": null,
-      "price_status": "unknown",
-      "price_label": "Check site",
-      "free_admission_confirmed": false,
-      "offers": [],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "unknown",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://rausgegangen.de/en/events/eine-minute-der-menschheit-14/",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://rausgegangen.de/en/events/eine-minute-der-menschheit-14/",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "candidate",
-      "last_verified_at": null,
-      "event_id": "sha256:993ad2bd0fad3d50f85d3f475e6b9261ac770a551075d414aa130a1307393833",
-      "price_status_canonical": "unknown",
-      "price_status_schema": "1.0",
-      "stream": "main",
-      "matched_categories": [
-        "theater"
-      ],
-      "score": 68
+      "score": 50
     },
     {
       "title": "Joshua Burnside",
@@ -5766,7 +5585,7 @@
       "matched_categories": [
         "music"
       ],
-      "score": 60
+      "score": 42
     },
     {
       "title": "First Thursday Dance @",
@@ -5814,7 +5633,7 @@
       "matched_categories": [
         "dancing"
       ],
-      "score": 86
+      "score": 68
     },
     {
       "title": "Tausend Electronica: afrodisiac",
@@ -5860,7 +5679,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 66
+      "score": 48
     },
     {
       "title": "Zwamp - 3rd Edition",
@@ -5906,7 +5725,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 66
+      "score": 48
     },
     {
       "title": "Best Mistake @ Kitty Cheng",
@@ -5952,7 +5771,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 66
+      "score": 48
     },
     {
       "title": "Mississippi Records pres. A People’s History of Music",
@@ -6000,7 +5819,7 @@
       "matched_categories": [
         "music"
       ],
-      "score": 51
+      "score": 33
     },
     {
       "title": "Winter am THF: Wintermarkt",
@@ -6941,59 +6760,15 @@
       "event_id": "sha256:b8021e8ba82d10d4aa4eb55a60bd9002d81e23f7490606d98ae7d032e130d25d",
       "price_status_canonical": "confirmed_paid",
       "price_status_schema": "1.0",
+      "alternate_source_urls": [
+        "https://www.staatsoper-berlin.de/",
+        "https://www.staatsoper-berlin.de/de/veranstaltungen/nach-t-fuehrung.10795/#event-179799"
+      ],
       "stream": "main",
       "matched_categories": [
         "guided tours"
       ],
       "score": 64
-    },
-    {
-      "title": "Nach(t)führung",
-      "date": "2026-12-04",
-      "time": "22:30",
-      "price": 10.0,
-      "category": "guided tours",
-      "description": "22.30 Nach(t)führung Tickets",
-      "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/nach-t-fuehrung.10795/#event-179799",
-      "venue": "",
-      "source_url": "https://www.staatsoper-berlin.de/",
-      "has_detail_link": true,
-      "image_url": "",
-      "image_source": "",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": 10.0,
-      "price_max": 10.0,
-      "price_status": "known",
-      "price_label": "€10",
-      "free_admission_confirmed": false,
-      "offers": [],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "unknown",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/nach-t-fuehrung.10795/#event-179799",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/nach-t-fuehrung.10795/#event-179799",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "candidate",
-      "last_verified_at": null,
-      "event_id": "sha256:8dd463b9af7bbb8fbad0d466eb5081e77f261cdc2bf0e1764bbd0c7a43661768",
-      "price_status_canonical": "confirmed_paid",
-      "price_status_schema": "1.0",
-      "stream": "main",
-      "matched_categories": [
-        "guided tours"
-      ],
-      "score": 58
     },
     {
       "title": "FrühTanz - Back to Disco - Ausgehen für Erwachsene im Maxxim am KuDamm",
@@ -8729,57 +8504,13 @@
       "event_id": "sha256:a41facfe688df7e852a57a3f8546171fc8a12caa84f5f1e8b805e19ea8c02189",
       "price_status_canonical": "unknown",
       "price_status_schema": "1.0",
-      "alternate_source_urls": [],
+      "alternate_source_urls": [
+        "https://www.staatsoper-berlin.de/",
+        "https://www.staatsoper-berlin.de/de/veranstaltungen/la-boheme.24/#event-154366"
+      ],
       "stream": "main",
       "matched_categories": [],
       "score": 64
-    },
-    {
-      "title": "La Bohème",
-      "date": "2026-12-04",
-      "time": "19:30",
-      "price": null,
-      "category": "general",
-      "description": "19.30 La Bohème Tickets",
-      "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/la-boheme.24/#event-154366",
-      "venue": "",
-      "source_url": "https://www.staatsoper-berlin.de/",
-      "has_detail_link": true,
-      "image_url": "https://thumbor-cache.webfactory.de/pHTOTlFUDkx_5CuEy52bfEeansk=/150x0/filters:strip_icc():blur(20):quality(10)/https%3A%2F%2Fwww.staatsoper-berlin.de%2Fdownloads-b%2Fde%2Fmedia%2F45454%2F44bee07ce0211f0b56e1436cf5924792%2FBoh%25C3%25A8me%2520036_Monika%2520Rittershaus.jpg",
-      "image_source": "page_content_image",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": null,
-      "price_max": null,
-      "price_status": "unknown",
-      "price_label": "Check site",
-      "free_admission_confirmed": false,
-      "offers": [],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "unknown",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/la-boheme.24/#event-154366",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/la-boheme.24/#event-154366",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "candidate",
-      "last_verified_at": null,
-      "event_id": "sha256:472c7282906ad4cf47557c2c62baf22d163b38b87c2a588bcadf9e14c2967b33",
-      "price_status_canonical": "unknown",
-      "price_status_schema": "1.0",
-      "alternate_source_urls": [],
-      "stream": "main",
-      "matched_categories": [],
-      "score": 58
     },
     {
       "title": "LA VIE EN ROSE - Sonderkonzert zu 110 Jahre Edith Piaf",
@@ -9588,7 +9319,7 @@
       "matched_categories": [
         "sport"
       ],
-      "score": 70
+      "score": 74
     },
     {
       "title": "Makers Market Moabit - Christmas Market Editioin",
@@ -9634,7 +9365,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 56
+      "score": 60
     },
     {
       "title": "Kekse backen für die Wärmestube",
@@ -9680,7 +9411,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 64
+      "score": 68
     },
     {
       "title": "silent green Winterfest 2026",
@@ -9724,12 +9455,15 @@
       "event_id": "sha256:e34a46610a8333078e78a3a33e33c3e6c826386c0d9c79519e7ee1ea64ad9128",
       "price_status_canonical": "confirmed_free",
       "price_status_schema": "1.0",
+      "alternate_source_urls": [
+        "https://www.silent-green.net/en/events"
+      ],
       "stream": "main",
       "matched_categories": [
         "culture",
         "music"
       ],
-      "score": 94
+      "score": 98
     },
     {
       "title": "Sonic Matters VII – Independent Label Market",
@@ -9773,11 +9507,14 @@
       "event_id": "sha256:cc4e8ed05eb5f095ed0d6372827b0c6b1a9a2067ab923bd4c3f93ad3adce2c0d",
       "price_status_canonical": "confirmed_free",
       "price_status_schema": "1.0",
+      "alternate_source_urls": [
+        "https://www.silent-green.net/en/events"
+      ],
       "stream": "main",
       "matched_categories": [
         "culture"
       ],
-      "score": 76
+      "score": 80
     },
     {
       "title": "Kostenlose Druckaktion: X-Mas-Geschenkpapier",
@@ -9825,7 +9562,7 @@
       "matched_categories": [
         "culture"
       ],
-      "score": 76
+      "score": 80
     },
     {
       "title": "Green Silk Want: The Erotic of Exile",
@@ -9874,7 +9611,7 @@
         "culture",
         "participating workshops"
       ],
-      "score": 57
+      "score": 61
     },
     {
       "title": "Coffee Run Club Lichtenberg",
@@ -9937,7 +9674,7 @@
         "entrepreneurial events",
         "sport"
       ],
-      "score": 64
+      "score": 68
     },
     {
       "title": "LOVE in Berlin - English Comedy Show - the Good, the Bad, and the Ugly",
@@ -9996,7 +9733,7 @@
       "matched_categories": [
         "culture"
       ],
-      "score": 78
+      "score": 82
     },
     {
       "title": "Wintervögel auf Nahrungssuche",
@@ -10042,7 +9779,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 40
+      "score": 44
     },
     {
       "title": "Vor Fuehrung",
@@ -10090,7 +9827,7 @@
       "matched_categories": [
         "guided tours"
       ],
-      "score": 42
+      "score": 46
     },
     {
       "title": "Vor-Führung",
@@ -10138,7 +9875,7 @@
       "matched_categories": [
         "guided tours"
       ],
-      "score": 42
+      "score": 46
     },
     {
       "title": "Berlin Dreams vs. Eisbären Bremerhaven 2",
@@ -10197,7 +9934,7 @@
       "matched_categories": [
         "sport"
       ],
-      "score": 71
+      "score": 75
     },
     {
       "title": "Good Old Times Party in der Partyhütte | Winterwelt Grünau",
@@ -10254,7 +9991,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 66
+      "score": 70
     },
     {
       "title": "Klaviermusik zur Weihnachtszeit",
@@ -10302,7 +10039,7 @@
       "matched_categories": [
         "music"
       ],
-      "score": 60
+      "score": 64
     },
     {
       "title": "DTB Maximum Rock Night Weihnachtsfeier",
@@ -10359,7 +10096,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 78
+      "score": 82
     },
     {
       "title": "Move iT! – die 90er Party",
@@ -10416,7 +10153,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 78
+      "score": 82
     },
     {
       "title": "NERDISTAN X-MAS BASH",
@@ -10473,7 +10210,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 58
+      "score": 62
     },
     {
       "title": "Queer Ping Pong #2",
@@ -10521,7 +10258,7 @@
       "matched_categories": [
         "music"
       ],
-      "score": 54
+      "score": 58
     },
     {
       "title": "Pippi Langstrumpf feiert Weihnachten",
@@ -10569,7 +10306,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 68
+      "score": 72
     },
     {
       "title": "Planet [wanderer]",
@@ -10628,7 +10365,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 71
+      "score": 75
     },
     {
       "title": "Small Great House 'Season Closing 2026' with Nat Wendell b2b Mike Starr",
@@ -10687,7 +10424,7 @@
       "matched_categories": [
         "music"
       ],
-      "score": 96
+      "score": 100
     },
     {
       "title": "Nach(t)führung",
@@ -10735,7 +10472,7 @@
       "matched_categories": [
         "guided tours"
       ],
-      "score": 54
+      "score": 58
     },
     {
       "title": "DER HAUPTMANN VON KÖPENICK",
@@ -10795,7 +10532,7 @@
         "music",
         "theater"
       ],
-      "score": 77
+      "score": 81
     },
     {
       "title": "The Big Gay Nativity Play",
@@ -10854,7 +10591,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 59
+      "score": 63
     },
     {
       "title": "Best Of True Crime Slam | Renaissance Theater",
@@ -10913,7 +10650,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 68
+      "score": 72
     },
     {
       "title": "Bear Milk presents \"Milk Hard\" (Improv Comedy)",
@@ -10972,7 +10709,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 44
+      "score": 48
     },
     {
       "title": "Eastern European Comedy Special #74",
@@ -11029,7 +10766,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 30
+      "score": 34
     },
     {
       "title": "LIBERTY CRUISE",
@@ -11088,55 +10825,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 59
-    },
-    {
-      "title": "Führung",
-      "date": "2026-12-05",
-      "time": "00:00",
-      "price": 15.0,
-      "category": "guided tours",
-      "description": "Sa. 05.12. Tagesvorschau schliessen 14.00 Führung Tickets 16.00 Führung Tickets 17.45 Vor-Führung 19.00 Die Zauberflöte Tickets 22.30 Nach(t)führung Tickets",
-      "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/fuehrung.3686/#event-179755",
-      "venue": "",
-      "source_url": "https://www.staatsoper-berlin.de/",
-      "has_detail_link": true,
-      "image_url": "https://thumbor-cache.webfactory.de/2rVit_wgkNssdNWFzdn2kDs_Tik=/150x0/filters:strip_icc():blur(20):quality(10)/https%3A%2F%2Fwww.staatsoper-berlin.de%2Fdownloads-b%2Fde%2Fmedia%2F15327%2F07a48ecbd7cba4f04d5f2638baa8d486%2FSTAATSOPER--%25C2%25AEEbener-4011-1%2520klein.jpg",
-      "image_source": "page_content_image",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": 15.0,
-      "price_max": 15.0,
-      "price_status": "known",
-      "price_label": "€15",
-      "free_admission_confirmed": false,
-      "offers": [],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "unknown",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/fuehrung.3686/#event-179755",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/fuehrung.3686/#event-179755",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "candidate",
-      "last_verified_at": null,
-      "event_id": "sha256:c1660e3723a9600764c88855f9f40a66449bff000555c0381fccdccead5619fe",
-      "price_status_canonical": "confirmed_paid",
-      "price_status_schema": "1.0",
-      "stream": "main",
-      "matched_categories": [
-        "guided tours"
-      ],
-      "score": 22
+      "score": 63
     },
     {
       "title": "Führung",
@@ -11180,11 +10869,15 @@
       "event_id": "sha256:b1a6ed79cf023221d48b22071e0d38f2c41025df976509849054f1c344ceccef",
       "price_status_canonical": "confirmed_paid",
       "price_status_schema": "1.0",
+      "alternate_source_urls": [
+        "https://www.staatsoper-berlin.de/",
+        "https://www.staatsoper-berlin.de/de/veranstaltungen/fuehrung.3686/#event-179755"
+      ],
       "stream": "main",
       "matched_categories": [
         "guided tours"
       ],
-      "score": 36
+      "score": 40
     },
     {
       "title": "Social Media unter 14: Verbieten oder begleiten? – Talk",
@@ -11244,7 +10937,7 @@
         "social gatherings",
         "culture"
       ],
-      "score": 49
+      "score": 53
     },
     {
       "title": "Twerk Dance (Beginners)",
@@ -11295,7 +10988,7 @@
         "culture",
         "musical"
       ],
-      "score": 74
+      "score": 78
     },
     {
       "title": "Führung",
@@ -11343,7 +11036,7 @@
       "matched_categories": [
         "guided tours"
       ],
-      "score": 30
+      "score": 34
     },
     {
       "title": "Mad Monkey - Die Show | Late Night",
@@ -11400,7 +11093,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 24
+      "score": 28
     },
     {
       "title": "A Berlin Drag Queens CHRISTMAS SHOW by DUCT TAPE",
@@ -11462,7 +11155,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 64
+      "score": 68
     },
     {
       "title": "MUSIC PRODUCTION CLASS",
@@ -11511,7 +11204,7 @@
         "music",
         "participating workshops"
       ],
-      "score": 52
+      "score": 56
     },
     {
       "title": "Berlins verborgener Soundtrack",
@@ -11561,7 +11254,7 @@
         "culture",
         "guided tours"
       ],
-      "score": 32
+      "score": 36
     },
     {
       "title": "Führung Baustelle Stammhaus",
@@ -11610,7 +11303,7 @@
       "matched_categories": [
         "guided tours"
       ],
-      "score": 22
+      "score": 26
     },
     {
       "title": "Event Details",
@@ -11658,7 +11351,7 @@
       "matched_categories": [
         "culture"
       ],
-      "score": 0
+      "score": 4
     },
     {
       "title": "Moderate to high intensity football",
@@ -11706,7 +11399,7 @@
       "matched_categories": [
         "sport"
       ],
-      "score": 28
+      "score": 32
     },
     {
       "title": "40 km, 5,5 km/h: Nordinsel",
@@ -11756,7 +11449,7 @@
       ],
       "stream": "main",
       "matched_categories": [],
-      "score": 34
+      "score": 38
     },
     {
       "title": "Day Trip to Quedlinburg Christmas Market🎄🏰",
@@ -11802,7 +11495,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 34
+      "score": 38
     },
     {
       "title": "Hike & dine: Christmas Market in Himmelpfort [8/max. 16km]",
@@ -11852,7 +11545,7 @@
       ],
       "stream": "main",
       "matched_categories": [],
-      "score": 34
+      "score": 38
     },
     {
       "title": "Founders Running Club :: Berlin",
@@ -11905,7 +11598,7 @@
         "entrepreneurial events",
         "sport"
       ],
-      "score": 58
+      "score": 62
     },
     {
       "title": "Workshop: Sanfte Kraft des Lachens",
@@ -11956,7 +11649,7 @@
         "theater",
         "sport"
       ],
-      "score": 75
+      "score": 79
     },
     {
       "title": "Führung Baustelle Stammhaus",
@@ -12004,7 +11697,7 @@
       "matched_categories": [
         "guided tours"
       ],
-      "score": 59
+      "score": 63
     },
     {
       "title": "Eine Reise durch Brasilien",
@@ -12053,7 +11746,7 @@
         "theater",
         "dancing"
       ],
-      "score": 77
+      "score": 81
     },
     {
       "title": "Führung Baustelle Stammhaus",
@@ -12101,7 +11794,7 @@
       "matched_categories": [
         "guided tours"
       ],
-      "score": 67
+      "score": 71
     },
     {
       "title": "Public Guided Tour in German",
@@ -12149,7 +11842,7 @@
       "matched_categories": [
         "guided tours"
       ],
-      "score": 67
+      "score": 71
     },
     {
       "title": "Via Dragon and Devil to Santa: 10 km hike to the X-mas market at Domäne Dahlem",
@@ -12197,7 +11890,7 @@
       "matched_categories": [
         "culture"
       ],
-      "score": 40
+      "score": 44
     },
     {
       "title": "Backstage Tour",
@@ -12245,7 +11938,7 @@
       "matched_categories": [
         "guided tours"
       ],
-      "score": 57
+      "score": 61
     },
     {
       "title": "Breath to the Beat",
@@ -12293,7 +11986,7 @@
       "matched_categories": [
         "social gatherings"
       ],
-      "score": 65
+      "score": 69
     },
     {
       "title": "What if the Conditions Were Shaped by Many? Open-source approaches to resisting exhaustion",
@@ -12341,7 +12034,7 @@
       "matched_categories": [
         "dancing"
       ],
-      "score": 84
+      "score": 88
     },
     {
       "title": "Espresso-Konzert",
@@ -12390,7 +12083,7 @@
         "music",
         "participating workshops"
       ],
-      "score": 87
+      "score": 91
     },
     {
       "title": "Guided Tour",
@@ -12438,7 +12131,7 @@
       "matched_categories": [
         "guided tours"
       ],
-      "score": 67
+      "score": 71
     },
     {
       "title": "Lemon Tree Clothing Swap & Upcycling",
@@ -12484,7 +12177,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 48
+      "score": 52
     },
     {
       "title": "Familien-Führung",
@@ -12533,7 +12226,7 @@
       "matched_categories": [
         "guided tours"
       ],
-      "score": 51
+      "score": 55
     },
     {
       "title": "DISCO - Acrobatics * Dinner * Dance",
@@ -12581,7 +12274,7 @@
       "matched_categories": [
         "dancing"
       ],
-      "score": 84
+      "score": 88
     },
     {
       "title": "Family Concert: The Nutcracker (In German Language)",
@@ -12630,7 +12323,7 @@
         "music",
         "dancing"
       ],
-      "score": 89
+      "score": 93
     },
     {
       "title": "Liftclub Meetup : Coffee & Chat ☕💪",
@@ -12682,7 +12375,7 @@
         "social gatherings",
         "sport"
       ],
-      "score": 79
+      "score": 83
     },
     {
       "title": "Little Lord Fauntleroy – The Musical",
@@ -12732,7 +12425,7 @@
         "theater",
         "musical"
       ],
-      "score": 63
+      "score": 67
     },
     {
       "title": "Mit aller Kraft liegen lassen",
@@ -12780,7 +12473,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 78
+      "score": 82
     },
     {
       "title": "Who How What Christmas?",
@@ -12828,7 +12521,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 69
+      "score": 73
     },
     {
       "title": "Yoga & Paint",
@@ -12876,7 +12569,7 @@
       "matched_categories": [
         "sport"
       ],
-      "score": 62
+      "score": 66
     },
     {
       "title": "„Süßer die Glocken nie klingen“ – Das traditionelle Adventssingen der Berlin Comedian Harmonists",
@@ -12925,7 +12618,7 @@
         "music",
         "near Charlottenburg"
       ],
-      "score": 78
+      "score": 82
     },
     {
       "title": "Alexandra Maciá / Zustand D. / Winona Lin / Frictive Frequencies",
@@ -12971,7 +12664,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 42
+      "score": 46
     },
     {
       "title": "Einblicke: Workshop",
@@ -13019,7 +12712,7 @@
       "matched_categories": [
         "participating workshops"
       ],
-      "score": 63
+      "score": 67
     },
     {
       "title": "Green Silk Want: The Erotic of Exile",
@@ -13067,7 +12760,7 @@
       "matched_categories": [
         "participating workshops"
       ],
-      "score": 55
+      "score": 59
     },
     {
       "title": "Nachtmusiken I: Mozarts Clavichord",
@@ -13114,7 +12807,7 @@
       "alternate_source_urls": [],
       "stream": "main",
       "matched_categories": [],
-      "score": 60
+      "score": 64
     },
     {
       "title": "Schneewittchen | Das tapfere Schneiderlein",
@@ -13162,7 +12855,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 90
+      "score": 94
     },
     {
       "title": "Serenades I: Mozart's clavichord",
@@ -13208,7 +12901,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 76
+      "score": 80
     },
     {
       "title": "Alexandra Maciá / Zustand D. / Winona Lin / Frictive Frequencies",
@@ -13257,7 +12950,7 @@
         "music",
         "theater"
       ],
-      "score": 84
+      "score": 88
     },
     {
       "title": "Angst und Schrecken in Mykene",
@@ -13305,7 +12998,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 90
+      "score": 94
     },
     {
       "title": "Die Umsiedler*innen: Ackern gegen das Anthropozän",
@@ -13354,7 +13047,7 @@
         "theater",
         "culture"
       ],
-      "score": 83
+      "score": 87
     },
     {
       "title": "Die Zauberfloete",
@@ -13400,7 +13093,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 54
+      "score": 58
     },
     {
       "title": "Die Zauberflöte",
@@ -13413,7 +13106,7 @@
       "venue": "Staatsoper Unter den Linden",
       "source_url": "https://www.berlin-buehnen.de/en/schedule",
       "has_detail_link": true,
-      "image_url": "",
+      "image_url": "https://thumbor-cache.webfactory.de/P31BZUviZXhJ4oA7slPaJBWn6Ss=/150x0/filters:strip_icc():blur(20):quality(10)/https%3A%2F%2Fwww.staatsoper-berlin.de%2Fdownloads-b%2Fde%2Fmedia%2F139%2Ffda3f2cbe9b7a6b5843992ec8b8a98d9%2Fzauberfl%25C3%25B6te_09_017.jpg",
       "image_source": "",
       "image_verified": null,
       "image_checked_at": "",
@@ -13444,59 +13137,16 @@
       "event_id": "sha256:2e4b9a1fab390b07ab52b84719dee3c619be005a52653723bfaf7aa84fa60d15",
       "price_status_canonical": "unknown",
       "price_status_schema": "1.0",
+      "alternate_source_urls": [
+        "https://www.staatsoper-berlin.de/",
+        "https://www.staatsoper-berlin.de/de/veranstaltungen/die-zauberfloete.15/#event-154025"
+      ],
       "stream": "main",
       "matched_categories": [
         "music",
         "theater"
       ],
-      "score": 84
-    },
-    {
-      "title": "Die Zauberflöte",
-      "date": "2026-12-05",
-      "time": "19:00",
-      "price": null,
-      "category": "general",
-      "description": "19.00 Die Zauberflöte Tickets",
-      "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/die-zauberfloete.15/#event-154025",
-      "venue": "",
-      "source_url": "https://www.staatsoper-berlin.de/",
-      "has_detail_link": true,
-      "image_url": "https://thumbor-cache.webfactory.de/P31BZUviZXhJ4oA7slPaJBWn6Ss=/150x0/filters:strip_icc():blur(20):quality(10)/https%3A%2F%2Fwww.staatsoper-berlin.de%2Fdownloads-b%2Fde%2Fmedia%2F139%2Ffda3f2cbe9b7a6b5843992ec8b8a98d9%2Fzauberfl%25C3%25B6te_09_017.jpg",
-      "image_source": "page_content_image",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": null,
-      "price_max": null,
-      "price_status": "unknown",
-      "price_label": "Check site",
-      "free_admission_confirmed": false,
-      "offers": [],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "unknown",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/die-zauberfloete.15/#event-154025",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/die-zauberfloete.15/#event-154025",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "candidate",
-      "last_verified_at": null,
-      "event_id": "sha256:1333cf3de274588aafcb83af3c4752b23f215da63fbc9a05a6d6a8afa9de3da7",
-      "price_status_canonical": "unknown",
-      "price_status_schema": "1.0",
-      "alternate_source_urls": [],
-      "stream": "main",
-      "matched_categories": [],
-      "score": 54
+      "score": 88
     },
     {
       "title": "Fabrice Richter-Reichhelm & SinfonieOrchester Tempelhof unplugged",
@@ -13545,7 +13195,7 @@
         "culture",
         "music"
       ],
-      "score": 94
+      "score": 98
     },
     {
       "title": "Konzerthausorchester Berlin, Thomanerchor Leipzig",
@@ -13594,7 +13244,7 @@
         "music",
         "participating workshops"
       ],
-      "score": 99
+      "score": 100
     },
     {
       "title": "Mit aller Kraft liegen lassen",
@@ -13642,7 +13292,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 90
+      "score": 94
     },
     {
       "title": "Music of Many",
@@ -13694,7 +13344,7 @@
         "music",
         "culture"
       ],
-      "score": 86
+      "score": 90
     },
     {
       "title": "Sip Happens! Saturday Social @ Kodex Bierhaus 🍺",
@@ -13742,7 +13392,7 @@
       "matched_categories": [
         "social gatherings"
       ],
-      "score": 86
+      "score": 90
     },
     {
       "title": "THE BEAR | Show #111",
@@ -13790,7 +13440,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 64
+      "score": 68
     },
     {
       "title": "BEST OF TRUE CRIME SLAM",
@@ -13836,7 +13486,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 54
+      "score": 58
     },
     {
       "title": "BLINDED by DELIGHT Grand Show",
@@ -13884,7 +13534,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 55
+      "score": 59
     },
     {
       "title": "Crown Ballet - Schwanensee mit Orchester",
@@ -13979,7 +13629,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 54
+      "score": 58
     },
     {
       "title": "Ehekracher",
@@ -14027,7 +13677,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 90
+      "score": 94
     },
     {
       "title": "Future is Now",
@@ -14076,7 +13726,7 @@
         "music",
         "theater"
       ],
-      "score": 84
+      "score": 88
     },
     {
       "title": "Guest concert",
@@ -14124,7 +13774,7 @@
       "matched_categories": [
         "music"
       ],
-      "score": 94
+      "score": 98
     },
     {
       "title": "Little Lord Fauntleroy – The Musical",
@@ -14174,7 +13824,7 @@
         "theater",
         "musical"
       ],
-      "score": 75
+      "score": 79
     },
     {
       "title": "Madama Butterfly",
@@ -14220,7 +13870,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 54
+      "score": 58
     },
     {
       "title": "Ophelia’s Got Talent",
@@ -14268,7 +13918,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 74
+      "score": 78
     },
     {
       "title": "The Abduction from the Seraglio",
@@ -14317,7 +13967,7 @@
         "music",
         "theater"
       ],
-      "score": 84
+      "score": 88
     },
     {
       "title": "Beate Invites /// F*CD",
@@ -14363,7 +14013,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 72
+      "score": 76
     },
     {
       "title": "Gier",
@@ -14373,7 +14023,7 @@
       "category": "theater",
       "description": "von Sarah Kane REGIE Christopher Rüping Übernahme vom Schauspielhaus Zürich DT Bühne 05.12.2026 20:00 → 21:45 Uhr Jetzt Karten kaufen",
       "url": "https://www.deutschestheater.de/programm/produktionen/gier",
-      "venue": "",
+      "venue": "Deutsches Theater Berlin",
       "source_url": "https://www.deutschestheater.de/programm/spielplan",
       "has_detail_link": true,
       "image_url": "https://www.deutschestheater.de/fileadmin/_processed_/f/e/csm_Chen_Emilie_Yan__c_Oliver_Buchlatki_149c2a289f.jpg",
@@ -14407,60 +14057,15 @@
       "event_id": "sha256:aaf6eb57c44d6072471a91d601f0a987f0a344973be0e239565be25bc6f74616",
       "price_status_canonical": "unknown",
       "price_status_schema": "1.0",
-      "alternate_source_urls": [],
+      "alternate_source_urls": [
+        "https://rausgegangen.de/en/berlin/eventsbydate/?geospatial_query_type=CITY&lat=52.5&lng=13.405&city=berlin&active_city_name=Berlin&start_date=2026-12-03&end_date=2026-12-17",
+        "https://rausgegangen.de/en/events/gier-37/"
+      ],
       "stream": "main",
       "matched_categories": [
         "theater"
       ],
-      "score": 59
-    },
-    {
-      "title": "Gier",
-      "date": "2026-12-05",
-      "time": "20:00",
-      "price": null,
-      "category": "theater",
-      "description": "19 Sa, 05. Dez | 20:00 Gier Deutsches Theater Berlin keine Preisangabe Theater",
-      "url": "https://rausgegangen.de/en/events/gier-37/",
-      "venue": "Deutsches Theater Berlin",
-      "source_url": "https://rausgegangen.de/en/berlin/eventsbydate/?geospatial_query_type=CITY&lat=52.5&lng=13.405&city=berlin&active_city_name=Berlin&start_date=2026-12-03&end_date=2026-12-17",
-      "has_detail_link": true,
-      "image_url": "https://imageflow.rausgegangen.de/url/https%3A//s3.eu-central-1.amazonaws.com/rausgegangen/7zfxlr7erlqp.jpg?width=450&height=253&mode=crop&format=webp&fit=cover",
-      "image_source": "event_card_image",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": null,
-      "price_max": null,
-      "price_status": "unknown",
-      "price_label": "Check site",
-      "free_admission_confirmed": false,
-      "offers": [],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "unknown",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://rausgegangen.de/en/events/gier-37/",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://rausgegangen.de/en/events/gier-37/",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "candidate",
-      "last_verified_at": null,
-      "event_id": "sha256:4a7747d1cb4da9833b6129d6defcba3afe884d5a29d3db6e9c31024cc975d990",
-      "price_status_canonical": "unknown",
-      "price_status_schema": "1.0",
-      "stream": "main",
-      "matched_categories": [
-        "theater"
-      ],
-      "score": 74
+      "score": 78
     },
     {
       "title": "Local Love Service",
@@ -14506,7 +14111,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 72
+      "score": 76
     },
     {
       "title": "Mapping the Right: Folge 2 – „Brandmauer“",
@@ -14552,7 +14157,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 60
+      "score": 64
     },
     {
       "title": "Wie Grischa mit einer verwegenen Idee beinahe den Weltfrieden auslöste",
@@ -14598,7 +14203,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 54
+      "score": 58
     },
     {
       "title": "bUm CLOSING PARTY",
@@ -14644,7 +14249,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 72
+      "score": 76
     },
     {
       "title": "Tausend House: Superlover",
@@ -14692,7 +14297,7 @@
       "matched_categories": [
         "music"
       ],
-      "score": 90
+      "score": 94
     },
     {
       "title": "Break @WAU",
@@ -14740,7 +14345,7 @@
       "matched_categories": [
         "music"
       ],
-      "score": 60
+      "score": 64
     },
     {
       "title": "MICHAEL CANITROT",
@@ -14786,101 +14391,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 39
-    },
-    {
-      "title": "silent green Winterfest 2026",
-      "date": "2026-12-05",
-      "time": "",
-      "price": null,
-      "category": "general",
-      "description": "silent green presents 05.12.2026 – 06.12.2026",
-      "url": "https://www.silent-green.net/en/events",
-      "venue": "",
-      "source_url": "https://www.silent-green.net/en/events",
-      "has_detail_link": false,
-      "image_url": "",
-      "image_source": "",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": null,
-      "price_max": null,
-      "price_status": "unknown",
-      "price_label": "Check site",
-      "free_admission_confirmed": false,
-      "offers": [],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "unknown",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://www.silent-green.net/en/events",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://www.silent-green.net/en/events",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "missing",
-      "last_verified_at": null,
-      "event_id": "sha256:55f56073f82c145e67573734f1e8bcdd2f2aaaa5a124f0ed5d2f49792be10b7e",
-      "price_status_canonical": "unknown",
-      "price_status_schema": "1.0",
-      "alternate_source_urls": [],
-      "stream": "main",
-      "matched_categories": [],
-      "score": 27
-    },
-    {
-      "title": "Sonic Matters VII – Independent Label Market",
-      "date": "2026-12-05",
-      "time": "",
-      "price": null,
-      "category": "general",
-      "description": "silent green presents 05.12.2026 – 06.12.2026",
-      "url": "https://www.silent-green.net/en/events",
-      "venue": "",
-      "source_url": "https://www.silent-green.net/en/events",
-      "has_detail_link": false,
-      "image_url": "",
-      "image_source": "",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": null,
-      "price_max": null,
-      "price_status": "unknown",
-      "price_label": "Check site",
-      "free_admission_confirmed": false,
-      "offers": [],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "unknown",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://www.silent-green.net/en/events",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://www.silent-green.net/en/events",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "missing",
-      "last_verified_at": null,
-      "event_id": "sha256:eb8cd988b6c718886fdc94b1e6797b77d41043932a6329c41801586320c050ab",
-      "price_status_canonical": "unknown",
-      "price_status_schema": "1.0",
-      "alternate_source_urls": [],
-      "stream": "main",
-      "matched_categories": [],
-      "score": 27
+      "score": 43
     },
     {
       "title": "Alexa Weihnachtsprogramm - Meet me under the christmas lights",
@@ -15873,7 +15384,7 @@
     {
       "title": "Führung",
       "date": "2026-12-06",
-      "time": "00:00",
+      "time": "15:00",
       "price": 15.0,
       "category": "guided tours",
       "description": "So. 06.12. Tagesvorschau schliessen 13.00 Führung ausverkauft 15.00 Führung Tickets 16.45 Vor-Führung 18.00 La Bohème Tickets 21.00 Nach(t)führung Tickets",
@@ -15912,54 +15423,9 @@
       "event_id": "sha256:9f5b0a3b45f2dc784d951c964625cb6c229ad988c5d84c8bb07ca8156adafebc",
       "price_status_canonical": "confirmed_paid",
       "price_status_schema": "1.0",
-      "stream": "main",
-      "matched_categories": [
-        "guided tours"
+      "alternate_source_urls": [
+        "https://www.staatsoper-berlin.de/de/veranstaltungen/fuehrung.3686/#event-179758"
       ],
-      "score": 22
-    },
-    {
-      "title": "Führung",
-      "date": "2026-12-06",
-      "time": "15:00",
-      "price": 15.0,
-      "category": "guided tours",
-      "description": "15.00 Führung Tickets",
-      "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/fuehrung.3686/#event-179758",
-      "venue": "",
-      "source_url": "https://www.staatsoper-berlin.de/",
-      "has_detail_link": true,
-      "image_url": "https://thumbor-cache.webfactory.de/2rVit_wgkNssdNWFzdn2kDs_Tik=/150x0/filters:strip_icc():blur(20):quality(10)/https%3A%2F%2Fwww.staatsoper-berlin.de%2Fdownloads-b%2Fde%2Fmedia%2F15327%2F07a48ecbd7cba4f04d5f2638baa8d486%2FSTAATSOPER--%25C2%25AEEbener-4011-1%2520klein.jpg",
-      "image_source": "page_content_image",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": 15.0,
-      "price_max": 15.0,
-      "price_status": "known",
-      "price_label": "€15",
-      "free_admission_confirmed": false,
-      "offers": [],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "unknown",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/fuehrung.3686/#event-179758",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/fuehrung.3686/#event-179758",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "candidate",
-      "last_verified_at": null,
-      "event_id": "sha256:e90a2d2b2042b9cba2e5a2bc899185f1f3a7eeb15f193785c577df9f35f007a9",
-      "price_status_canonical": "confirmed_paid",
-      "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [
         "guided tours"
@@ -16340,57 +15806,15 @@
       "event_id": "sha256:13c04b64a1c7e356d19470609c1edbd6ea4990cb34333d98dbcdafa54292bbee",
       "price_status_canonical": "unknown",
       "price_status_schema": "1.0",
+      "alternate_source_urls": [
+        "https://renaissance-theater.de/spielplan/",
+        "https://renaissance-theater.de/produktion/berliner-portraet-galerie-geburtshelfer-der-literatur-folge-2-der-einaudi-verlag/"
+      ],
       "stream": "main",
       "matched_categories": [
         "theater"
       ],
       "score": 44
-    },
-    {
-      "title": "BERLINER PORTRÄT GALERIE - GEBURTSHELFER DER LITERATUR FOLGE 2: DER EINAUDI VERLAG",
-      "date": "2026-12-06",
-      "time": "11:30",
-      "price": null,
-      "category": "general",
-      "description": "11.30 BERLINER PORTRÄT GALERIE - GEBURTSHELFER DER LITERATUR FOLGE 2: DER EINAUDI VERLAG Matinee von und mit Maria Hartmann - als Gast: Gesine Cukrowski Im Foyer Matinee",
-      "url": "https://renaissance-theater.de/produktion/berliner-portraet-galerie-geburtshelfer-der-literatur-folge-2-der-einaudi-verlag/",
-      "venue": "",
-      "source_url": "https://renaissance-theater.de/spielplan/",
-      "has_detail_link": true,
-      "image_url": "",
-      "image_source": "",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": null,
-      "price_max": null,
-      "price_status": "unknown",
-      "price_label": "Check site",
-      "free_admission_confirmed": false,
-      "offers": [],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "unknown",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://renaissance-theater.de/produktion/berliner-portraet-galerie-geburtshelfer-der-literatur-folge-2-der-einaudi-verlag/",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://renaissance-theater.de/produktion/berliner-portraet-galerie-geburtshelfer-der-literatur-folge-2-der-einaudi-verlag/",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "candidate",
-      "last_verified_at": null,
-      "event_id": "sha256:d7128ebffce3d39608df1c0e9cc45075272a6cfe00ccc7bfecce26e20a9ecfca",
-      "price_status_canonical": "unknown",
-      "price_status_schema": "1.0",
-      "stream": "main",
-      "matched_categories": [],
-      "score": 8
     },
     {
       "title": "Historische Führung",
@@ -17503,55 +16927,6 @@
       "score": 76
     },
     {
-      "title": "La Boheme",
-      "date": "2026-12-06",
-      "time": "18:00",
-      "price": null,
-      "category": "general",
-      "description": "Staatsoper Unter den Linden So, 06. Dez 2026, 18:00",
-      "url": "https://www.oper-in-berlin.de/de/spielplan/event/06-12-2026-la-boheme/",
-      "venue": "",
-      "source_url": "https://www.oper-in-berlin.de/de/spielplan/",
-      "has_detail_link": true,
-      "image_url": "https://www.oper-in-berlin.de/fileadmin/templates/images/ticket.png",
-      "image_source": "event_card_image",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": null,
-      "price_max": null,
-      "price_status": "unknown",
-      "price_label": "Check site",
-      "free_admission_confirmed": false,
-      "offers": [],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "unknown",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://www.oper-in-berlin.de/de/spielplan/event/06-12-2026-la-boheme/",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://www.oper-in-berlin.de/de/spielplan/event/06-12-2026-la-boheme/",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "candidate",
-      "last_verified_at": null,
-      "event_id": "sha256:db508d0e632065c5a9b041e6c3af73f216f91373418294b3466edd804b93377d",
-      "price_status_canonical": "unknown",
-      "price_status_schema": "1.0",
-      "alternate_source_urls": [
-        "https://www.staatsoper-berlin.de/"
-      ],
-      "stream": "main",
-      "matched_categories": [],
-      "score": 54
-    },
-    {
       "title": "La Bohème",
       "date": "2026-12-06",
       "time": "18:00",
@@ -17562,7 +16937,7 @@
       "venue": "Staatsoper Unter den Linden",
       "source_url": "https://www.berlin-buehnen.de/en/schedule",
       "has_detail_link": true,
-      "image_url": "",
+      "image_url": "https://www.oper-in-berlin.de/fileadmin/templates/images/ticket.png",
       "image_source": "",
       "image_verified": null,
       "image_checked_at": "",
@@ -17593,6 +16968,10 @@
       "event_id": "sha256:ce4593dfa806e5a723a87bfbfe0452add107b1f25dd0941d8f2dcb597916bb7d",
       "price_status_canonical": "unknown",
       "price_status_schema": "1.0",
+      "alternate_source_urls": [
+        "https://www.oper-in-berlin.de/de/spielplan/",
+        "https://www.oper-in-berlin.de/de/spielplan/event/06-12-2026-la-boheme/"
+      ],
       "stream": "main",
       "matched_categories": [
         "music",
@@ -17801,7 +17180,7 @@
       "venue": "Renaissance-Theater Berlin",
       "source_url": "https://www.berlin-buehnen.de/en/schedule",
       "has_detail_link": true,
-      "image_url": "",
+      "image_url": "https://renaissance-theater.de/wp-content/uploads/WIE-ALT-BIST-DU-EIGENTLICH-Herobild-mit-CR-scaled.jpg",
       "image_source": "",
       "image_verified": null,
       "image_checked_at": "",
@@ -17832,60 +17211,16 @@
       "event_id": "sha256:456745e790555c1a17826534bb629b35e5c196e12cf24be297f58e8a95ce4824",
       "price_status_canonical": "unknown",
       "price_status_schema": "1.0",
+      "alternate_source_urls": [
+        "https://renaissance-theater.de/spielplan/",
+        "https://renaissance-theater.de/produktion/wie-alt-bist-du-eigentlich/"
+      ],
       "stream": "main",
       "matched_categories": [
         "theater",
         "music"
       ],
       "score": 70
-    },
-    {
-      "title": "„WIE ALT BIST DU EIGENTLICH?“",
-      "date": "2026-12-06",
-      "time": "18:00",
-      "price": null,
-      "category": "music",
-      "description": "18.00 „WIE ALT BIST DU EIGENTLICH?“ Texte und Musik mit: Mariele Millowitsch, Johanna Gastdorf und Jan-Gregor Kremp Berlin Premiere",
-      "url": "https://renaissance-theater.de/produktion/wie-alt-bist-du-eigentlich/",
-      "venue": "",
-      "source_url": "https://renaissance-theater.de/spielplan/",
-      "has_detail_link": true,
-      "image_url": "https://renaissance-theater.de/wp-content/uploads/WIE-ALT-BIST-DU-EIGENTLICH-Herobild-mit-CR-scaled.jpg",
-      "image_source": "page_content_image",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": null,
-      "price_max": null,
-      "price_status": "unknown",
-      "price_label": "Check site",
-      "free_admission_confirmed": false,
-      "offers": [],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "unknown",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://renaissance-theater.de/produktion/wie-alt-bist-du-eigentlich/",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://renaissance-theater.de/produktion/wie-alt-bist-du-eigentlich/",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "candidate",
-      "last_verified_at": null,
-      "event_id": "sha256:bd16f33df64a337b13dce488cf23d7d544d706e53f566d550561bf541c35f9f7",
-      "price_status_canonical": "unknown",
-      "price_status_schema": "1.0",
-      "stream": "main",
-      "matched_categories": [
-        "music"
-      ],
-      "score": 60
     },
     {
       "title": "Little Lord Fauntleroy – The Musical",
@@ -18188,7 +17523,7 @@
       "venue": "Deutsche Oper Berlin",
       "source_url": "https://www.berlin-buehnen.de/en/schedule",
       "has_detail_link": true,
-      "image_url": "",
+      "image_url": "https://www.oper-in-berlin.de/fileadmin/templates/images/ticket.png",
       "image_source": "",
       "image_verified": null,
       "image_checked_at": "",
@@ -18219,60 +17554,16 @@
       "event_id": "sha256:8cbd5253eabca1f16ad0f0abc85db13b173675e90f8eabd1d8e7da7ec35f143d",
       "price_status_canonical": "unknown",
       "price_status_schema": "1.0",
+      "alternate_source_urls": [
+        "https://www.oper-in-berlin.de/de/spielplan/",
+        "https://www.oper-in-berlin.de/de/spielplan/event/06-12-2026-music-of-many/"
+      ],
       "stream": "main",
       "matched_categories": [
         "music",
         "culture"
       ],
       "score": 86
-    },
-    {
-      "title": "Music Of Many",
-      "date": "2026-12-06",
-      "time": "19:00",
-      "price": null,
-      "category": "music",
-      "description": "Deutsche Oper Berlin So, 06. Dez 2026, 19:00",
-      "url": "https://www.oper-in-berlin.de/de/spielplan/event/06-12-2026-music-of-many/",
-      "venue": "",
-      "source_url": "https://www.oper-in-berlin.de/de/spielplan/",
-      "has_detail_link": true,
-      "image_url": "https://www.oper-in-berlin.de/fileadmin/templates/images/ticket.png",
-      "image_source": "event_card_image",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": null,
-      "price_max": null,
-      "price_status": "unknown",
-      "price_label": "Check site",
-      "free_admission_confirmed": false,
-      "offers": [],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "unknown",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://www.oper-in-berlin.de/de/spielplan/event/06-12-2026-music-of-many/",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://www.oper-in-berlin.de/de/spielplan/event/06-12-2026-music-of-many/",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "candidate",
-      "last_verified_at": null,
-      "event_id": "sha256:028cdc5f4fadf8904bc3cd1850781fff4e84d586623d5d9b56638ece21d7ff86",
-      "price_status_canonical": "unknown",
-      "price_status_schema": "1.0",
-      "stream": "main",
-      "matched_categories": [
-        "music"
-      ],
-      "score": 72
     },
     {
       "title": "Open Stage",
@@ -18512,7 +17803,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 34
+      "score": 40
     },
     {
       "title": "Spieleabend in der",
@@ -18558,7 +17849,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 48
+      "score": 54
     },
     {
       "title": "Monday Reset – Free Yoga & Guided Meditation",
@@ -18607,7 +17898,7 @@
         "culture",
         "sport"
       ],
-      "score": 67
+      "score": 73
     },
     {
       "title": "Marla Moya + Band // Support: Conor Cunningham",
@@ -18655,76 +17946,7 @@
       "matched_categories": [
         "music"
       ],
-      "score": 78
-    },
-    {
-      "title": "Schalala - Das Mitsingding",
-      "date": "2026-12-07",
-      "time": "00:00",
-      "price": 12.0,
-      "category": "theater",
-      "description": "Montag 7. Dezember 19:00 Theatersaal Eintritt €17,00 Ermäßigt €12,00 Mitsing-Abend Schalala - Das Mitsingding - Weihnachtsspecial Ausverkauft",
-      "url": "https://ufafabrik.de/veranstaltung/39049/schalala-das-mitsingding",
-      "venue": "",
-      "source_url": "https://ufafabrik.de/spielplan.html",
-      "has_detail_link": true,
-      "image_url": "https://ufafabrik.de/sites/default/files/styles/crop_1_1/public/2026-10/Carlos_Schalala%20Weihnachten%202026.jpg?h=e1fe839f&itok=ePzbj3UY",
-      "image_source": "event_card_image",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": 12.0,
-      "price_max": 17.0,
-      "price_status": "range",
-      "price_label": "From €12 · paid tiers",
-      "free_admission_confirmed": false,
-      "offers": [
-        {
-          "kind": "regular",
-          "amount_eur": 17.0,
-          "price_max": 17.0,
-          "eligibility": "",
-          "availability": "unknown",
-          "evidence_url": "https://ufafabrik.de/veranstaltung/39049/schalala-das-mitsingding",
-          "observed_at": null,
-          "source": "listing_card"
-        },
-        {
-          "kind": "reduced",
-          "amount_eur": 12.0,
-          "price_max": 12.0,
-          "eligibility": "7. Dezember 19:00 Theatersaal Eintritt €17,00 Ermäßigt",
-          "availability": "unknown",
-          "evidence_url": "https://ufafabrik.de/veranstaltung/39049/schalala-das-mitsingding",
-          "observed_at": null,
-          "source": "listing_card"
-        }
-      ],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "sold_out",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://ufafabrik.de/veranstaltung/39049/schalala-das-mitsingding",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://ufafabrik.de/veranstaltung/39049/schalala-das-mitsingding",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "candidate",
-      "last_verified_at": null,
-      "event_id": "sha256:648a8195ea55eb1475858210a5e916c43e62a5db64542d76671da95177972c5a",
-      "price_status_canonical": "range",
-      "price_status_schema": "1.0",
-      "stream": "main",
-      "matched_categories": [
-        "theater"
-      ],
-      "score": 17
+      "score": 84
     },
     {
       "title": "Abschlusskonzert Bundeswettbewerb Gesang",
@@ -18771,7 +17993,80 @@
       "alternate_source_urls": [],
       "stream": "main",
       "matched_categories": [],
-      "score": 38
+      "score": 44
+    },
+    {
+      "title": "Schalala - Das Mitsingding",
+      "date": "2026-12-07",
+      "time": "19:00",
+      "price": 12.0,
+      "category": "theater",
+      "description": "MON 7.12.2026 19:00 Sold out This & that , Tickets © T.Russell , Sold out This & that 7.12.2026, 19:00 | ufaFabrik Schalala - Das Mitsingding , ufaFabrik | Theatersaal Schalala - Das Mitsingding",
+      "url": "https://www.berlin-buehnen.de/en/schedule/schalala-das-mitsingding-8/events/358326/",
+      "venue": "ufaFabrik | Theatersaal",
+      "source_url": "https://www.berlin-buehnen.de/en/schedule",
+      "has_detail_link": true,
+      "image_url": "https://ufafabrik.de/sites/default/files/styles/crop_1_1/public/2026-10/Carlos_Schalala%20Weihnachten%202026.jpg?h=e1fe839f&itok=ePzbj3UY",
+      "image_source": "",
+      "image_verified": null,
+      "image_checked_at": "",
+      "price_min": 12.0,
+      "price_max": 17.0,
+      "price_status": "range",
+      "price_label": "From €12 · paid tiers",
+      "free_admission_confirmed": false,
+      "offers": [
+        {
+          "kind": "regular",
+          "amount_eur": 17.0,
+          "price_max": 17.0,
+          "eligibility": "",
+          "availability": "unknown",
+          "evidence_url": "https://ufafabrik.de/veranstaltung/39049/schalala-das-mitsingding",
+          "observed_at": null,
+          "source": "listing_card"
+        },
+        {
+          "kind": "reduced",
+          "amount_eur": 12.0,
+          "price_max": 12.0,
+          "eligibility": "7. Dezember 19:00 Theatersaal Eintritt €17,00 Ermäßigt",
+          "availability": "unknown",
+          "evidence_url": "https://ufafabrik.de/veranstaltung/39049/schalala-das-mitsingding",
+          "observed_at": null,
+          "source": "listing_card"
+        }
+      ],
+      "student_discount_status": "unknown",
+      "event_status": "unknown",
+      "ticket_status": "sold_out",
+      "evidence": {
+        "price": {
+          "source": "listing_card",
+          "url": "https://www.berlin-buehnen.de/en/schedule/schalala-das-mitsingding-8/events/358326/",
+          "observed_at": null
+        },
+        "status": {
+          "source": "listing_card",
+          "url": "https://www.berlin-buehnen.de/en/schedule/schalala-das-mitsingding-8/events/358326/",
+          "observed_at": null
+        }
+      },
+      "observed_at": null,
+      "detail_link_status": "candidate",
+      "last_verified_at": null,
+      "event_id": "sha256:14ad912b48281bdbe7acf45b306d74c614ae0fa04a4594b5ee87ecb697ce3ee3",
+      "price_status_canonical": "range",
+      "price_status_schema": "1.0",
+      "alternate_source_urls": [
+        "https://ufafabrik.de/spielplan.html",
+        "https://ufafabrik.de/veranstaltung/39049/schalala-das-mitsingding"
+      ],
+      "stream": "main",
+      "matched_categories": [
+        "theater"
+      ],
+      "score": 80
     },
     {
       "title": "Eintritt €17,00",
@@ -18828,7 +18123,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 0
+      "score": 5
     },
     {
       "title": "Berlin Entrepreneurs, CEOs and Founders: Guided networking & challenge sparring",
@@ -18876,7 +18171,7 @@
       "matched_categories": [
         "entrepreneurial events"
       ],
-      "score": 36
+      "score": 42
     },
     {
       "title": "Berlin Founders & Entrepreneurs: Guided networking & challenge sparring",
@@ -18926,7 +18221,7 @@
         "social gatherings",
         "sport"
       ],
-      "score": 61
+      "score": 67
     },
     {
       "title": "TanzTanz Special",
@@ -18974,7 +18269,7 @@
       "matched_categories": [
         "dancing"
       ],
-      "score": 80
+      "score": 86
     },
     {
       "title": "TanzTanz Spezial",
@@ -19023,7 +18318,7 @@
       "matched_categories": [
         "dancing"
       ],
-      "score": 64
+      "score": 70
     },
     {
       "title": "Probenbesuch: \"Vanya Verrückt\"",
@@ -19069,7 +18364,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 60
+      "score": 66
     },
     {
       "title": "2 x hören",
@@ -19118,7 +18413,7 @@
         "music",
         "participating workshops"
       ],
-      "score": 83
+      "score": 89
     },
     {
       "title": "DIE DREI – frei improvisiert.",
@@ -19166,7 +18461,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 74
+      "score": 80
     },
     {
       "title": "Final concert of the National Singing Competition",
@@ -19215,7 +18510,7 @@
         "music",
         "participating workshops"
       ],
-      "score": 83
+      "score": 89
     },
     {
       "title": "Flinn Works: Boss/y – Jetzt erst recht! Ein feministischer Leaderabend",
@@ -19264,7 +18559,7 @@
         "music",
         "theater"
       ],
-      "score": 68
+      "score": 74
     },
     {
       "title": "Hello Goodbye, Wir grüßen dich",
@@ -19310,7 +18605,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 72
+      "score": 78
     },
     {
       "title": "Hello Goodbye, Wir grüßen dich",
@@ -19356,7 +18651,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 44
+      "score": 50
     },
     {
       "title": "Knack den Fall!",
@@ -19404,55 +18699,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 48
-    },
-    {
-      "title": "Schalala - Das Mitsingding",
-      "date": "2026-12-07",
-      "time": "19:00",
-      "price": null,
-      "category": "theater",
-      "description": "MON 7.12.2026 19:00 Sold out This & that , Tickets © T.Russell , Sold out This & that 7.12.2026, 19:00 | ufaFabrik Schalala - Das Mitsingding , ufaFabrik | Theatersaal Schalala - Das Mitsingding",
-      "url": "https://www.berlin-buehnen.de/en/schedule/schalala-das-mitsingding-8/events/358326/",
-      "venue": "ufaFabrik | Theatersaal",
-      "source_url": "https://www.berlin-buehnen.de/en/schedule",
-      "has_detail_link": true,
-      "image_url": "",
-      "image_source": "",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": null,
-      "price_max": null,
-      "price_status": "unknown",
-      "price_label": "Check site",
-      "free_admission_confirmed": false,
-      "offers": [],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "sold_out",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://www.berlin-buehnen.de/en/schedule/schalala-das-mitsingding-8/events/358326/",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://www.berlin-buehnen.de/en/schedule/schalala-das-mitsingding-8/events/358326/",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "candidate",
-      "last_verified_at": null,
-      "event_id": "sha256:14ad912b48281bdbe7acf45b306d74c614ae0fa04a4594b5ee87ecb697ce3ee3",
-      "price_status_canonical": "unknown",
-      "price_status_schema": "1.0",
-      "stream": "main",
-      "matched_categories": [
-        "theater"
-      ],
-      "score": 74
+      "score": 54
     },
     {
       "title": "Alles Glück der Welt",
@@ -19502,7 +18749,7 @@
         "theater",
         "musical"
       ],
-      "score": 69
+      "score": 75
     },
     {
       "title": "Alles Glück der Welt",
@@ -19551,7 +18798,7 @@
         "theater",
         "music"
       ],
-      "score": 64
+      "score": 70
     },
     {
       "title": "Die Klöckner von Instagram",
@@ -19599,7 +18846,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 74
+      "score": 80
     },
     {
       "title": "SING DELA SING",
@@ -19647,7 +18894,7 @@
       "matched_categories": [
         "music"
       ],
-      "score": 66
+      "score": 72
     },
     {
       "title": "Stereophonic",
@@ -19695,7 +18942,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 65
+      "score": 71
     },
     {
       "title": "Chaos Royal: Wer stiehlt mir die Improshow?",
@@ -19743,7 +18990,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 74
+      "score": 80
     },
     {
       "title": "Christoph Maria Herbst & Moritz Netenjakob: Das ernsthafte Bemühen um Albernheit",
@@ -19789,7 +19036,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 60
+      "score": 66
     },
     {
       "title": "Eingeschlossene Gesellschaft",
@@ -19837,7 +19084,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 74
+      "score": 80
     },
     {
       "title": "Guest concert",
@@ -19885,7 +19132,7 @@
       "matched_categories": [
         "music"
       ],
-      "score": 78
+      "score": 84
     },
     {
       "title": "Guest concert",
@@ -19933,7 +19180,7 @@
       "matched_categories": [
         "music"
       ],
-      "score": 78
+      "score": 84
     },
     {
       "title": "Ingmar Stadelmann trifft Oliver Welke",
@@ -19979,7 +19226,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 60
+      "score": 66
     },
     {
       "title": "Jubiläumsprogramm 75 Jahre",
@@ -20027,7 +19274,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 65
+      "score": 71
     },
     {
       "title": "Nocturne Catalyst",
@@ -20073,7 +19320,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 60
+      "score": 66
     },
     {
       "title": "Where You Come From (Herkunft)",
@@ -20121,7 +19368,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 65
+      "score": 71
     },
     {
       "title": "disconnected",
@@ -20167,7 +19414,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 23
+      "score": 29
     },
     {
       "title": "Kleinster Weihnachtsmarkt Berlins 🙂✨🎄🍊🧡",
@@ -20428,52 +19675,6 @@
         "participating workshops"
       ],
       "score": 57
-    },
-    {
-      "title": "Symphoniekonzert III",
-      "date": "2026-12-08",
-      "time": "00:00",
-      "price": null,
-      "category": "general",
-      "description": "Di. 08.12. Tagesvorschau schliessen 19.00 Symphoniekonzert III Tickets",
-      "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/symphoniekonzert-iii.27769/#event-154701",
-      "venue": "",
-      "source_url": "https://www.staatsoper-berlin.de/",
-      "has_detail_link": true,
-      "image_url": "",
-      "image_source": "",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": null,
-      "price_max": null,
-      "price_status": "unknown",
-      "price_label": "Check site",
-      "free_admission_confirmed": false,
-      "offers": [],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "unknown",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/symphoniekonzert-iii.27769/#event-154701",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/symphoniekonzert-iii.27769/#event-154701",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "candidate",
-      "last_verified_at": null,
-      "event_id": "sha256:c8152062912f75c517ac58b36fffc1221dcf7c66827a98548ad170d8a993ed64",
-      "price_status_canonical": "unknown",
-      "price_status_schema": "1.0",
-      "stream": "main",
-      "matched_categories": [],
-      "score": 18
     },
     {
       "title": "Don't eat alone lunch #101 (in Fhain)",
@@ -20772,54 +19973,6 @@
       "score": 82
     },
     {
-      "title": "Deutscher Herbst",
-      "date": "2026-12-08",
-      "time": "18:30",
-      "price": null,
-      "category": "theater",
-      "description": "von Christopher Rüping mit Texten von Stig Dagerman, Caspar David Friedrich und Blümchen REGIE Christopher Rüping 18:30 Uhr Einführung im Rangfoyer Uraufführung Eine Produktion des Deutschen Theaters Berlin in Koproduktion mit der Ruhrtriennale DT Bühne 08.12.2026 19:00 → 22:20 Uhr Jetzt Karten kaufen",
-      "url": "https://www.deutschestheater.de/programm/produktionen/deutscher-herbst",
-      "venue": "",
-      "source_url": "https://www.deutschestheater.de/programm/spielplan",
-      "has_detail_link": true,
-      "image_url": "https://www.deutschestheater.de/fileadmin/_processed_/0/8/csm_DT_Deutscher_Herbst_c_Eike_Walkenhorst__WEB___A5A3143_c3f7759528.jpg",
-      "image_source": "page_content_image",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": null,
-      "price_max": null,
-      "price_status": "unknown",
-      "price_label": "Check site",
-      "free_admission_confirmed": false,
-      "offers": [],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "unknown",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://www.deutschestheater.de/programm/produktionen/deutscher-herbst",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://www.deutschestheater.de/programm/produktionen/deutscher-herbst",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "candidate",
-      "last_verified_at": null,
-      "event_id": "sha256:07418eb0354a2ba2badf26935dd079f6ab5cb1f758182071075980041086c99f",
-      "price_status_canonical": "unknown",
-      "price_status_schema": "1.0",
-      "stream": "main",
-      "matched_categories": [
-        "theater"
-      ],
-      "score": 43
-    },
-    {
       "title": "Little Lord Fauntleroy – The Musical",
       "date": "2026-12-08",
       "time": "18:30",
@@ -20880,7 +20033,7 @@
       "venue": "Deutsches Theater Berlin | DT Bühne",
       "source_url": "https://www.berlin-buehnen.de/en/schedule",
       "has_detail_link": true,
-      "image_url": "",
+      "image_url": "https://www.deutschestheater.de/fileadmin/_processed_/0/8/csm_DT_Deutscher_Herbst_c_Eike_Walkenhorst__WEB___A5A3143_c3f7759528.jpg",
       "image_source": "",
       "image_verified": null,
       "image_checked_at": "",
@@ -20911,59 +20064,16 @@
       "event_id": "sha256:8b9ebaf97d2b37e19a2ac18f05fe9dc3c6261d14d2261f0a0d0dae86ebf5a3ff",
       "price_status_canonical": "unknown",
       "price_status_schema": "1.0",
+      "alternate_source_urls": [
+        "https://www.deutschestheater.de/programm/spielplan",
+        "https://www.deutschestheater.de/programm/produktionen/deutscher-herbst",
+        "https://ticket.deutschestheater.de/eventim.webshop/webticket/shop?event=22166"
+      ],
       "stream": "main",
       "matched_categories": [
         "theater"
       ],
       "score": 74
-    },
-    {
-      "title": "Deutscher Herbst",
-      "date": "2026-12-08",
-      "time": "19:00",
-      "price": null,
-      "category": "theater",
-      "description": "DT Bühne 08.12.2026 19:00 → 22:20 Uhr Jetzt Karten kaufen",
-      "url": "https://ticket.deutschestheater.de/eventim.webshop/webticket/shop?event=22166",
-      "venue": "",
-      "source_url": "https://www.deutschestheater.de/programm/spielplan",
-      "has_detail_link": true,
-      "image_url": "",
-      "image_source": "",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": null,
-      "price_max": null,
-      "price_status": "unknown",
-      "price_label": "Check site",
-      "free_admission_confirmed": false,
-      "offers": [],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "unknown",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://ticket.deutschestheater.de/eventim.webshop/webticket/shop?event=22166",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://ticket.deutschestheater.de/eventim.webshop/webticket/shop?event=22166",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "candidate",
-      "last_verified_at": null,
-      "event_id": "sha256:4986e9f0daea3433b3cc527dff1e8ae016353515054ee6864f91690d995408b8",
-      "price_status_canonical": "unknown",
-      "price_status_schema": "1.0",
-      "stream": "main",
-      "matched_categories": [
-        "theater"
-      ],
-      "score": 43
     },
     {
       "title": "Flinn Works: Boss/y – Jetzt erst recht! Ein feministischer Leaderabend",
@@ -21156,59 +20266,15 @@
       "price_status_canonical": "unknown",
       "price_status_schema": "1.0",
       "alternate_source_urls": [
-        "https://www.oper-in-berlin.de/de/spielplan/"
+        "https://www.oper-in-berlin.de/de/spielplan/",
+        "https://www.staatsoper-berlin.de/",
+        "https://www.staatsoper-berlin.de/de/veranstaltungen/symphoniekonzert-iii.27769/#event-154701"
       ],
       "stream": "main",
       "matched_categories": [
         "music"
       ],
       "score": 66
-    },
-    {
-      "title": "Symphoniekonzert III",
-      "date": "2026-12-08",
-      "time": "19:00",
-      "price": null,
-      "category": "general",
-      "description": "Di. 08.12. Tagesvorschau schliessen 19.00 Symphoniekonzert III Tickets",
-      "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/symphoniekonzert-iii.27769/#event-154701",
-      "venue": "",
-      "source_url": "https://www.staatsoper-berlin.de/",
-      "has_detail_link": true,
-      "image_url": "",
-      "image_source": "",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": null,
-      "price_max": null,
-      "price_status": "unknown",
-      "price_label": "Check site",
-      "free_admission_confirmed": false,
-      "offers": [],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "unknown",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/symphoniekonzert-iii.27769/#event-154701",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/symphoniekonzert-iii.27769/#event-154701",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "candidate",
-      "last_verified_at": null,
-      "event_id": "sha256:ea288f9129649ed81c97ca3b788608e1bd912121d5247bd2fde163c92a73cc9b",
-      "price_status_canonical": "unknown",
-      "price_status_schema": "1.0",
-      "stream": "main",
-      "matched_categories": [],
-      "score": 38
     },
     {
       "title": "Öffentliche Probe: Immortal",
@@ -22271,52 +21337,6 @@
       "score": 32
     },
     {
-      "title": "Symphoniekonzert III",
-      "date": "2026-12-09",
-      "time": "00:00",
-      "price": null,
-      "category": "general",
-      "description": "Mi. 09.12. Tagesvorschau schliessen 20.00 Symphoniekonzert III Tickets",
-      "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/symphoniekonzert-iii.27769/#event-154702",
-      "venue": "",
-      "source_url": "https://www.staatsoper-berlin.de/",
-      "has_detail_link": true,
-      "image_url": "",
-      "image_source": "",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": null,
-      "price_max": null,
-      "price_status": "unknown",
-      "price_label": "Check site",
-      "free_admission_confirmed": false,
-      "offers": [],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "unknown",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/symphoniekonzert-iii.27769/#event-154702",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/symphoniekonzert-iii.27769/#event-154702",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "candidate",
-      "last_verified_at": null,
-      "event_id": "sha256:812d1bc264ef19c7a9788b3c2759968b1d4320b90ca6c4b25e1c7409e6daf651",
-      "price_status_canonical": "unknown",
-      "price_status_schema": "1.0",
-      "stream": "main",
-      "matched_categories": [],
-      "score": 18
-    },
-    {
       "title": "Pippi Langstrumpf",
       "date": "2026-12-09",
       "time": "11:00",
@@ -22953,7 +21973,7 @@
       "venue": "Deutsches Theater Berlin | Kammer",
       "source_url": "https://www.berlin-buehnen.de/en/schedule",
       "has_detail_link": true,
-      "image_url": "",
+      "image_url": "https://www.deutschestheater.de/fileadmin/_processed_/3/5/csm_DT_WEB_DerErsteFieseTyp_HP_4523_2af7e0c2f2.jpg",
       "image_source": "",
       "image_verified": null,
       "image_checked_at": "",
@@ -22984,58 +22004,15 @@
       "event_id": "sha256:a50a24d50113f30fa50855bed13e42674796b9f4617fbc68b9958973a74c4a2e",
       "price_status_canonical": "unknown",
       "price_status_schema": "1.0",
+      "alternate_source_urls": [
+        "https://www.deutschestheater.de/programm/spielplan",
+        "https://www.deutschestheater.de/programm/produktionen/der-erste-fiese-typ"
+      ],
       "stream": "main",
       "matched_categories": [
         "theater"
       ],
       "score": 74
-    },
-    {
-      "title": "Der erste fiese Typ",
-      "date": "2026-12-09",
-      "time": "19:30",
-      "price": null,
-      "category": "general",
-      "description": "nach dem Roman von Miranda July REGIE Sarah Kurze Kammer 09.12.2026 19:30 → 21:15 Uhr Jetzt Karten kaufen",
-      "url": "https://www.deutschestheater.de/programm/produktionen/der-erste-fiese-typ",
-      "venue": "",
-      "source_url": "https://www.deutschestheater.de/programm/spielplan",
-      "has_detail_link": true,
-      "image_url": "https://www.deutschestheater.de/fileadmin/_processed_/3/5/csm_DT_WEB_DerErsteFieseTyp_HP_4523_2af7e0c2f2.jpg",
-      "image_source": "page_content_image",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": null,
-      "price_max": null,
-      "price_status": "unknown",
-      "price_label": "Check site",
-      "free_admission_confirmed": false,
-      "offers": [],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "unknown",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://www.deutschestheater.de/programm/produktionen/der-erste-fiese-typ",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://www.deutschestheater.de/programm/produktionen/der-erste-fiese-typ",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "candidate",
-      "last_verified_at": null,
-      "event_id": "sha256:28decff3ecec44dcea41e724f535d2e6df0d016e39f49ea9ffb681b5ff1d55ae",
-      "price_status_canonical": "unknown",
-      "price_status_schema": "1.0",
-      "alternate_source_urls": [],
-      "stream": "main",
-      "matched_categories": [],
-      "score": 38
     },
     {
       "title": "Die 7 Typen Show",
@@ -23130,54 +22107,6 @@
       "stream": "main",
       "matched_categories": [],
       "score": 38
-    },
-    {
-      "title": "Die Holländerinnen",
-      "date": "2026-12-09",
-      "time": "19:30",
-      "price": null,
-      "category": "theater",
-      "description": "nach dem Roman von Dorothee Elmiger REGIE Jan Friedrich 19:30 Uhr Einführung im Rangfoyer DT Bühne 09.12.2026 20:00 → 23:00 Uhr Jetzt Karten kaufen",
-      "url": "https://www.deutschestheater.de/programm/produktionen/die-hollaenderinnen",
-      "venue": "",
-      "source_url": "https://www.deutschestheater.de/programm/spielplan",
-      "has_detail_link": true,
-      "image_url": "https://www.deutschestheater.de/fileadmin/_processed_/5/0/csm_DT_Hollaenderinnen_WEB_c_Walkenhorst___A5A3716_e0b0f6d660.jpg",
-      "image_source": "page_content_image",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": null,
-      "price_max": null,
-      "price_status": "unknown",
-      "price_label": "Check site",
-      "free_admission_confirmed": false,
-      "offers": [],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "unknown",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://www.deutschestheater.de/programm/produktionen/die-hollaenderinnen",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://www.deutschestheater.de/programm/produktionen/die-hollaenderinnen",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "candidate",
-      "last_verified_at": null,
-      "event_id": "sha256:8b35712f0123626b2a73deb0a4392c5f6de23cd978f830ed29e773e22eb41c5f",
-      "price_status_canonical": "unknown",
-      "price_status_schema": "1.0",
-      "stream": "main",
-      "matched_categories": [
-        "theater"
-      ],
-      "score": 43
     },
     {
       "title": "Eine Mords-Freundin",
@@ -23718,13 +22647,13 @@
       "time": "20:00",
       "price": null,
       "category": "theater",
-      "description": "DT Bühne 09.12.2026 20:00 → 23:00 Uhr Jetzt Karten kaufen",
-      "url": "https://ticket.deutschestheater.de/eventim.webshop/webticket/shop?event=22168",
-      "venue": "",
+      "description": "nach dem Roman von Dorothee Elmiger REGIE Jan Friedrich 19:30 Uhr Einführung im Rangfoyer DT Bühne 09.12.2026 20:00 → 23:00 Uhr Jetzt Karten kaufen",
+      "url": "https://www.deutschestheater.de/programm/produktionen/die-hollaenderinnen",
+      "venue": "Deutsches Theater Berlin",
       "source_url": "https://www.deutschestheater.de/programm/spielplan",
       "has_detail_link": true,
-      "image_url": "",
-      "image_source": "",
+      "image_url": "https://www.deutschestheater.de/fileadmin/_processed_/5/0/csm_DT_Hollaenderinnen_WEB_c_Walkenhorst___A5A3716_e0b0f6d660.jpg",
+      "image_source": "page_content_image",
       "image_verified": null,
       "image_checked_at": "",
       "price_min": null,
@@ -23739,69 +22668,26 @@
       "evidence": {
         "price": {
           "source": "listing_card",
-          "url": "https://ticket.deutschestheater.de/eventim.webshop/webticket/shop?event=22168",
+          "url": "https://www.deutschestheater.de/programm/produktionen/die-hollaenderinnen",
           "observed_at": null
         },
         "status": {
           "source": "listing_card",
-          "url": "https://ticket.deutschestheater.de/eventim.webshop/webticket/shop?event=22168",
+          "url": "https://www.deutschestheater.de/programm/produktionen/die-hollaenderinnen",
           "observed_at": null
         }
       },
       "observed_at": null,
       "detail_link_status": "candidate",
       "last_verified_at": null,
-      "event_id": "sha256:e4460e695dd5c16fc745a9cf26b1952457f4e20c63dd8b8623657407f0c8caa7",
+      "event_id": "sha256:8b35712f0123626b2a73deb0a4392c5f6de23cd978f830ed29e773e22eb41c5f",
       "price_status_canonical": "unknown",
       "price_status_schema": "1.0",
-      "stream": "main",
-      "matched_categories": [
-        "theater"
+      "alternate_source_urls": [
+        "https://ticket.deutschestheater.de/eventim.webshop/webticket/shop?event=22168",
+        "https://rausgegangen.de/en/berlin/eventsbydate/?geospatial_query_type=CITY&lat=52.5&lng=13.405&city=berlin&active_city_name=Berlin&start_date=2026-12-03&end_date=2026-12-17",
+        "https://rausgegangen.de/en/events/die-hollanderinnen-9/"
       ],
-      "score": 43
-    },
-    {
-      "title": "Die Holländerinnen",
-      "date": "2026-12-09",
-      "time": "20:00",
-      "price": null,
-      "category": "theater",
-      "description": "2 Mi, 09. Dez | 20:00 Die Holländerinnen Deutsches Theater Berlin keine Preisangabe Theater",
-      "url": "https://rausgegangen.de/en/events/die-hollanderinnen-9/",
-      "venue": "Deutsches Theater Berlin",
-      "source_url": "https://rausgegangen.de/en/berlin/eventsbydate/?geospatial_query_type=CITY&lat=52.5&lng=13.405&city=berlin&active_city_name=Berlin&start_date=2026-12-03&end_date=2026-12-17",
-      "has_detail_link": true,
-      "image_url": "https://imageflow.rausgegangen.de/url/https%3A//s3.eu-central-1.amazonaws.com/rausgegangen/j0mj4x8xyl67.jpg?width=450&height=253&mode=crop&format=webp&fit=cover",
-      "image_source": "event_card_image",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": null,
-      "price_max": null,
-      "price_status": "unknown",
-      "price_label": "Check site",
-      "free_admission_confirmed": false,
-      "offers": [],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "unknown",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://rausgegangen.de/en/events/die-hollanderinnen-9/",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://rausgegangen.de/en/events/die-hollanderinnen-9/",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "candidate",
-      "last_verified_at": null,
-      "event_id": "sha256:cb8c00ac5da0e4deddda6ba93e68ff77fb2d00ec850107a23c5e14ea3ed1fae7",
-      "price_status_canonical": "unknown",
-      "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [
         "theater"
@@ -23992,6 +22878,10 @@
       "event_id": "sha256:d900cdaa0de60838d94d47d0cb4a7ed795962606b0398d000a2847195bfb4356",
       "price_status_canonical": "unknown",
       "price_status_schema": "1.0",
+      "alternate_source_urls": [
+        "https://www.staatsoper-berlin.de/",
+        "https://www.staatsoper-berlin.de/de/veranstaltungen/symphoniekonzert-iii.27769/#event-154702"
+      ],
       "stream": "main",
       "matched_categories": [],
       "score": 38
@@ -25391,7 +24281,7 @@
       "venue": "Komische Oper Berlin | Schillertheater - Großer Saal",
       "source_url": "https://www.berlin-buehnen.de/en/schedule",
       "has_detail_link": true,
-      "image_url": "",
+      "image_url": "https://www.oper-in-berlin.de/fileadmin/templates/images/ticket.png",
       "image_source": "",
       "image_verified": null,
       "image_checked_at": "",
@@ -25422,58 +24312,16 @@
       "event_id": "sha256:656fa8ec9e282865e6f7eb49fa9866be749dc200d14d65a589c5afe470e890f1",
       "price_status_canonical": "unknown",
       "price_status_schema": "1.0",
+      "alternate_source_urls": [
+        "https://www.oper-in-berlin.de/de/spielplan/",
+        "https://www.oper-in-berlin.de/de/spielplan/event/10-12-2026-madama-butterfly/"
+      ],
       "stream": "main",
       "matched_categories": [
         "music",
         "theater"
       ],
       "score": 68
-    },
-    {
-      "title": "Madama Butterfly",
-      "date": "2026-12-10",
-      "time": "19:00",
-      "price": null,
-      "category": "general",
-      "description": "Komische Oper Berlin Do, 10. Dez 2026, 19:00",
-      "url": "https://www.oper-in-berlin.de/de/spielplan/event/10-12-2026-madama-butterfly/",
-      "venue": "",
-      "source_url": "https://www.oper-in-berlin.de/de/spielplan/",
-      "has_detail_link": true,
-      "image_url": "https://www.oper-in-berlin.de/fileadmin/templates/images/ticket.png",
-      "image_source": "event_card_image",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": null,
-      "price_max": null,
-      "price_status": "unknown",
-      "price_label": "Check site",
-      "free_admission_confirmed": false,
-      "offers": [],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "unknown",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://www.oper-in-berlin.de/de/spielplan/event/10-12-2026-madama-butterfly/",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://www.oper-in-berlin.de/de/spielplan/event/10-12-2026-madama-butterfly/",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "candidate",
-      "last_verified_at": null,
-      "event_id": "sha256:5a4f20872686fb2b0b21eac697bdf879628fe7009d09b5872c47fb8dedc9538d",
-      "price_status_canonical": "unknown",
-      "price_status_schema": "1.0",
-      "stream": "main",
-      "matched_categories": [],
-      "score": 38
     },
     {
       "title": "Penthesilea",
@@ -26385,7 +25233,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 60
+      "score": 66
     },
     {
       "title": "Winter Flohmarkt - Handmade Ceramics and Other Gifts",
@@ -26431,7 +25279,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 52
+      "score": 58
     },
     {
       "title": "Winter am THF: Wintermarkt - 11.-13.12.",
@@ -26477,7 +25325,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 52
+      "score": 58
     },
     {
       "title": "Offene Bühne Poesie & Musik",
@@ -26526,7 +25374,7 @@
         "music",
         "theater"
       ],
-      "score": 88
+      "score": 94
     },
     {
       "title": "X-Mas Party Werk9 11.12.26 | 19:30",
@@ -26573,7 +25421,7 @@
       "alternate_source_urls": [],
       "stream": "main",
       "matched_categories": [],
-      "score": 60
+      "score": 66
     },
     {
       "title": "Vor-Führung",
@@ -26621,7 +25469,7 @@
       "matched_categories": [
         "guided tours"
       ],
-      "score": 22
+      "score": 28
     },
     {
       "title": "Queer Pop bei BERLIN GLOBAL. Mit FAYIM, OMAR KTD und SXCL",
@@ -26680,7 +25528,7 @@
       "matched_categories": [
         "music"
       ],
-      "score": 60
+      "score": 66
     },
     {
       "title": "Nach(t)führung",
@@ -26728,7 +25576,7 @@
       "matched_categories": [
         "guided tours"
       ],
-      "score": 42
+      "score": 48
     },
     {
       "title": "OXI GROOVE AFFAIR",
@@ -26785,7 +25633,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 66
+      "score": 72
     },
     {
       "title": "Musical Rave • Badehaus • Berlin",
@@ -26845,7 +25693,7 @@
         "music",
         "musical"
       ],
-      "score": 88
+      "score": 94
     },
     {
       "title": "Berlin Ceilidh Band",
@@ -26946,7 +25794,7 @@
         "dancing",
         "theater"
       ],
-      "score": 19
+      "score": 25
     },
     {
       "title": "Merve Salgar + Zeynep Ayşe Hatipoğlu // Elif Gülin Soğuksu",
@@ -26993,7 +25841,7 @@
       "alternate_source_urls": [],
       "stream": "main",
       "matched_categories": [],
-      "score": 36
+      "score": 42
     },
     {
       "title": "2 Chapters Love",
@@ -27050,7 +25898,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 42
+      "score": 48
     },
     {
       "title": "XMAS Drag Comedy Show with Bella & Harpy",
@@ -27107,7 +25955,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 12
+      "score": 18
     },
     {
       "title": "Invasión Latina Berlín #37 - Comedia en español - ESPECIAL DE NAVIDAD",
@@ -27164,7 +26012,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 10
+      "score": 16
     },
     {
       "title": "AMOR FATI presents: Reform & Release | Reformer Pilates × Somatic Breathwork",
@@ -27215,7 +26063,7 @@
       "matched_categories": [
         "sport"
       ],
-      "score": 38
+      "score": 44
     },
     {
       "title": "Sprachcafé☕(Niveau B1-C1)",
@@ -27261,7 +26109,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 40
+      "score": 46
     },
     {
       "title": "Rhythm of the Breath - Breathwork",
@@ -27309,7 +26157,7 @@
       "matched_categories": [
         "social gatherings"
       ],
-      "score": 53
+      "score": 59
     },
     {
       "title": "U20 Poetry Slam Stadtmeisterschaft",
@@ -27357,7 +26205,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 52
+      "score": 58
     },
     {
       "title": "Pre-Performance-Tour",
@@ -27405,7 +26253,7 @@
       "matched_categories": [
         "guided tours"
       ],
-      "score": 57
+      "score": 63
     },
     {
       "title": "ada19 - Companionship: „(M)Otherhood“",
@@ -27453,7 +26301,7 @@
       "matched_categories": [
         "dancing"
       ],
-      "score": 71
+      "score": 77
     },
     {
       "title": "Angst und Schrecken in Mykene",
@@ -27501,7 +26349,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 78
+      "score": 84
     },
     {
       "title": "Club Oval",
@@ -27551,7 +26399,7 @@
         "music",
         "theater"
       ],
-      "score": 92
+      "score": 98
     },
     {
       "title": "CURSED – a preinvented world.",
@@ -27599,7 +26447,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 69
+      "score": 75
     },
     {
       "title": "Das Ausmaß",
@@ -27647,7 +26495,7 @@
       "matched_categories": [
         "culture"
       ],
-      "score": 76
+      "score": 82
     },
     {
       "title": "La bohème",
@@ -27696,7 +26544,7 @@
         "music",
         "theater"
       ],
-      "score": 72
+      "score": 78
     },
     {
       "title": "Orpheus in the Underworld",
@@ -27745,7 +26593,7 @@
         "music",
         "theater"
       ],
-      "score": 72
+      "score": 78
     },
     {
       "title": "P14: Unter Haut und Gräten",
@@ -27791,7 +26639,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 64
+      "score": 70
     },
     {
       "title": "P14: Unter Haut und Gräten",
@@ -27837,7 +26685,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 48
+      "score": 54
     },
     {
       "title": "Penthesilea",
@@ -27885,7 +26733,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 78
+      "score": 84
     },
     {
       "title": "PÖBELARIEN",
@@ -27935,7 +26783,7 @@
         "theater",
         "participating workshops"
       ],
-      "score": 73
+      "score": 79
     },
     {
       "title": "Queer Vibes",
@@ -27984,7 +26832,7 @@
         "theater",
         "participating workshops"
       ],
-      "score": 57
+      "score": 63
     },
     {
       "title": "2 Chapters Love",
@@ -28028,57 +26876,15 @@
       "event_id": "sha256:93576d1a91997b1f484dcfc94d14c23cded9bc47fae03b79309ba256b9efd541",
       "price_status_canonical": "unknown",
       "price_status_schema": "1.0",
+      "alternate_source_urls": [
+        "https://www.staatsoper-berlin.de/",
+        "https://www.staatsoper-berlin.de/de/veranstaltungen/2-chapters-love.13679/#event-155222"
+      ],
       "stream": "main",
       "matched_categories": [
         "dancing"
       ],
-      "score": 71
-    },
-    {
-      "title": "2 Chapters Love",
-      "date": "2026-12-11",
-      "time": "19:30",
-      "price": null,
-      "category": "general",
-      "description": "19.30 2 Chapters Love ausverkauft",
-      "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/2-chapters-love.13679/#event-155222",
-      "venue": "",
-      "source_url": "https://www.staatsoper-berlin.de/",
-      "has_detail_link": true,
-      "image_url": "",
-      "image_source": "",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": null,
-      "price_max": null,
-      "price_status": "unknown",
-      "price_label": "Check site",
-      "free_admission_confirmed": false,
-      "offers": [],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "sold_out",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/2-chapters-love.13679/#event-155222",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/2-chapters-love.13679/#event-155222",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "candidate",
-      "last_verified_at": null,
-      "event_id": "sha256:21b48b2b67ceba7373c7535147f8a4cfa77925e1736364600a754ad3a606c688",
-      "price_status_canonical": "unknown",
-      "price_status_schema": "1.0",
-      "stream": "main",
-      "matched_categories": [],
-      "score": 42
+      "score": 77
     },
     {
       "title": "BLINDED by DELIGHT Grand Show",
@@ -28126,7 +26932,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 43
+      "score": 49
     },
     {
       "title": "Connecting the Dots - Improtheater",
@@ -28174,7 +26980,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 69
+      "score": 75
     },
     {
       "title": "Die Improvisionäre",
@@ -28222,7 +27028,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 78
+      "score": 84
     },
     {
       "title": "Die Klöckner von Instagram",
@@ -28270,7 +27076,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 78
+      "score": 84
     },
     {
       "title": "Heimsuchung",
@@ -28319,7 +27125,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 47
+      "score": 53
     },
     {
       "title": "Linie 1",
@@ -28369,7 +27175,7 @@
         "music",
         "musical"
       ],
-      "score": 60
+      "score": 66
     },
     {
       "title": "Little Lord Fauntleroy – The Musical",
@@ -28419,7 +27225,7 @@
         "theater",
         "musical"
       ],
-      "score": 63
+      "score": 69
     },
     {
       "title": "Mata Leão",
@@ -28467,7 +27273,7 @@
       "matched_categories": [
         "theater"
       ],
-      "score": 62
+      "score": 68
     },
     {
       "title": "Schwanensee - Imperial Ballet & Live Orchestra - Musik: Peter I. Tschaikowsky",
@@ -28562,7 +27368,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 42
+      "score": 48
     },
     {
       "title": "VERONIKA EBERLE & DÉNES VÁRJON",
@@ -28608,7 +27414,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 64
+      "score": 70
     },
     {
       "title": "William Arcuri",
@@ -28657,7 +27463,7 @@
         "theater",
         "music"
       ],
-      "score": 84
+      "score": 90
     },
     {
       "title": "Fleetwood Mac",
@@ -28705,7 +27511,7 @@
       "matched_categories": [
         "music"
       ],
-      "score": 48
+      "score": 54
     },
     {
       "title": "Immortal (ehem.The Cold Reminder)",
@@ -28752,7 +27558,7 @@
       "alternate_source_urls": [],
       "stream": "main",
       "matched_categories": [],
-      "score": 42
+      "score": 48
     },
     {
       "title": "WG-Gesucht - A Christmas Carol, Teil II",
@@ -28798,7 +27604,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 22
+      "score": 28
     },
     {
       "title": "Eskalation w/ Die Gebrüder Brett, KaaCee KomaCasper, Justin Prince, SAGEZZA",
@@ -28844,7 +27650,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 27
+      "score": 33
     },
     {
       "title": "KONTEXT pres. Rezzett + Ludwig Wandinger",
@@ -28892,7 +27698,7 @@
       "matched_categories": [
         "music"
       ],
-      "score": 33
+      "score": 39
     },
     {
       "title": "MUKKIMIAU & MAX JONI",
@@ -28938,7 +27744,7 @@
       "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [],
-      "score": 27
+      "score": 33
     },
     {
       "title": "Xmas Market in der Unikat Manufaktur – Keramik, Schriftkunst & handgemachte Besonderheiten",
@@ -29684,7 +28490,7 @@
     {
       "title": "Führung",
       "date": "2026-12-12",
-      "time": "00:00",
+      "time": "16:00",
       "price": 15.0,
       "category": "guided tours",
       "description": "Sa. 12.12. Tagesvorschau schliessen 14.00 Führung Tickets 16.00 Führung Tickets 18.15 Vor-Führung 19.30 La Bohème Tickets 22.30 Nach(t)führung Tickets",
@@ -29723,54 +28529,9 @@
       "event_id": "sha256:c0092642763310ba2e28a514c97c977a4922645d6f5286acefde6aba4da1c726",
       "price_status_canonical": "confirmed_paid",
       "price_status_schema": "1.0",
-      "stream": "main",
-      "matched_categories": [
-        "guided tours"
+      "alternate_source_urls": [
+        "https://www.staatsoper-berlin.de/de/veranstaltungen/fuehrung.3686/#event-179760"
       ],
-      "score": 10
-    },
-    {
-      "title": "Führung",
-      "date": "2026-12-12",
-      "time": "16:00",
-      "price": 15.0,
-      "category": "guided tours",
-      "description": "16.00 Führung Tickets",
-      "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/fuehrung.3686/#event-179760",
-      "venue": "",
-      "source_url": "https://www.staatsoper-berlin.de/",
-      "has_detail_link": true,
-      "image_url": "",
-      "image_source": "",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": 15.0,
-      "price_max": 15.0,
-      "price_status": "known",
-      "price_label": "€15",
-      "free_admission_confirmed": false,
-      "offers": [],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "unknown",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/fuehrung.3686/#event-179760",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/fuehrung.3686/#event-179760",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "candidate",
-      "last_verified_at": null,
-      "event_id": "sha256:e5027b75e321dd9a10f0eb07e072f76c7f3bd439e7b4f61266557048a2232269",
-      "price_status_canonical": "confirmed_paid",
-      "price_status_schema": "1.0",
       "stream": "main",
       "matched_categories": [
         "guided tours"
@@ -30968,54 +29729,6 @@
       "score": 66
     },
     {
-      "title": "Hospital der Geister",
-      "date": "2026-12-12",
-      "time": "17:30",
-      "price": null,
-      "category": "theater",
-      "description": "nach der Fernsehserie von Lars von Trier und Niels Vørsel REGIE Jan-Christoph Gockel 17:30 Uhr Einführung im Rangfoyer Überlänge ab Klasse 11 DT Bühne 12.12.2026 18:00 → 22:35 Uhr Jetzt Karten kaufen",
-      "url": "https://www.deutschestheater.de/programm/produktionen/hospital-der-geister",
-      "venue": "",
-      "source_url": "https://www.deutschestheater.de/programm/spielplan",
-      "has_detail_link": true,
-      "image_url": "https://www.deutschestheater.de/fileadmin/_processed_/9/2/csm_web_Hospital-05_c-Armin-Smailovic_3396b7bf18.jpg",
-      "image_source": "page_content_image",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": null,
-      "price_max": null,
-      "price_status": "unknown",
-      "price_label": "Check site",
-      "free_admission_confirmed": false,
-      "offers": [],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "unknown",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://www.deutschestheater.de/programm/produktionen/hospital-der-geister",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://www.deutschestheater.de/programm/produktionen/hospital-der-geister",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "candidate",
-      "last_verified_at": null,
-      "event_id": "sha256:1a4582d59ce119dd80747b9d273dedcc9e545566188909b877bcf8186474f8df",
-      "price_status_canonical": "unknown",
-      "price_status_schema": "1.0",
-      "stream": "main",
-      "matched_categories": [
-        "theater"
-      ],
-      "score": 35
-    },
-    {
       "title": "Fischer un sin Fru | Rotkäppchen",
       "date": "2026-12-12",
       "time": "18:00",
@@ -31069,13 +29782,13 @@
       "time": "18:00",
       "price": null,
       "category": "theater",
-      "description": "DT Bühne 12.12.2026 18:00 → 22:35 Uhr Jetzt Karten kaufen",
-      "url": "https://ticket.deutschestheater.de/eventim.webshop/webticket/shop?event=21969",
+      "description": "nach der Fernsehserie von Lars von Trier und Niels Vørsel REGIE Jan-Christoph Gockel 17:30 Uhr Einführung im Rangfoyer Überlänge ab Klasse 11 DT Bühne 12.12.2026 18:00 → 22:35 Uhr Jetzt Karten kaufen",
+      "url": "https://www.deutschestheater.de/programm/produktionen/hospital-der-geister",
       "venue": "",
       "source_url": "https://www.deutschestheater.de/programm/spielplan",
       "has_detail_link": true,
-      "image_url": "",
-      "image_source": "",
+      "image_url": "https://www.deutschestheater.de/fileadmin/_processed_/9/2/csm_web_Hospital-05_c-Armin-Smailovic_3396b7bf18.jpg",
+      "image_source": "page_content_image",
       "image_verified": null,
       "image_checked_at": "",
       "price_min": null,
@@ -31090,21 +29803,24 @@
       "evidence": {
         "price": {
           "source": "listing_card",
-          "url": "https://ticket.deutschestheater.de/eventim.webshop/webticket/shop?event=21969",
+          "url": "https://www.deutschestheater.de/programm/produktionen/hospital-der-geister",
           "observed_at": null
         },
         "status": {
           "source": "listing_card",
-          "url": "https://ticket.deutschestheater.de/eventim.webshop/webticket/shop?event=21969",
+          "url": "https://www.deutschestheater.de/programm/produktionen/hospital-der-geister",
           "observed_at": null
         }
       },
       "observed_at": null,
       "detail_link_status": "candidate",
       "last_verified_at": null,
-      "event_id": "sha256:c2b0f82c431266c4e830d61562401c13d05b0ec88f7b67f5b3148cc8ce014048",
+      "event_id": "sha256:1a4582d59ce119dd80747b9d273dedcc9e545566188909b877bcf8186474f8df",
       "price_status_canonical": "unknown",
       "price_status_schema": "1.0",
+      "alternate_source_urls": [
+        "https://ticket.deutschestheater.de/eventim.webshop/webticket/shop?event=21969"
+      ],
       "stream": "main",
       "matched_categories": [
         "theater"
@@ -31970,58 +30686,16 @@
       "event_id": "sha256:bc0f9119697bb2b3f7950a41d3030c4d1cb5c3faf7548bfb3c98f869029cecc6",
       "price_status_canonical": "unknown",
       "price_status_schema": "1.0",
+      "alternate_source_urls": [
+        "https://www.staatsoper-berlin.de/",
+        "https://www.staatsoper-berlin.de/de/veranstaltungen/la-boheme.24/#event-154369"
+      ],
       "stream": "main",
       "matched_categories": [
         "music",
         "theater"
       ],
       "score": 72
-    },
-    {
-      "title": "La Bohème",
-      "date": "2026-12-12",
-      "time": "19:30",
-      "price": null,
-      "category": "general",
-      "description": "19.30 La Bohème Tickets",
-      "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/la-boheme.24/#event-154369",
-      "venue": "",
-      "source_url": "https://www.staatsoper-berlin.de/",
-      "has_detail_link": true,
-      "image_url": "",
-      "image_source": "",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": null,
-      "price_max": null,
-      "price_status": "unknown",
-      "price_label": "Check site",
-      "free_admission_confirmed": false,
-      "offers": [],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "unknown",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/la-boheme.24/#event-154369",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/la-boheme.24/#event-154369",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "candidate",
-      "last_verified_at": null,
-      "event_id": "sha256:833ea702dbce23e9c6005c3038957f417aaf6a32055f9b7232541511fbf77ca8",
-      "price_status_canonical": "unknown",
-      "price_status_schema": "1.0",
-      "stream": "main",
-      "matched_categories": [],
-      "score": 42
     },
     {
       "title": "Linie 1",
@@ -32408,54 +31082,6 @@
       "stream": "main",
       "matched_categories": [],
       "score": 52
-    },
-    {
-      "title": "Schillernde Gedanken: Von der Liebe zur Kabale und den Räubern der Liebe",
-      "date": "2026-12-13",
-      "time": "18:00",
-      "price": 0.0,
-      "category": "theater",
-      "description": "mit Daniel Richter (DT-Dramaturg, Literaturwissenschaftler) zu Kabale und Liebe DT Kontext Vortrag Rangfoyer 13.12.2026 18:00 Uhr Eintritt frei",
-      "url": "https://www.deutschestheater.de/programm/produktionen/schillernde-gedanken-von-der-liebe-zur-kabale-und-den-raeubern-der-liebe",
-      "venue": "",
-      "source_url": "https://www.deutschestheater.de/programm/spielplan",
-      "has_detail_link": true,
-      "image_url": "",
-      "image_source": "",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": 0.0,
-      "price_max": 0.0,
-      "price_status": "free",
-      "price_label": "Free",
-      "free_admission_confirmed": true,
-      "offers": [],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "unknown",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://www.deutschestheater.de/programm/produktionen/schillernde-gedanken-von-der-liebe-zur-kabale-und-den-raeubern-der-liebe",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://www.deutschestheater.de/programm/produktionen/schillernde-gedanken-von-der-liebe-zur-kabale-und-den-raeubern-der-liebe",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "candidate",
-      "last_verified_at": null,
-      "event_id": "sha256:8ec76b1ebf1ad83df104a7acd5db9662ab7bcaf14e5833dce22fb0df04db946e",
-      "price_status_canonical": "confirmed_free",
-      "price_status_schema": "1.0",
-      "stream": "main",
-      "matched_categories": [
-        "theater"
-      ],
-      "score": 37
     },
     {
       "title": "A Year For AllSo., 13. Dez.LARKGratis",
@@ -32929,55 +31555,6 @@
       "score": 9
     },
     {
-      "title": "Museumskonzert II",
-      "date": "2026-12-13",
-      "time": "00:00",
-      "price": null,
-      "category": "culture, guided tours",
-      "description": "So. 13.12. Tagesvorschau schliessen 11.00 Museumskonzert II ausverkauft 11.00 Apollo-Salon IV Tickets 13.00 Führung Tickets 15.00 Führung Tickets 16.45 Vor-Führung 18.00 2 Chapters Love ausverkauft 20.00 Nach(t)führung Tickets",
-      "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/museumskonzert-ii.27809/#event-154780",
-      "venue": "",
-      "source_url": "https://www.staatsoper-berlin.de/",
-      "has_detail_link": true,
-      "image_url": "",
-      "image_source": "",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": null,
-      "price_max": null,
-      "price_status": "unknown",
-      "price_label": "Check site",
-      "free_admission_confirmed": false,
-      "offers": [],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "sold_out",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/museumskonzert-ii.27809/#event-154780",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/museumskonzert-ii.27809/#event-154780",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "candidate",
-      "last_verified_at": null,
-      "event_id": "sha256:f7a72fb0a011475d23f82db2a3af0b0abd0563aa0c0dd9f620543a0b72bdec59",
-      "price_status_canonical": "unknown",
-      "price_status_schema": "1.0",
-      "stream": "main",
-      "matched_categories": [
-        "culture",
-        "guided tours"
-      ],
-      "score": 27
-    },
-    {
       "title": "Walk around Alt-Schmockwitz",
       "date": "2026-12-13",
       "time": "10:00",
@@ -33065,55 +31642,13 @@
       "event_id": "sha256:c7dfde1ba27ab52370b3651e6c52aaf594e27bb3c0818bfec93ccf86a603b6e1",
       "price_status_canonical": "unknown",
       "price_status_schema": "1.0",
+      "alternate_source_urls": [
+        "https://www.staatsoper-berlin.de/",
+        "https://www.staatsoper-berlin.de/de/veranstaltungen/apollo-salon-iv.28089/#event-156097"
+      ],
       "stream": "main",
       "matched_categories": [],
       "score": 44
-    },
-    {
-      "title": "Apollo-Salon IV",
-      "date": "2026-12-13",
-      "time": "11:00",
-      "price": null,
-      "category": "general",
-      "description": "11.00 Apollo-Salon IV Tickets",
-      "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/apollo-salon-iv.28089/#event-156097",
-      "venue": "",
-      "source_url": "https://www.staatsoper-berlin.de/",
-      "has_detail_link": true,
-      "image_url": "",
-      "image_source": "",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": null,
-      "price_max": null,
-      "price_status": "unknown",
-      "price_label": "Check site",
-      "free_admission_confirmed": false,
-      "offers": [],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "unknown",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/apollo-salon-iv.28089/#event-156097",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/apollo-salon-iv.28089/#event-156097",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "candidate",
-      "last_verified_at": null,
-      "event_id": "sha256:99870d09c1493298eac508efaa096595e124b6d2f26d33ad3200aab9cbd83b6b",
-      "price_status_canonical": "unknown",
-      "price_status_schema": "1.0",
-      "stream": "main",
-      "matched_categories": [],
-      "score": 22
     },
     {
       "title": "Ceramics—Shaping and Painting Vases",
@@ -33443,61 +31978,16 @@
       "event_id": "sha256:e760f210802aee357697b592cf594149f61c3ae463e82871aae429de6c436025",
       "price_status_canonical": "unknown",
       "price_status_schema": "1.0",
+      "alternate_source_urls": [
+        "https://www.staatsoper-berlin.de/",
+        "https://www.staatsoper-berlin.de/de/veranstaltungen/museumskonzert-ii.27809/#event-154780"
+      ],
       "stream": "main",
       "matched_categories": [
         "culture",
         "music"
       ],
       "score": 50
-    },
-    {
-      "title": "Museumskonzert II",
-      "date": "2026-12-13",
-      "time": "11:00",
-      "price": null,
-      "category": "culture, guided tours",
-      "description": "So. 13.12. Tagesvorschau schliessen 11.00 Museumskonzert II ausverkauft 11.00 Apollo-Salon IV Tickets 13.00 Führung Tickets 15.00 Führung Tickets 16.45 Vor-Führung 18.00 2 Chapters Love ausverkauft 20.00 Nach(t)führung Tickets",
-      "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/museumskonzert-ii.27809/#event-154780",
-      "venue": "",
-      "source_url": "https://www.staatsoper-berlin.de/",
-      "has_detail_link": true,
-      "image_url": "",
-      "image_source": "",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": null,
-      "price_max": null,
-      "price_status": "unknown",
-      "price_label": "Check site",
-      "free_admission_confirmed": false,
-      "offers": [],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "sold_out",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/museumskonzert-ii.27809/#event-154780",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/museumskonzert-ii.27809/#event-154780",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "candidate",
-      "last_verified_at": null,
-      "event_id": "sha256:56048dd45672ac6afe8acc08c69a5bc68db549bb74aab59c0f77bfd8225ced92",
-      "price_status_canonical": "unknown",
-      "price_status_schema": "1.0",
-      "stream": "main",
-      "matched_categories": [
-        "culture",
-        "guided tours"
-      ],
-      "score": 27
     },
     {
       "title": "Symposium - We dare to FUTURE",
@@ -34075,57 +32565,15 @@
       "event_id": "sha256:70316070dfd408a596cd0dc97e3a6dc8ef869d87be54ec6469de0b5b501c8ff6",
       "price_status_canonical": "unknown",
       "price_status_schema": "1.0",
+      "alternate_source_urls": [
+        "https://www.staatsoper-berlin.de/",
+        "https://www.staatsoper-berlin.de/de/veranstaltungen/2-chapters-love.13679/#event-155223"
+      ],
       "stream": "main",
       "matched_categories": [
         "dancing"
       ],
       "score": 71
-    },
-    {
-      "title": "2 Chapters Love",
-      "date": "2026-12-13",
-      "time": "18:00",
-      "price": null,
-      "category": "general",
-      "description": "18.00 2 Chapters Love ausverkauft",
-      "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/2-chapters-love.13679/#event-155223",
-      "venue": "",
-      "source_url": "https://www.staatsoper-berlin.de/",
-      "has_detail_link": true,
-      "image_url": "",
-      "image_source": "",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": null,
-      "price_max": null,
-      "price_status": "unknown",
-      "price_label": "Check site",
-      "free_admission_confirmed": false,
-      "offers": [],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "sold_out",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/2-chapters-love.13679/#event-155223",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/2-chapters-love.13679/#event-155223",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "candidate",
-      "last_verified_at": null,
-      "event_id": "sha256:78e6441755ecb03afafc7ac1d79430d2fcbd49239f524fb7159b1ca0ebccfb25",
-      "price_status_canonical": "unknown",
-      "price_status_schema": "1.0",
-      "stream": "main",
-      "matched_categories": [],
-      "score": 42
     },
     {
       "title": "DAS BLECH DES MENSCHEN IST UNANTASTBAR — AUTODESTRUKTION",
@@ -34746,6 +33194,10 @@
       "event_id": "sha256:5498248a2f58e122b628c307c07fd52b61d55967e304a29c26de3991c4eed2e8",
       "price_status_canonical": "unknown",
       "price_status_schema": "1.0",
+      "alternate_source_urls": [
+        "https://www.deutschestheater.de/programm/spielplan",
+        "https://www.deutschestheater.de/programm/produktionen/schillernde-gedanken-von-der-liebe-zur-kabale-und-den-raeubern-der-liebe"
+      ],
       "stream": "main",
       "matched_categories": [
         "theater"
@@ -34809,7 +33261,7 @@
       "venue": "Renaissance-Theater Berlin",
       "source_url": "https://www.berlin-buehnen.de/en/schedule",
       "has_detail_link": true,
-      "image_url": "",
+      "image_url": "https://renaissance-theater.de/wp-content/uploads/20261201_Website_Hero-Bild_sie-sagt-er-sagt_neu-scaled.jpg",
       "image_source": "",
       "image_verified": null,
       "image_checked_at": "",
@@ -34840,57 +33292,15 @@
       "event_id": "sha256:4d03f5d1e9802eb11381d422ff01eb6191f584471e806046284dc7f3c17dbd83",
       "price_status_canonical": "unknown",
       "price_status_schema": "1.0",
+      "alternate_source_urls": [
+        "https://renaissance-theater.de/spielplan/",
+        "https://renaissance-theater.de/produktion/sie-sagt-er-sagt/"
+      ],
       "stream": "main",
       "matched_categories": [
         "theater"
       ],
       "score": 78
-    },
-    {
-      "title": "SIE SAGT. ER SAGT.",
-      "date": "2026-12-13",
-      "time": "18:00",
-      "price": null,
-      "category": "general",
-      "description": "18.00 SIE SAGT. ER SAGT. von Ferdinand von Schirach Premiere",
-      "url": "https://renaissance-theater.de/produktion/sie-sagt-er-sagt/",
-      "venue": "",
-      "source_url": "https://renaissance-theater.de/spielplan/",
-      "has_detail_link": true,
-      "image_url": "https://renaissance-theater.de/wp-content/uploads/20261201_Website_Hero-Bild_sie-sagt-er-sagt_neu-scaled.jpg",
-      "image_source": "page_content_image",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": null,
-      "price_max": null,
-      "price_status": "unknown",
-      "price_label": "Check site",
-      "free_admission_confirmed": false,
-      "offers": [],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "unknown",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://renaissance-theater.de/produktion/sie-sagt-er-sagt/",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://renaissance-theater.de/produktion/sie-sagt-er-sagt/",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "candidate",
-      "last_verified_at": null,
-      "event_id": "sha256:0a081954a474ad553c93abd76b2720e716984a9e5ba09f2b4a86e015b2b09cfb",
-      "price_status_canonical": "unknown",
-      "price_status_schema": "1.0",
-      "stream": "main",
-      "matched_categories": [],
-      "score": 42
     },
     {
       "title": "Zu Risiken fragen Sie Ihre Nebenwirkungen",
@@ -35869,7 +34279,7 @@
       "venue": "Renaissance-Theater Berlin",
       "source_url": "https://www.berlin-buehnen.de/en/schedule",
       "has_detail_link": true,
-      "image_url": "",
+      "image_url": "https://renaissance-theater.de/wp-content/uploads/20262610-Hero-IHR-WORTE-AUF-MIR-NACH-mit-CR-scaled.jpg",
       "image_source": "",
       "image_verified": null,
       "image_checked_at": "",
@@ -35900,60 +34310,16 @@
       "event_id": "sha256:7513a81415088db83cdc2096709e7a2f82e663331beafda53afc44bc145c082a",
       "price_status_canonical": "unknown",
       "price_status_schema": "1.0",
+      "alternate_source_urls": [
+        "https://renaissance-theater.de/spielplan/",
+        "https://renaissance-theater.de/produktion/ihr-worte-auf-mir-nach-zum-hundersten-geburtstag-von-ingeborg-bachmann/"
+      ],
       "stream": "main",
       "matched_categories": [
         "theater",
         "music"
       ],
       "score": 74
-    },
-    {
-      "title": "IHR WORTE, AUF, MIR NACH! - ZUM HUNDERSTEN GEBURTSTAG VON INGEBORG BACHMANN",
-      "date": "2026-12-14",
-      "time": "19:30",
-      "price": null,
-      "category": "music",
-      "description": "19.30 IHR WORTE, AUF, MIR NACH! - ZUM HUNDERSTEN GEBURTSTAG VON INGEBORG BACHMANN Eine literarisch-musikalische Hommage mit Angela Winkler und Uli Johannes Kieckbusch Hommage",
-      "url": "https://renaissance-theater.de/produktion/ihr-worte-auf-mir-nach-zum-hundersten-geburtstag-von-ingeborg-bachmann/",
-      "venue": "",
-      "source_url": "https://renaissance-theater.de/spielplan/",
-      "has_detail_link": true,
-      "image_url": "https://renaissance-theater.de/wp-content/uploads/20262610-Hero-IHR-WORTE-AUF-MIR-NACH-mit-CR-scaled.jpg",
-      "image_source": "page_content_image",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": null,
-      "price_max": null,
-      "price_status": "unknown",
-      "price_label": "Check site",
-      "free_admission_confirmed": false,
-      "offers": [],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "unknown",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://renaissance-theater.de/produktion/ihr-worte-auf-mir-nach-zum-hundersten-geburtstag-von-ingeborg-bachmann/",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://renaissance-theater.de/produktion/ihr-worte-auf-mir-nach-zum-hundersten-geburtstag-von-ingeborg-bachmann/",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "candidate",
-      "last_verified_at": null,
-      "event_id": "sha256:1997d2821ed45b46d97fb720d555a48bcec16c5a0a7d0f71c0c2c937e8276c6a",
-      "price_status_canonical": "unknown",
-      "price_status_schema": "1.0",
-      "stream": "main",
-      "matched_categories": [
-        "music"
-      ],
-      "score": 38
     },
     {
       "title": "Jugend ohne Gott",
@@ -35997,57 +34363,15 @@
       "event_id": "sha256:1980cb6e1d6b6d5ffddab0679fd43621facdac8a7d3369e9e632d0795de329f9",
       "price_status_canonical": "unknown",
       "price_status_schema": "1.0",
+      "alternate_source_urls": [
+        "https://www.deutschestheater.de/programm/spielplan",
+        "https://www.deutschestheater.de/programm/produktionen/jugend-ohne-gott"
+      ],
       "stream": "main",
       "matched_categories": [
         "theater"
       ],
       "score": 68
-    },
-    {
-      "title": "Jugend ohne Gott",
-      "date": "2026-12-14",
-      "time": "19:30",
-      "price": null,
-      "category": "general",
-      "description": "nach dem Roman von Ödön von Horváth REGIE Emel Aydoğdu zum letzten Mal DT jung* ab Klasse 9 Kammer 14.12.2026 19:30 → 21:00 Uhr Ausverkauft evtl. Restkarten an der Abendkasse",
-      "url": "https://www.deutschestheater.de/programm/produktionen/jugend-ohne-gott",
-      "venue": "",
-      "source_url": "https://www.deutschestheater.de/programm/spielplan",
-      "has_detail_link": true,
-      "image_url": "",
-      "image_source": "",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": null,
-      "price_max": null,
-      "price_status": "unknown",
-      "price_label": "Check site",
-      "free_admission_confirmed": false,
-      "offers": [],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "sold_out",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://www.deutschestheater.de/programm/produktionen/jugend-ohne-gott",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://www.deutschestheater.de/programm/produktionen/jugend-ohne-gott",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "candidate",
-      "last_verified_at": null,
-      "event_id": "sha256:8abf0e3752328ce43918c927cfe5bc037ab5e42f4b93c0a83f3e64b644ca0fee",
-      "price_status_canonical": "unknown",
-      "price_status_schema": "1.0",
-      "stream": "main",
-      "matched_categories": [],
-      "score": 32
     },
     {
       "title": "Nabucco",
@@ -36091,58 +34415,16 @@
       "event_id": "sha256:83fdd569cb6ae3a6a921468a1bec8fc5bd94d24fdc4a29078178a5d6e1a010ba",
       "price_status_canonical": "unknown",
       "price_status_schema": "1.0",
+      "alternate_source_urls": [
+        "https://www.staatsoper-berlin.de/",
+        "https://www.staatsoper-berlin.de/de/veranstaltungen/nabucco.15505/#event-154376"
+      ],
       "stream": "main",
       "matched_categories": [
         "music",
         "theater"
       ],
       "score": 62
-    },
-    {
-      "title": "Nabucco",
-      "date": "2026-12-14",
-      "time": "19:30",
-      "price": null,
-      "category": "general",
-      "description": "19.30 Nabucco ausverkauft",
-      "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/nabucco.15505/#event-154376",
-      "venue": "",
-      "source_url": "https://www.staatsoper-berlin.de/",
-      "has_detail_link": true,
-      "image_url": "",
-      "image_source": "",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": null,
-      "price_max": null,
-      "price_status": "unknown",
-      "price_label": "Check site",
-      "free_admission_confirmed": false,
-      "offers": [],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "sold_out",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/nabucco.15505/#event-154376",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/nabucco.15505/#event-154376",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "candidate",
-      "last_verified_at": null,
-      "event_id": "sha256:68703081a06924d65143ee0101a0de258e19a964539b91fd7ba07a6834b14430",
-      "price_status_canonical": "unknown",
-      "price_status_schema": "1.0",
-      "stream": "main",
-      "matched_categories": [],
-      "score": 32
     },
     {
       "title": "SCHNACK Stand-Up: SCHNACK ALLSTARS",
@@ -37394,58 +35676,16 @@
       "event_id": "sha256:5371bf34156690a430047bad2ae6785bc72a637819875980aaacdfd125d370a9",
       "price_status_canonical": "unknown",
       "price_status_schema": "1.0",
+      "alternate_source_urls": [
+        "https://www.staatsoper-berlin.de/",
+        "https://www.staatsoper-berlin.de/de/veranstaltungen/die-zauberfloete.15/#event-154026"
+      ],
       "stream": "main",
       "matched_categories": [
         "music",
         "theater"
       ],
       "score": 62
-    },
-    {
-      "title": "Die Zauberflöte",
-      "date": "2026-12-15",
-      "time": "19:00",
-      "price": null,
-      "category": "general",
-      "description": "19.00 Die Zauberflöte Tickets",
-      "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/die-zauberfloete.15/#event-154026",
-      "venue": "",
-      "source_url": "https://www.staatsoper-berlin.de/",
-      "has_detail_link": true,
-      "image_url": "",
-      "image_source": "",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": null,
-      "price_max": null,
-      "price_status": "unknown",
-      "price_label": "Check site",
-      "free_admission_confirmed": false,
-      "offers": [],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "unknown",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/die-zauberfloete.15/#event-154026",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/die-zauberfloete.15/#event-154026",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "candidate",
-      "last_verified_at": null,
-      "event_id": "sha256:96ebe3d7b4dab4352fbfc93007f0b370d91d85004f10e7c5a7c1c8ac8322509b",
-      "price_status_canonical": "unknown",
-      "price_status_schema": "1.0",
-      "stream": "main",
-      "matched_categories": [],
-      "score": 32
     },
     {
       "title": "Hanako Hayakawa: 遊戯 (Yugi) no.3",
@@ -38554,63 +36794,6 @@
         "sport"
       ],
       "score": 61
-    },
-    {
-      "title": "Kurzfilmtag",
-      "date": "2026-12-16",
-      "time": "19:00",
-      "price": 3.0,
-      "category": "general",
-      "description": "19:00 Wolfgang Neuss Salon Eintritt €3,00",
-      "url": "https://ufafabrik.de/veranstaltung/40892/kurzfilmtag",
-      "venue": "",
-      "source_url": "https://ufafabrik.de/spielplan.html",
-      "has_detail_link": true,
-      "image_url": "https://ufafabrik.de/sites/default/files/styles/crop_20_11/public/2026-10/kft25-banner-16-9.png?h=91562164&itok=0HQvpvv6",
-      "image_source": "page_content_image",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": 3.0,
-      "price_max": 3.0,
-      "price_status": "known",
-      "price_label": "€3",
-      "free_admission_confirmed": false,
-      "offers": [
-        {
-          "kind": "regular",
-          "amount_eur": 3.0,
-          "price_max": 3.0,
-          "eligibility": "",
-          "availability": "unknown",
-          "evidence_url": "https://ufafabrik.de/veranstaltung/40892/kurzfilmtag",
-          "observed_at": null,
-          "source": "listing_card"
-        }
-      ],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "unknown",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://ufafabrik.de/veranstaltung/40892/kurzfilmtag",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://ufafabrik.de/veranstaltung/40892/kurzfilmtag",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "candidate",
-      "last_verified_at": null,
-      "event_id": "sha256:a301de351f081c4dc26532403f99d1e179a659d2fb63d3c04cdb10ed8c930715",
-      "price_status_canonical": "confirmed_paid",
-      "price_status_schema": "1.0",
-      "stream": "main",
-      "matched_categories": [],
-      "score": 38
     },
     {
       "title": "Wolfgang Neuss Salon Eintritt €3,00",
@@ -40148,58 +38331,16 @@
       "event_id": "sha256:e96b9db408379aae9f46db233e64055f6158132b17a762398a0da8424eee4da6",
       "price_status_canonical": "unknown",
       "price_status_schema": "1.0",
+      "alternate_source_urls": [
+        "https://www.staatsoper-berlin.de/",
+        "https://www.staatsoper-berlin.de/de/veranstaltungen/la-boheme.24/#event-154370"
+      ],
       "stream": "main",
       "matched_categories": [
         "music",
         "theater"
       ],
       "score": 62
-    },
-    {
-      "title": "La Bohème",
-      "date": "2026-12-16",
-      "time": "19:30",
-      "price": null,
-      "category": "general",
-      "description": "19.30 La Bohème Tickets",
-      "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/la-boheme.24/#event-154370",
-      "venue": "",
-      "source_url": "https://www.staatsoper-berlin.de/",
-      "has_detail_link": true,
-      "image_url": "",
-      "image_source": "",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": null,
-      "price_max": null,
-      "price_status": "unknown",
-      "price_label": "Check site",
-      "free_admission_confirmed": false,
-      "offers": [],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "unknown",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/la-boheme.24/#event-154370",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/la-boheme.24/#event-154370",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "candidate",
-      "last_verified_at": null,
-      "event_id": "sha256:22256eb8471e96730c27e210a86a8c094c9cb701b2bbc86ec04404e1c496010d",
-      "price_status_canonical": "unknown",
-      "price_status_schema": "1.0",
-      "stream": "main",
-      "matched_categories": [],
-      "score": 32
     },
     {
       "title": "The Miser",
@@ -41876,58 +40017,16 @@
       "event_id": "sha256:50ad235c20a058d7da612093849aff3c14be73f9b31f3e91024b497c877f3815",
       "price_status_canonical": "unknown",
       "price_status_schema": "1.0",
+      "alternate_source_urls": [
+        "https://www.staatsoper-berlin.de/",
+        "https://www.staatsoper-berlin.de/de/veranstaltungen/nabucco.15505/#event-154377"
+      ],
       "stream": "main",
       "matched_categories": [
         "music",
         "theater"
       ],
       "score": 62
-    },
-    {
-      "title": "Nabucco",
-      "date": "2026-12-17",
-      "time": "19:30",
-      "price": null,
-      "category": "general",
-      "description": "19.30 Nabucco ausverkauft",
-      "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/nabucco.15505/#event-154377",
-      "venue": "",
-      "source_url": "https://www.staatsoper-berlin.de/",
-      "has_detail_link": true,
-      "image_url": "",
-      "image_source": "",
-      "image_verified": null,
-      "image_checked_at": "",
-      "price_min": null,
-      "price_max": null,
-      "price_status": "unknown",
-      "price_label": "Check site",
-      "free_admission_confirmed": false,
-      "offers": [],
-      "student_discount_status": "unknown",
-      "event_status": "unknown",
-      "ticket_status": "sold_out",
-      "evidence": {
-        "price": {
-          "source": "listing_card",
-          "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/nabucco.15505/#event-154377",
-          "observed_at": null
-        },
-        "status": {
-          "source": "listing_card",
-          "url": "https://www.staatsoper-berlin.de/de/veranstaltungen/nabucco.15505/#event-154377",
-          "observed_at": null
-        }
-      },
-      "observed_at": null,
-      "detail_link_status": "candidate",
-      "last_verified_at": null,
-      "event_id": "sha256:22340566a4962985abd00ab81a204dd7ace8f996291f92eb40b90840982463ef",
-      "price_status_canonical": "unknown",
-      "price_status_schema": "1.0",
-      "stream": "main",
-      "matched_categories": [],
-      "score": 32
     },
     {
       "title": "WIR SIND AM LEBEN – Das Berlin Musical",
