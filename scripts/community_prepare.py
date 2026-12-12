@@ -152,6 +152,12 @@ def discovery_pool(
         title = " ".join(str(raw.get("title") or "").split())
         if not title:
             continue
+        from event_filters import community_exclusion_reason, filter_exclusion_reason
+
+        if filter_exclusion_reason({"title": title, "description": raw.get("description") or ""}):
+            continue
+        if community_exclusion_reason(raw):
+            continue
         event_url = canonical_url(str(raw.get("url") or raw.get("event_url") or ""))
         source_url = canonical_url(str(raw.get("source_url") or ""))
         key = (event_url or title.lower(), occurrence, str(raw.get("time") or ""))
@@ -220,7 +226,53 @@ def discovery_pool(
             },
         }
         pool.append(event)
-    return pool
+
+    # Collapse multiple occurrences of the same event into one entry with additional_dates.
+    from community_common import identity_text
+
+    generic_titles = {
+        "fuhrung", "fuehrung", "guided tour", "vorfuhrung", "nachtfuhrung",
+        "pre performance tour", "guest concert", "open stage", "konzert",
+        "concert", "workshop", "gastspiel", "matinee",
+    }
+    grouped: Dict[Any, List[Dict[str, Any]]] = {}
+    group_order: List[Any] = []
+    for ev in pool:
+        tkey = identity_text(ev["title"])
+        gkey: Any = (tkey, identity_text(ev.get("venue") or "")) if tkey in generic_titles else tkey
+        if gkey not in grouped:
+            grouped[gkey] = []
+            group_order.append(gkey)
+        grouped[gkey].append(ev)
+
+    collapsed: List[Dict[str, Any]] = []
+    for gkey in group_order:
+        occs = sorted(grouped[gkey], key=lambda e: (e.get("date") or "", e.get("time") or "99:99"))
+        primary = occs[0]
+        if len(occs) > 1:
+            extra_dates: List[Dict[str, Any]] = []
+            seen_slots = {(primary.get("date"), primary.get("time") or "")}
+            for occ in occs[1:]:
+                if not primary.get("image_url") and occ.get("image_url"):
+                    for f in ("image_url", "image_source", "image_verified", "image_checked_at"):
+                        if occ.get(f) is not None:
+                            primary[f] = occ[f]
+                slot = (occ.get("date"), occ.get("time") or "")
+                if slot in seen_slots:
+                    continue
+                seen_slots.add(slot)
+                extra_dates.append(
+                    {
+                        "date": occ.get("date") or "",
+                        "time": occ.get("time") or "",
+                        "url": occ.get("event_url") or "",
+                        "venue": occ.get("venue") or "",
+                    }
+                )
+            if extra_dates:
+                primary["additional_dates"] = extra_dates
+        collapsed.append(primary)
+    return collapsed
 
 
 def prepare_issue(
@@ -284,6 +336,23 @@ def prepare_issue(
         event for event in selected
         if (event.get("community") or {}).get("selection_status") != "rejected"
     ]
+    # Reuse any images already resolved in scored_payload, then run the visual
+    # search + alias-jev fallback for any proposed event still missing artwork.
+    scored_images: Dict[str, Dict[str, Any]] = {}
+    for s_ev in events_from(scored_payload):
+        if isinstance(s_ev, dict) and s_ev.get("image_url") and s_ev.get("title"):
+            scored_images.setdefault(str(s_ev["title"]).strip().lower(), s_ev)
+    for event in proposed:
+        if not event.get("image_url"):
+            match_ev = scored_images.get(str(event.get("title") or "").strip().lower())
+            if match_ev:
+                event["image_url"] = match_ev.get("image_url")
+                event["image_source"] = match_ev.get("image_source") or "jev_visual_search"
+                event["image_verified"] = match_ev.get("image_verified")
+                event["image_checked_at"] = match_ev.get("image_checked_at")
+    from jev_image_picker import enrich_events_with_jev_images
+
+    enrich_events_with_jev_images(proposed)
     # The reason is rebuilt *after* verification, not before it. A verified
     # correction can move the venue, the price or the time, and a reason
     # written from the scraped values would then contradict the record it

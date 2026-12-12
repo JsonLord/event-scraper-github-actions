@@ -58,6 +58,7 @@ from community_common import (
     district_from_text,
     price_priority,
 )
+from event_filters import positive_keyword_boost  # noqa: E402
 
 
 # --------------------------------------------------------------------------
@@ -218,10 +219,12 @@ def selection_score(event: Dict[str, Any], chosen: Optional[List[Dict[str, Any]]
     when it is published in the candidate file.
     """
     chosen = chosen or []
+    pos_boost = min(15, positive_keyword_boost(event))
     total = (
         price_points(event.get("price_status", PRICE_STATUS_UNKNOWN), event.get("price_eur"))
         + quality_points(event)
         + verification_points(event)
+        + pos_boost
         - _diversity_penalty(event, chosen)
     )
     return max(0, min(100, total))

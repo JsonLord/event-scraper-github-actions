@@ -215,6 +215,8 @@ def event_record(
             "offer_count": len(raw.get("offers") or []),
         },
     }
+    if raw.get("additional_dates"):
+        record["additional_dates"] = list(raw["additional_dates"])
     if source_provenance:
         record["provenance"] = dict(source_provenance)
     return record
@@ -502,6 +504,7 @@ def public_latest(approved: Dict[str, Any]) -> Dict[str, Any]:
             "recommendation_reason": (event.get("community") or {}).get("recommendation_reason"),
             "verified_at": (event.get("verification") or {}).get("checked_at"),
             "official_source_url": (event.get("verification") or {}).get("official_source_url"),
+            **({"additional_dates": event["additional_dates"]} if event.get("additional_dates") else {}),
         })
     return {
         "schema_version": SCHEMA_VERSION,

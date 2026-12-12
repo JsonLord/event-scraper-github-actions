@@ -6,7 +6,10 @@ on:
     paths:
       # The existing product's triggers, unchanged.
       - "data/events.json"
+      - "data/events_scored.json"
       - "scripts/score_events.py"
+      - "scripts/event_filters.py"
+      - "scripts/jev_image_picker.py"
       - "web/index.html"
       - ".github/workflows/jekyll-gh-pages.yml"
       # The community product. A published issue, its archive index or the
@@ -41,10 +44,17 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Install dependencies
+        run: pip install requests beautifulsoup4 lxml ddgs Pillow
+
       - name: Synthesise event findings
         # Unchanged: the root page's data is regenerated from the aggregate on
         # every build rather than copied, which is what keeps the existing
         # endpoint self-consistent with its own scorer.
+        env:
+          HELMHOLTZ_API_KEY: ${{ secrets.HELMHOLTZ_API_KEY }}
+          JEV_API_KEY: ${{ secrets.JEV_API_KEY }}
+          JEV_MODEL: "alias-jev"
         run: |
           mkdir -p _build/root
           python scripts/score_events.py \

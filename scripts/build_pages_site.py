@@ -92,6 +92,15 @@ LANE_PAGES: Dict[str, Dict[str, str]] = {
 }
 
 
+LANE_SELECTION_SECTION = """  <section id="selection" class="section" hidden aria-labelledby="selection-heading">
+    <div class="section-head">
+      <h2 id="selection-heading">All matching events</h2>
+      <p class="section-note" id="selection-note">Ordered by day, free events first.</p>
+    </div>
+    <div class="card-grid" id="selection-grid"></div>
+  </section>"""
+
+
 def render_lane_page(template: str, slug: str, *, nested: bool = False) -> str:
     """Derive a category-lane page (/theater/, /music/, /tours/) from community/index.html.
 
@@ -118,6 +127,19 @@ def render_lane_page(template: str, slug: str, *, nested: bool = False) -> str:
         '<p class="hero-sub" id="week-sub">Participating workshops, cultural exhibitions and general city gatherings over the next two weeks.</p>',
         f'<p class="hero-sub" id="week-sub">{meta["sub"]}</p>',
     )
+
+    # Restore "All matching events" on non-community lane subpages (/theater/, /music/, /tours/).
+    if 'id="selection"' not in html:
+        html = html.replace(
+            '<a href="#affordable">Paid &amp; check site</a>',
+            '<a href="#selection">All matching events</a>\n      <a href="#affordable">Paid &amp; check site</a>',
+            1,
+        )
+        html = html.replace(
+            '  <section id="affordable"',
+            LANE_SELECTION_SECTION + '\n\n  <section id="affordable"',
+            1,
+        )
 
     # Clear active state from Community and place it on this lane's nav link.
     html = html.replace('<a href="./" aria-current="page">Community</a>',

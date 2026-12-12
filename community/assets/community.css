@@ -514,6 +514,59 @@ main {
 }
 .card-link:hover { text-decoration: underline; }
 
+.card-more-dates {
+  margin: -4px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-faint);
+}
+.card-more-dates summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.card-more-dates summary:hover {
+  color: var(--accent);
+}
+.more-dates-label {
+  font-weight: 650;
+  color: var(--ink-soft);
+}
+.more-dates-list {
+  margin: 4px 0 0;
+  padding-left: 16px;
+}
+.more-dates-list li {
+  margin: 2px 0;
+}
+
+.card-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.card-ics-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--paper-sunk);
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+.card-ics-btn:hover, .card-ics-btn:focus-visible {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 /* --------------------------------------------------------- empty/error --- */
 
 .empty-state {
@@ -564,6 +617,6 @@ main {
 
 /* Windows high-contrast and forced-colors: keep borders meaningful. */
 @media (forced-colors: active) {
-  .card, .badge, .hero-nav a { border: 1px solid CanvasText; }
+  .card, .badge, .hero-nav a, .card-ics-btn { border: 1px solid CanvasText; }
   .card-media.is-placeholder { background: Canvas; }
 }

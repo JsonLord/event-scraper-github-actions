@@ -221,6 +221,20 @@
     color: var(--accent-contrast);
     border-color: var(--accent);
   }
+  details.more-dates {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--muted);
+    white-space: normal;
+  }
+  details.more-dates summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  details.more-dates ul {
+    margin: 4px 0 0;
+    padding-left: 16px;
+  }
 </style>
 </head>
 <body>
@@ -422,6 +436,10 @@
   function compare(a, b) {
     var av = sortValue(a, state.sortKey), bv = sortValue(b, state.sortKey);
     var cmp = av < bv ? -1 : av > bv ? 1 : 0;
+    if (cmp === 0 && state.sortKey === "date") {
+      var ba = a.positive_boost || 0, bb = b.positive_boost || 0;
+      cmp = ba > bb ? -1 : ba < bb ? 1 : 0;
+    }
     if (cmp === 0 && state.sortKey !== "price") {
       // Within a day (or any other tie) fall back to the price order, so each
       // date reads free first and then cheapest to dearest.
@@ -499,6 +517,32 @@
     var tdDate = document.createElement("td");
     tdDate.textContent = fmtDateTime(ev);
     tdDate.className = "nowrap";
+    if (Array.isArray(ev.additional_dates) && ev.additional_dates.length) {
+      var details = document.createElement("details");
+      details.className = "more-dates";
+      var summary = document.createElement("summary");
+      summary.textContent = "+" + ev.additional_dates.length + " more date" + (ev.additional_dates.length === 1 ? "" : "s");
+      details.appendChild(summary);
+      var ul = document.createElement("ul");
+      ev.additional_dates.forEach(function (occ) {
+        var li = document.createElement("li");
+        var label = (occ.date || "") + (occ.time ? " " + occ.time : "");
+        if (occ.url && /^https?:/i.test(occ.url) && occ.url !== ev.url) {
+          var a = document.createElement("a");
+          a.className = "site-link";
+          a.href = occ.url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = label;
+          li.appendChild(a);
+        } else {
+          li.textContent = label;
+        }
+        ul.appendChild(li);
+      });
+      details.appendChild(ul);
+      tdDate.appendChild(details);
+    }
     tr.appendChild(tdDate);
 
     var tdCat = document.createElement("td");

@@ -1543,6 +1543,35 @@ def scrape(url: str) -> List[Dict[str, Any]]:
     return []
 
 
+def _scrape_ufafabrik_window(url: str, window_start: date, window_end: date) -> List[Dict[str, Any]]:
+    """Scrape ufafabrik.de/spielplan.html plus any next-month /program/YYYYMM in window."""
+    events = scrape(url)
+    months = []
+    cur_y, cur_m = window_start.year, window_start.month
+    while (cur_y, cur_m) < (window_end.year, window_end.month):
+        if cur_m == 12:
+            cur_y, cur_m = cur_y + 1, 1
+        else:
+            cur_m += 1
+        months.append((cur_y, cur_m))
+
+    batches = [events]
+    for year, month in months:
+        month_url = f"https://ufafabrik.de/program/{year:04d}{month:02d}"
+        if clean_url(month_url).rstrip("/") == clean_url(url).rstrip("/"):
+            continue
+        try:
+            extra = scrape(month_url)
+        except Exception as exc:  # noqa: BLE001
+            logger.warning(f"ufaFabrik month page {month_url} failed: {exc}")
+            continue
+        for ev in extra:
+            ev["source_url"] = url
+        if extra:
+            batches.append(extra)
+    return _merge(*batches) if len(batches) > 1 else events
+
+
 def main():
     parser = argparse.ArgumentParser(description="Generic multi-strategy event scraper")
     parser.add_argument("--url", required=True, help="URL to scrape")
@@ -1612,6 +1641,8 @@ def main():
                         events = fc_events
                         raus_diagnostics = None
                         firecrawl_snapshot = fc_html
+        elif (urlparse(args.url).hostname or "").removeprefix("www.") == "ufafabrik.de":
+            events = _scrape_ufafabrik_window(args.url, window_start, window_end)
         else:
             events = (
                 scrape_date_horizon(

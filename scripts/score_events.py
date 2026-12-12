@@ -47,6 +47,11 @@ from event_utils import (  # noqa: E402
     day_sort_key,
     dedupe_events,
     format_price_label,
+    price_sort_key,
+)
+from event_filters import (  # noqa: E402
+    matched_positive_keywords,
+    positive_keyword_boost,
 )
 
 MAX_PRICE = DEFAULT_MAX_PRICE
@@ -339,8 +344,14 @@ EXCLUSIONS = {
 EXCLUDED_COUNTS: Dict[str, int] = {}
 
 
+from event_filters import filter_exclusion_reason  # noqa: E402
+
+
 def exclusion_reason(event: Dict[str, Any]) -> Optional[str]:
     """Why this event should not be shown at all, or None to keep it."""
+    shared_reason = filter_exclusion_reason(event)
+    if shared_reason:
+        return shared_reason
     haystack = " ".join(
         str(event.get(f, "")) for f in ("title", "venue", "category", "description")
     )
@@ -470,6 +481,8 @@ def score_event(event: Dict[str, Any], today: Optional[date] = None) -> Dict[str
     content_categories = primary + secondary
     matched = content_categories + (["near Charlottenburg"] if near else [])
     proximity_pts = PROXIMITY_BONUS if near else 0
+    pos_keywords = matched_positive_keywords(event)
+    pos_boost = positive_keyword_boost(event)
 
     score = (
         price_score(price)
@@ -480,6 +493,7 @@ def score_event(event: Dict[str, Any], today: Optional[date] = None) -> Dict[str
         + participation_score(event)
         + timing_score(event)
         + favorite_source_score(event)
+        + pos_boost
     )
 
     scored = dict(event)
@@ -489,8 +503,138 @@ def score_event(event: Dict[str, Any], today: Optional[date] = None) -> Dict[str
     scored.update(enrich_evidence(scored))
     scored["matched_categories"] = matched
     scored["category"] = ", ".join(content_categories) if content_categories else (event.get("category") or "general")
+    scored["positive_keywords"] = pos_keywords
+    scored["positive_boost"] = pos_boost
     scored["score"] = max(0, min(100, score))
     return scored
+
+
+GENERIC_MULTIDATE_TITLES = frozenset({
+    "fuhrung", "fuehrung", "guidedtour", "vorfuhrung", "nachtfuhrung",
+    "preperformancetour", "guestconcert", "openstage", "konzert", "concert",
+    "workshop", "gastspiel", "matinee",
+})
+
+
+def _time_minutes(value: Any) -> Optional[int]:
+    match = re.fullmatch(r"(\d{1,2}):(\d{2})", str(value or "").strip())
+    return int(match.group(1)) * 60 + int(match.group(2)) if match else None
+
+
+def _same_slot(a: Dict[str, Any], b: Dict[str, Any]) -> bool:
+    if (a.get("date") or "") != (b.get("date") or ""):
+        return False
+    t1 = (a.get("time") or "").strip()
+    t2 = (b.get("time") or "").strip()
+    if t1 in ("", "00:00") or t2 in ("", "00:00"):
+        return True
+    m1, m2 = _time_minutes(t1), _time_minutes(t2)
+    return m1 is not None and m2 is not None and abs(m1 - m2) <= 30
+
+
+def collapse_multidate_events(events: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Collapse multi-date occurrences so each event appears once with ``additional_dates``."""
+    from scripts.ticket_evidence import folded
+
+    groups: Dict[Any, List[Dict[str, Any]]] = {}
+    order: List[Any] = []
+    for event in events:
+        title_key = folded(event.get("title") or "")
+        if not title_key:
+            key: Any = ("id", len(order))
+        elif title_key in GENERIC_MULTIDATE_TITLES:
+            key = (title_key, folded(event.get("venue") or ""))
+        else:
+            key = title_key
+        if key not in groups:
+            groups[key] = []
+            order.append(key)
+        groups[key].append(event)
+
+    collapsed: List[Dict[str, Any]] = []
+    for key in order:
+        occs = sorted(
+            groups[key],
+            key=lambda e: (e.get("date") or "9999-12-31", e.get("time") or "99:99"),
+        )
+        available = [
+            e for e in occs
+            if e.get("ticket_status") != "sold_out" and e.get("event_status") != "cancelled"
+        ]
+        primary_src = available[0] if available else occs[0]
+        primary = dict(primary_src)
+
+        if len(occs) > 1:
+            # Merge richer metadata across occurrences onto the primary card.
+            for occ in occs:
+                if not primary.get("image_url") and occ.get("image_url"):
+                    for f in ("image_url", "image_source", "image_verified", "image_checked_at"):
+                        if occ.get(f) is not None:
+                            primary[f] = occ[f]
+                occ_venue = str(occ.get("venue") or "")
+                cur_venue = str(primary.get("venue") or "")
+                if len(occ_venue) > len(cur_venue):
+                    primary["venue"] = occ_venue
+                occ_desc = str(occ.get("description") or "")
+                cur_desc = str(primary.get("description") or "")
+                if len(occ_desc) > len(cur_desc):
+                    primary["description"] = occ_desc
+                if (
+                    not primary.get("has_detail_link")
+                    and occ.get("has_detail_link")
+                    and occ.get("date") == primary.get("date")
+                ):
+                    primary["url"] = occ.get("url")
+                    primary["has_detail_link"] = True
+
+            # Union matched categories & positive keywords and keep highest score.
+            cat_seen = set(primary.get("matched_categories") or [])
+            merged_cats = list(primary.get("matched_categories") or [])
+            pos_seen = set(primary.get("positive_keywords") or [])
+            merged_pos = list(primary.get("positive_keywords") or [])
+            best_score = primary.get("score") or 0
+            best_boost = primary.get("positive_boost") or 0
+            for occ in occs:
+                for c in occ.get("matched_categories") or []:
+                    if c not in cat_seen:
+                        cat_seen.add(c)
+                        merged_cats.append(c)
+                for p in occ.get("positive_keywords") or []:
+                    if p not in pos_seen:
+                        pos_seen.add(p)
+                        merged_pos.append(p)
+                if (occ.get("score") or 0) > best_score:
+                    best_score = occ.get("score") or 0
+                if (occ.get("positive_boost") or 0) > best_boost:
+                    best_boost = occ.get("positive_boost") or 0
+            primary["matched_categories"] = merged_cats
+            primary["positive_keywords"] = merged_pos
+            primary["positive_boost"] = best_boost
+            primary["score"] = best_score
+
+            # Collect further dates chronologically, excluding primary's slot & duplicates.
+            additional_dates: List[Dict[str, Any]] = []
+            seen_slots: List[Dict[str, Any]] = [primary]
+            for occ in occs:
+                if occ is primary_src:
+                    continue
+                if any(_same_slot(occ, seen) for seen in seen_slots):
+                    continue
+                seen_slots.append(occ)
+                additional_dates.append(
+                    {
+                        "date": occ.get("date") or "",
+                        "time": occ.get("time") or "",
+                        "url": occ.get("url") or "",
+                        "venue": occ.get("venue") or "",
+                        "ticket_status": occ.get("ticket_status") or "unknown",
+                    }
+                )
+            if additional_dates:
+                primary["additional_dates"] = additional_dates
+
+        collapsed.append(primary)
+    return collapsed
 
 
 def _resolve_unpriced(events: List[Dict[str, Any]]) -> None:
@@ -510,6 +654,29 @@ def _resolve_unpriced(events: List[Dict[str, Any]]) -> None:
         client=FirecrawlClient(),
     )
     print(f"Price resolver: {stats}")
+
+
+def _resolve_missing_images(events: List[Dict[str, Any]]) -> None:
+    """Visual fallback image search via DuckDuckGo + alias-jev when configured."""
+    from jev_image_picker import enrich_events_with_jev_images
+
+    stats = enrich_events_with_jev_images(events)
+    if stats.get("status") not in ("skipped_no_key", "nothing_to_enrich", "disabled"):
+        print(f"Jev visual image picker: {stats}")
+
+
+def _scored_sort_key(event: Dict[str, Any]) -> Any:
+    """Day-grouped, with positive-keyword boosted events pushed to the top of each day."""
+    price_bucket, price_value = price_sort_key(event.get("price"))
+    return (
+        event.get("date") or "9999-12-31",
+        -(event.get("positive_boost") or 0),
+        price_bucket,
+        price_value,
+        -(event.get("score") or 0),
+        event.get("time") or "99:99",
+        str(event.get("title", "")).lower(),
+    )
 
 
 def score_and_filter_events(
@@ -546,10 +713,11 @@ def score_and_filter_events(
     if over_cap:
         EXCLUDED_COUNTS["over_price_cap"] = EXCLUDED_COUNTS.get("over_price_cap", 0) + len(over_cap)
         scored = [e for e in scored if e not in over_cap]
-    # Day-grouped: earliest date first, and within each day free events first
-    # then ascending by price. The rating stays on every row and remains
-    # sortable in the page, but it no longer decides the reading order.
-    scored.sort(key=day_sort_key)
+    scored = collapse_multidate_events(scored)
+    _resolve_missing_images(scored)
+    # Day-grouped: earliest date first, positive-keyword boosted events first,
+    # then free events first and ascending by price.
+    scored.sort(key=_scored_sort_key)
     return scored
 
 

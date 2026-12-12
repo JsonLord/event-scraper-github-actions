@@ -56,7 +56,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install requests beautifulsoup4 lxml pyyaml
+          pip install requests beautifulsoup4 lxml pyyaml ddgs Pillow
 
       - name: Establish the issue week
         id: week
@@ -115,6 +115,9 @@ jobs:
           WEEK_START: ${{ steps.week.outputs.start }}
           WEEK_END: ${{ steps.week.outputs.end }}
           TARGET: ${{ inputs.target }}
+          HELMHOLTZ_API_KEY: ${{ secrets.HELMHOLTZ_API_KEY }}
+          JEV_API_KEY: ${{ secrets.JEV_API_KEY }}
+          JEV_MODEL: "alias-jev"
         run: |
           set -eu
           TARGET_VALUE="${TARGET:-35}"

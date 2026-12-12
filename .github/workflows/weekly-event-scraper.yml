@@ -269,7 +269,7 @@ jobs:
       # link to. The Jules step this replaced only ever made HTTP calls, so
       # "pip install requests" was enough for it and would not be now.
       - name: Install dependencies
-        run: pip install requests beautifulsoup4 lxml
+        run: pip install requests beautifulsoup4 lxml ddgs Pillow
 
       - name: Download all results
         uses: actions/download-artifact@v4
@@ -374,6 +374,9 @@ jobs:
           PRICE_RESOLVE_MAX_FETCHES: "500"
           PRICE_RESOLVE_MAX_FIRECRAWL: "40"
           FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+          HELMHOLTZ_API_KEY: ${{ secrets.HELMHOLTZ_API_KEY }}
+          JEV_API_KEY: ${{ secrets.JEV_API_KEY }}
+          JEV_MODEL: "alias-jev"
         run: |
           python scripts/score_events.py \
             --input docs/events.json \
