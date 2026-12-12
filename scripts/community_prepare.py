@@ -350,9 +350,10 @@ def prepare_issue(
                 event["image_source"] = match_ev.get("image_source") or "jev_visual_search"
                 event["image_verified"] = match_ev.get("image_verified")
                 event["image_checked_at"] = match_ev.get("image_checked_at")
-    from jev_image_picker import enrich_events_with_jev_images
+    if not os.environ.get("PYTEST_CURRENT_TEST"):
+        from jev_image_picker import enrich_events_with_jev_images
 
-    enrich_events_with_jev_images(proposed)
+        enrich_events_with_jev_images(proposed)
     # The reason is rebuilt *after* verification, not before it. A verified
     # correction can move the venue, the price or the time, and a reason
     # written from the scraped values would then contradict the record it

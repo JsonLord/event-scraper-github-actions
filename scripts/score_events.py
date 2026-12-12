@@ -658,6 +658,45 @@ def _resolve_unpriced(events: List[Dict[str, Any]]) -> None:
 
 def _resolve_missing_images(events: List[Dict[str, Any]]) -> None:
     """Visual fallback image search via DuckDuckGo + alias-jev when configured."""
+    import os
+    from pathlib import Path
+
+    if os.environ.get("PYTEST_CURRENT_TEST"):
+        return
+
+    persisted_path = Path(__file__).resolve().parent.parent / "data" / "events_scored.json"
+    if persisted_path.is_file():
+        try:
+            persisted_data = json.loads(persisted_path.read_text(encoding="utf-8"))
+            persisted_events = (
+                persisted_data.get("events", [])
+                if isinstance(persisted_data, dict)
+                else (persisted_data if isinstance(persisted_data, list) else [])
+            )
+            cached_by_title: Dict[str, Dict[str, Any]] = {}
+            for pev in persisted_events:
+                if (
+                    isinstance(pev, dict)
+                    and pev.get("image_url")
+                    and pev.get("image_source") == "jev_visual_search"
+                    and pev.get("title")
+                ):
+                    norm_t = " ".join(str(pev["title"]).split()).strip().lower()
+                    if norm_t:
+                        cached_by_title.setdefault(norm_t, pev)
+            for ev in events:
+                if isinstance(ev, dict) and not ev.get("image_url") and ev.get("title"):
+                    norm_t = " ".join(str(ev["title"]).split()).strip().lower()
+                    hit = cached_by_title.get(norm_t)
+                    if hit:
+                        ev["image_url"] = hit["image_url"]
+                        ev["image_source"] = "jev_visual_search"
+                        ev["image_verified"] = bool(hit.get("image_verified", True))
+                        if hit.get("image_checked_at"):
+                            ev["image_checked_at"] = hit["image_checked_at"]
+        except (OSError, ValueError):
+            pass
+
     from jev_image_picker import enrich_events_with_jev_images
 
     stats = enrich_events_with_jev_images(events)

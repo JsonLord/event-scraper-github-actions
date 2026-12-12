@@ -33,17 +33,26 @@ from typing import Any, Callable, Dict, Iterable, List, Optional, Sequence, Tupl
 from image_utils import looks_decorative, resolve_image_url
 
 logger = logging.getLogger(__name__)
+logging.getLogger("ddgs").setLevel(logging.CRITICAL)
+logging.getLogger("primp").setLevel(logging.CRITICAL)
 
 DEFAULT_JEV_BASE_URL = "https://api.helmholtz-blablador.fz-juelich.de/v1"
 DEFAULT_JEV_MODEL = "alias-jev"
+FALLBACK_VISION_MODELS: Tuple[str, ...] = (
+    "alias-qwen4-35b",
+    "alias-mimo-v2.6-flash",
+    "alias-qwen38-27b",
+    "alias-glm-5.3-flash",
+    "alias-kimi-k31-pro",
+)
 DEFAULT_CANDIDATE_COUNT = 10
-DEFAULT_MAX_EVENTS = 200
+DEFAULT_MAX_EVENTS = 300
 
 IMAGE_DOWNLOAD_TIMEOUT = (3.05, 8.0)
 MAX_DOWNLOAD_BYTES = 4 * 1024 * 1024
 # Keep base64 payloads compact so 10 images fit comfortably inside API gateway
 # body limits (~30-60 KB per image).
-COMPACT_IMAGE_THRESHOLD_BYTES = 240 * 1024
+COMPACT_IMAGE_THRESHOLD_BYTES = 180 * 1024
 VISION_TIMEOUT = (8.0, 90.0)
 
 RASTER_CONTENT_TYPES = {
@@ -58,6 +67,14 @@ USER_AGENT = (
     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
 )
+BOT_USER_AGENT = (
+    "BerlinEventScraper/1.0 "
+    "(https://github.com/JsonLord/event-scraper-github-actions)"
+)
+
+_DDG_CONSECUTIVE_FAILURES = 0
+_DDG_CIRCUIT_OPEN_THRESHOLD = 1
+_RESOLVED_MODEL_CACHE: Dict[Tuple[str, str], str] = {}
 
 
 def _strip_jsonc_comments(raw: str) -> str:
@@ -294,6 +311,91 @@ def _search_duckduckgo_http(query: str, limit: int, session=None) -> List[Dict[s
     return out
 
 
+_STOP_QUERY_WORDS = frozenset(
+    {
+        "und",
+        "oder",
+        "der",
+        "die",
+        "das",
+        "den",
+        "dem",
+        "des",
+        "ein",
+        "eine",
+        "einer",
+        "einem",
+        "mit",
+        "für",
+        "von",
+        "vom",
+        "aus",
+        "bei",
+        "beim",
+        "zum",
+        "zur",
+        "auf",
+        "im",
+        "in",
+        "am",
+        "an",
+        "the",
+        "and",
+        "for",
+        "with",
+        "from",
+        "live",
+        "berlin",
+        "berliner",
+        "open",
+        "teil",
+        "part",
+        "uhr",
+        "vol",
+        "edition",
+        "special",
+        "abend",
+        "night",
+        "show",
+        "day",
+        "tag",
+        "uk",
+        "de",
+        "en",
+    }
+)
+
+
+def _fallback_query_variants(query: str) -> List[str]:
+    """Generate progressive query relaxations so boolean-AND image APIs yield 10 candidates."""
+    variants: List[str] = []
+
+    def _add(val: str) -> None:
+        norm = " ".join(val.split()).strip()
+        if len(norm) >= 2 and norm not in variants:
+            variants.append(norm)
+
+    no_brackets = re.sub(r"\([^)]*\)|\[[^\]]*\]", " ", query)
+    cleaned = re.sub(r"[*•|/\\–—―:;!?,.\"“”„'’]+", " ", no_brackets)
+    _add(cleaned)
+    _add(query)
+
+    for seg in re.split(r"\s*(?:[:|–—/]| - )\s*", no_brackets):
+        seg_clean = re.sub(r"[*•\"“”„'’!?,.]+", " ", seg)
+        _add(seg_clean)
+
+    words = [
+        w
+        for w in re.findall(r"[A-Za-zÄÖÜäöüß0-9]{3,}", cleaned)
+        if w.lower() not in _STOP_QUERY_WORDS
+    ]
+    if len(words) >= 2:
+        _add(f"{words[0]} {words[1]}")
+    for word in sorted(words, key=len, reverse=True)[:3]:
+        _add(word)
+    return variants
+
+
 def _search_open_image_fallbacks(query: str, limit: int, session=None) -> List[Dict[str, str]]:
     """Keyless fallback (Openverse + Wikimedia Commons) if DuckDuckGo blocks datacenter IPs."""
     try:
@@ -304,76 +406,78 @@ def _search_open_image_fallbacks(query: str, limit: int, session=None) -> List[D
     getter = session.get if session is not None else requests.get
     out: List[Dict[str, str]] = []
     seen = set()
+    variants = _fallback_query_variants(query)
 
-    try:
-        resp = getter(
-            "https://api.openverse.org/v1/images/",
-            params={"q": query, "page_size": min(max(limit * 2, 10), 20)},
-            headers={"User-Agent": "BerlinEventScraper/1.0"},
-            timeout=IMAGE_DOWNLOAD_TIMEOUT,
-        )
-        if resp.status_code == 200:
-            for item in (resp.json().get("results") or []):
-                if not isinstance(item, dict):
-                    continue
-                cand = _normalize_candidate(
-                    item.get("url"),
-                    item.get("thumbnail"),
-                    item.get("title"),
-                    source="openverse",
-                )
-                if cand and cand["image_url"] not in seen:
-                    seen.add(cand["image_url"])
-                    out.append(cand)
-                    if len(out) >= limit:
-                        return out
-    except Exception:  # noqa: BLE001
-        pass
+    for variant in variants[:1]:
+        if len(out) >= limit:
+            return out
+        try:
+            resp = getter(
+                "https://api.openverse.org/v1/images/",
+                params={"q": variant, "page_size": min(max(limit, 10), 20)},
+                headers={"User-Agent": BOT_USER_AGENT},
+                timeout=IMAGE_DOWNLOAD_TIMEOUT,
+            )
+            if resp.status_code == 200:
+                for item in (resp.json().get("results") or []):
+                    if not isinstance(item, dict):
+                        continue
+                    cand = _normalize_candidate(
+                        item.get("url"),
+                        item.get("thumbnail"),
+                        item.get("title"),
+                        source="openverse",
+                    )
+                    if cand and cand["image_url"] not in seen:
+                        seen.add(cand["image_url"])
+                        out.append(cand)
+                        if len(out) >= limit:
+                            return out
+        except Exception:  # noqa: BLE001
+            pass
 
-    try:
-        resp = getter(
-            "https://commons.wikimedia.org/w/api.php",
-            params={
-                "action": "query",
-                "generator": "search",
-                "gsrsearch": f"{query} filetype:bitmap",
-                "gsrnamespace": "6",
-                "gsrlimit": str(max(limit * 2, 12)),
-                "prop": "imageinfo",
-                "iiprop": "url|mime",
-                "iiurlwidth": "640",
-                "format": "json",
-            },
-            headers={
-                "User-Agent": (
-                    "BerlinEventScraper/1.0 "
-                    "(https://github.com/JsonLord/event-scraper-github-actions)"
-                )
-            },
-            timeout=IMAGE_DOWNLOAD_TIMEOUT,
-        )
-        if resp.status_code == 200:
-            pages = ((resp.json().get("query") or {}).get("pages")) or {}
-            for page in pages.values():
-                if not isinstance(page, dict):
-                    continue
-                info = ((page.get("imageinfo") or [{}])[0]) or {}
-                mime = str(info.get("mime") or "").lower()
-                if mime and mime not in RASTER_CONTENT_TYPES:
-                    continue
-                cand = _normalize_candidate(
-                    info.get("thumburl") or info.get("url"),
-                    info.get("thumburl"),
-                    str(page.get("title") or "").removeprefix("File:"),
-                    source="wikimedia",
-                )
-                if cand and cand["image_url"] not in seen:
-                    seen.add(cand["image_url"])
-                    out.append(cand)
-                    if len(out) >= limit:
-                        return out
-    except Exception:  # noqa: BLE001
-        pass
+    for variant in variants:
+        if len(out) >= limit:
+            return out
+        try:
+            resp = getter(
+                "https://commons.wikimedia.org/w/api.php",
+                params={
+                    "action": "query",
+                    "generator": "search",
+                    "gsrsearch": f"{variant} filetype:bitmap",
+                    "gsrnamespace": "6",
+                    "gsrlimit": str(max(limit, 12)),
+                    "prop": "imageinfo",
+                    "iiprop": "url|mime",
+                    "iiurlwidth": "640",
+                    "format": "json",
+                },
+                headers={"User-Agent": BOT_USER_AGENT},
+                timeout=IMAGE_DOWNLOAD_TIMEOUT,
+            )
+            if resp.status_code == 200:
+                pages = ((resp.json().get("query") or {}).get("pages")) or {}
+                for page in pages.values():
+                    if not isinstance(page, dict):
+                        continue
+                    info = ((page.get("imageinfo") or [{}])[0]) or {}
+                    mime = str(info.get("mime") or "").lower()
+                    if mime and mime not in RASTER_CONTENT_TYPES:
+                        continue
+                    cand = _normalize_candidate(
+                        info.get("thumburl") or info.get("url"),
+                        info.get("thumburl"),
+                        str(page.get("title") or "").removeprefix("File:"),
+                        source="wikimedia",
+                    )
+                    if cand and cand["image_url"] not in seen:
+                        seen.add(cand["image_url"])
+                        out.append(cand)
+                        if len(out) >= limit:
+                            return out
+        except Exception:  # noqa: BLE001
+            pass
 
     return out
 
@@ -384,6 +488,7 @@ def search_images_for_title(
     session=None,
 ) -> List[Dict[str, str]]:
     """Retrieve up to ``count`` (default 10) candidate images for an event title."""
+    global _DDG_CONSECUTIVE_FAILURES
     query = " ".join(str(title or "").split()).strip()
     if not query or count <= 0:
         return []
@@ -393,16 +498,27 @@ def search_images_for_title(
     target = max(count, DEFAULT_CANDIDATE_COUNT)
     fetch_pool = target + 5
 
-    candidates = _search_duckduckgo_ddgs(query, fetch_pool)
-    seen = {c["image_url"] for c in candidates}
+    candidates: List[Dict[str, str]] = []
+    seen: set[str] = set()
 
-    if len(candidates) < target:
-        for cand in _search_duckduckgo_http(query, fetch_pool, session=session):
-            if cand["image_url"] not in seen:
-                seen.add(cand["image_url"])
-                candidates.append(cand)
-                if len(candidates) >= fetch_pool:
-                    break
+    use_ddg = session is not None or _DDG_CONSECUTIVE_FAILURES < _DDG_CIRCUIT_OPEN_THRESHOLD
+    if use_ddg:
+        candidates = _search_duckduckgo_ddgs(query, fetch_pool)
+        seen = {c["image_url"] for c in candidates}
+
+        if len(candidates) < target:
+            for cand in _search_duckduckgo_http(query, fetch_pool, session=session):
+                if cand["image_url"] not in seen:
+                    seen.add(cand["image_url"])
+                    candidates.append(cand)
+                    if len(candidates) >= fetch_pool:
+                        break
+
+        if session is None:
+            if candidates:
+                _DDG_CONSECUTIVE_FAILURES = 0
+            else:
+                _DDG_CONSECUTIVE_FAILURES += 1
 
     if len(candidates) < target:
         for cand in _search_open_image_fallbacks(query, fetch_pool, session=session):
@@ -429,6 +545,11 @@ def _download_raster_bytes(
         return None
 
     getter = session.get if session is not None else requests.get
+    ua = (
+        BOT_USER_AGENT
+        if any(host in url.lower() for host in ("wikimedia.org", "wikipedia.org", "openverse.org"))
+        else USER_AGENT
+    )
     try:
         response = getter(
             url,
@@ -436,7 +557,7 @@ def _download_raster_bytes(
             stream=True,
             allow_redirects=True,
             headers={
-                "User-Agent": USER_AGENT,
+                "User-Agent": ua,
                 "Accept": "image/jpeg,image/png,image/webp,image/gif,image/*;q=0.8",
             },
         )
@@ -493,6 +614,29 @@ def _compact_data_url(raw: bytes, mime: str) -> str:
     return f"data:{mime};base64,{encoded}"
 
 
+def _prepare_single_candidate(
+    cand: Dict[str, str],
+    fetch_bytes: Callable[[str], Optional[Tuple[bytes, str]]],
+) -> Optional[Dict[str, str]]:
+    image_url = cand.get("image_url") or ""
+    downloaded = fetch_bytes(image_url)
+    if not downloaded:
+        return None
+    raw_bytes, mime = downloaded
+    visual_bytes, visual_mime = raw_bytes, mime
+    thumb_url = cand.get("thumbnail_url") or ""
+    if len(raw_bytes) > COMPACT_IMAGE_THRESHOLD_BYTES and thumb_url and thumb_url != image_url:
+        thumb_dl = fetch_bytes(thumb_url)
+        if thumb_dl and len(thumb_dl[0]) < len(raw_bytes):
+            visual_bytes, visual_mime = thumb_dl
+    return {
+        "image_url": image_url,
+        "title": cand.get("title") or "",
+        "source": cand.get("source") or "duckduckgo",
+        "data_url": _compact_data_url(visual_bytes, visual_mime),
+    }
+
+
 def prepare_visual_candidates(
     candidates: Sequence[Dict[str, str]],
     max_candidates: int = DEFAULT_CANDIDATE_COUNT,
@@ -500,33 +644,26 @@ def prepare_visual_candidates(
     downloader: Optional[Callable[[str], Optional[Tuple[bytes, str]]]] = None,
 ) -> List[Dict[str, str]]:
     """Verify candidate URLs and attach ``data_url`` for up to ``max_candidates`` (10) images."""
+    if not candidates or max_candidates <= 0:
+        return []
     fetch_bytes = downloader or (lambda u: _download_raster_bytes(u, session=session))
-    prepared: List[Dict[str, str]] = []
+
+    if downloader is None and session is None and len(candidates) > 1:
+        from concurrent.futures import ThreadPoolExecutor
+
+        pool_slice = list(candidates[: max_candidates + 5])
+        with ThreadPoolExecutor(max_workers=min(6, len(pool_slice))) as pool:
+            results = list(pool.map(lambda c: _prepare_single_candidate(c, fetch_bytes), pool_slice))
+        prepared = [item for item in results if item is not None]
+        return prepared[:max_candidates]
+
+    prepared = []
     for cand in candidates:
         if len(prepared) >= max_candidates:
             break
-        image_url = cand.get("image_url") or ""
-        downloaded = fetch_bytes(image_url)
-        if not downloaded:
-            continue
-        raw_bytes, mime = downloaded
-        # If the full image is large and a separate thumbnail URL exists, prefer
-        # the smaller thumbnail bytes for the prompt when Pillow isn't resizing,
-        # while keeping the verified full `image_url` for publication.
-        visual_bytes, visual_mime = raw_bytes, mime
-        thumb_url = cand.get("thumbnail_url") or ""
-        if len(raw_bytes) > COMPACT_IMAGE_THRESHOLD_BYTES and thumb_url and thumb_url != image_url:
-            thumb_dl = fetch_bytes(thumb_url)
-            if thumb_dl and len(thumb_dl[0]) < len(raw_bytes):
-                visual_bytes, visual_mime = thumb_dl
-        prepared.append(
-            {
-                "image_url": image_url,
-                "title": cand.get("title") or "",
-                "source": cand.get("source") or "duckduckgo",
-                "data_url": _compact_data_url(visual_bytes, visual_mime),
-            }
-        )
+        item = _prepare_single_candidate(cand, fetch_bytes)
+        if item is not None:
+            prepared.append(item)
     return prepared
 
 
@@ -626,13 +763,14 @@ def pick_best_image_with_jev(
     model: Optional[str] = None,
     transport=None,
 ) -> Optional[Dict[str, str]]:
-    """Ask the vision-capable ``alias-jev`` endpoint to choose the best candidate image."""
+    """Ask the vision-capable ``alias-jev`` (or Helmholtz multimodal fallback) endpoint to choose the best image."""
     if not visual_candidates:
         return None
     cfg = resolve_jev_config(api_key=api_key, base_url=base_url, model=model)
     if not cfg["api_key"]:
         return None
 
+    use_model_cache = transport is None
     if transport is None:
         try:
             import requests as transport  # type: ignore[no-redef]
@@ -665,32 +803,66 @@ def pick_best_image_with_jev(
             }
         )
 
-    body = {
-        "model": cfg["model"],
-        "temperature": 0.0,
-        "max_tokens": 256,
-        "messages": [
-            {
-                "role": "system",
-                "content": (
-                    "You are a visual curator for a Berlin cultural events guide. "
-                    "Select the candidate image (1..N) that best visually represents the event title. "
-                    "Prefer clear, relevant photography or stage/event artwork; avoid unrelated photos, "
-                    "generic logos, watermarks, or unreadable text banners. "
-                    'Reply ONLY with JSON: {"best_index": <integer 1..N>}.'
-                ),
-            },
-            {"role": "user", "content": user_content},
-        ],
-    }
+    cache_pair = (cfg["base_url"], cfg["model"])
+    primary_model = _RESOLVED_MODEL_CACHE.get(cache_pair, cfg["model"]) if use_model_cache else cfg["model"]
+    models_to_try: List[str] = [primary_model]
+    for fb_model in FALLBACK_VISION_MODELS:
+        if fb_model not in models_to_try:
+            models_to_try.append(fb_model)
 
-    try:
-        resp = transport.post(endpoint, headers=headers, json=body, timeout=VISION_TIMEOUT)
-    except Exception as exc:  # noqa: BLE001
-        logger.warning("alias-jev vision request failed for %r: %s", title, type(exc).__name__)
+    resp = None
+    active_model = primary_model
+    for idx_m, candidate_model in enumerate(models_to_try):
+        active_model = candidate_model
+        body: Dict[str, Any] = {
+            "model": candidate_model,
+            "temperature": 0.0,
+            "max_tokens": 512,
+            "chat_template_kwargs": {"enable_thinking": False},
+            "messages": [
+                {
+                    "role": "system",
+                    "content": (
+                        "You are a visual curator for a Berlin cultural events guide. "
+                        "Select the candidate image (1..N) that best visually represents the event title. "
+                        "Prefer clear, relevant photography or stage/event artwork; avoid unrelated photos, "
+                        "generic logos, watermarks, or unreadable text banners. "
+                        'Reply ONLY with JSON: {"best_index": <integer 1..N>}.'
+                    ),
+                },
+                {"role": "user", "content": user_content},
+            ],
+        }
+
+        try:
+            resp = transport.post(endpoint, headers=headers, json=body, timeout=VISION_TIMEOUT)
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("Vision request (%s) failed for %r: %s", candidate_model, title, type(exc).__name__)
+            return None
+
+        if resp.status_code == 400 and "chat_template_kwargs" in (getattr(resp, "text", "") or ""):
+            plain_body = dict(body)
+            plain_body.pop("chat_template_kwargs", None)
+            plain_body["max_tokens"] = 1024
+            try:
+                resp = transport.post(endpoint, headers=headers, json=plain_body, timeout=VISION_TIMEOUT)
+            except Exception:  # noqa: BLE001
+                return None
+
+        if resp.status_code in (404, 429, 502, 503, 504) and idx_m + 1 < len(models_to_try):
+            if resp.status_code == 429 and use_model_cache:
+                import time
+
+                time.sleep(0.8)
+            continue
+        break
+
+    if resp is None:
         return None
 
     if resp.status_code == 200:
+        if use_model_cache and active_model != cfg["model"]:
+            _RESOLVED_MODEL_CACHE[cache_pair] = active_model
         try:
             text = _extract_message_text(resp.json())
         except ValueError:
@@ -709,9 +881,10 @@ def pick_best_image_with_jev(
         best_score = -1.0
         for cand in visual_candidates:
             single_body = {
-                "model": cfg["model"],
+                "model": active_model,
                 "temperature": 0.0,
-                "max_tokens": 128,
+                "max_tokens": 256,
+                "chat_template_kwargs": {"enable_thinking": False},
                 "messages": [
                     {
                         "role": "system",
@@ -744,7 +917,7 @@ def pick_best_image_with_jev(
         if best_cand is not None and best_score > 0:
             return best_cand
 
-    logger.warning("alias-jev returned HTTP %s for %r", resp.status_code, title)
+    logger.warning("Vision model (%s) returned HTTP %s for %r", active_model, resp.status_code, title)
     return None
 
 
@@ -796,28 +969,57 @@ def enrich_events_with_jev_images(
         )
     )
 
-    cache: Dict[str, Optional[Dict[str, str]]] = {}
-    checked_at = datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
-
+    unique_titles: List[Tuple[str, str]] = []
+    seen_keys: set[str] = set()
     for event in missing:
         title = " ".join(str(event.get("title") or "").split()).strip()
         if not title:
             continue
         cache_key = title.lower()
-        if cache_key not in cache:
-            if stats["unique_titles_queried"] >= limit:
+        if cache_key not in seen_keys:
+            if len(unique_titles) >= limit:
                 continue
-            stats["unique_titles_queried"] += 1
-            try:
-                raw_candidates = do_search(title, candidate_count)
-                visual_candidates = do_prepare(raw_candidates, candidate_count)
-                chosen = do_pick(title, visual_candidates) if visual_candidates else None
-            except Exception as exc:  # noqa: BLE001 - decoration must never fail the pipeline
-                logger.warning("Visual image enrichment error for %r: %s", title, type(exc).__name__)
-                chosen = None
-            cache[cache_key] = chosen
+            seen_keys.add(cache_key)
+            unique_titles.append((cache_key, title))
 
-        winner = cache.get(cache_key)
+    stats["unique_titles_queried"] = len(unique_titles)
+
+    def _resolve_title(item: Tuple[str, str]) -> Tuple[str, Optional[Dict[str, str]]]:
+        ck, t = item
+        try:
+            raw_candidates = do_search(t, candidate_count)
+            visual_candidates = do_prepare(raw_candidates, candidate_count)
+            chosen = do_pick(t, visual_candidates) if visual_candidates else None
+        except Exception as exc:  # noqa: BLE001 - decoration must never fail the pipeline
+            logger.warning("Visual image enrichment error for %r: %s", t, type(exc).__name__)
+            chosen = None
+        return ck, chosen
+
+    cache: Dict[str, Optional[Dict[str, str]]] = {}
+    is_live_network = search_fn is None and prepare_fn is None and picker_fn is None
+    if is_live_network and len(unique_titles) > 1:
+        # Warm the DuckDuckGo circuit breaker and model 404 cache on the first title
+        # before fanning out worker threads.
+        first_ck, first_choice = _resolve_title(unique_titles[0])
+        cache[first_ck] = first_choice
+        if len(unique_titles) > 1:
+            from concurrent.futures import ThreadPoolExecutor
+
+            workers = min(4, len(unique_titles) - 1)
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                for ck, chosen in pool.map(_resolve_title, unique_titles[1:]):
+                    cache[ck] = chosen
+    else:
+        for item in unique_titles:
+            ck, chosen = _resolve_title(item)
+            cache[ck] = chosen
+
+    checked_at = datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
+    for event in missing:
+        title = " ".join(str(event.get("title") or "").split()).strip()
+        if not title:
+            continue
+        winner = cache.get(title.lower())
         if winner and winner.get("image_url"):
             event["image_url"] = winner["image_url"]
             event["image_source"] = "jev_visual_search"
