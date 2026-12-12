@@ -2,16 +2,16 @@
 """Visual fallback image discovery for events without artwork.
 
 For events missing ``image_url``:
-1. Searches the event title via DuckDuckGo Image Search (with graceful fallback
-   to Openverse / Wikimedia Commons when DuckDuckGo challenges a datacenter IP)
-   to retrieve 10 candidate images.
+1. Searches the event title (with description keyword fallback) via DuckDuckGo
+   Image Search (with graceful fallback to Openverse / Wikimedia Commons when
+   DuckDuckGo challenges a datacenter IP) to retrieve 10 candidate images.
 2. Downloads and verifies the candidate raster images so broken links and
    non-image responses never reach the model or the published site, encoding
-   compact base64 data URIs so the vision model never needs external internet
-   egress from GPU compute nodes.
-3. Queries the OpenAI-compatible vision endpoint ``alias-jev`` (Helmholtz
-   Blablador by default) to visually pick the single candidate that best
-   represents the event title, attaching it to the event record.
+   compact base64 data URIs so GPU compute nodes never need external egress.
+3. Queries the lightweight Helmholtz ``alias-clef`` (``clef-flash``) System-1
+   structured decision endpoint (``/v1/systemone``) with zero output tokens to
+   visually pick the single candidate image that best represents the event
+   description and title, attaching it to the event record.
 
 Like ``image_utils.py``, every entry point here is non-fatal decoration:
 missing credentials, network timeouts, or API errors never invalidate or drop
@@ -21,11 +21,13 @@ an event.
 from __future__ import annotations
 
 import base64
+import inspect
 import io
 import json
 import logging
 import os
 import re
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Dict, Iterable, List, Optional, Sequence, Tuple
@@ -37,23 +39,16 @@ logging.getLogger("ddgs").setLevel(logging.CRITICAL)
 logging.getLogger("primp").setLevel(logging.CRITICAL)
 
 DEFAULT_JEV_BASE_URL = "https://api.helmholtz-blablador.fz-juelich.de/v1"
-DEFAULT_JEV_MODEL = "alias-jev"
-FALLBACK_VISION_MODELS: Tuple[str, ...] = (
-    "alias-qwen4-35b",
-    "alias-mimo-v2.6-flash",
-    "alias-qwen38-27b",
-    "alias-glm-5.3-flash",
-    "alias-kimi-k31-pro",
-)
+DEFAULT_JEV_MODEL = "alias-clef"
 DEFAULT_CANDIDATE_COUNT = 10
 DEFAULT_MAX_EVENTS = 300
 
 IMAGE_DOWNLOAD_TIMEOUT = (3.05, 8.0)
 MAX_DOWNLOAD_BYTES = 4 * 1024 * 1024
-# Keep base64 payloads compact so 10 images fit comfortably inside API gateway
-# body limits (~30-60 KB per image).
+# Keep base64 payloads compact so 10 images fit comfortably inside /v1/systemone's
+# 16k context window (~3-5k input tokens total, 0 output tokens).
 COMPACT_IMAGE_THRESHOLD_BYTES = 180 * 1024
-VISION_TIMEOUT = (8.0, 90.0)
+VISION_TIMEOUT = (8.0, 45.0)
 
 RASTER_CONTENT_TYPES = {
     "image/jpeg",
@@ -74,7 +69,6 @@ BOT_USER_AGENT = (
 
 _DDG_CONSECUTIVE_FAILURES = 0
 _DDG_CIRCUIT_OPEN_THRESHOLD = 1
-_RESOLVED_MODEL_CACHE: Dict[Tuple[str, str], str] = {}
 
 
 def _strip_jsonc_comments(raw: str) -> str:
@@ -176,9 +170,13 @@ def resolve_jev_config(
     if not resolved_url:
         resolved_url = DEFAULT_JEV_BASE_URL
 
-    resolved_model = (
+    raw_model = (
         model if model is not None else (os.environ.get("JEV_MODEL") or DEFAULT_JEV_MODEL)
     ).strip() or DEFAULT_JEV_MODEL
+    if raw_model.lower() in ("alias-cleg", "alias-jev"):
+        resolved_model = DEFAULT_JEV_MODEL
+    else:
+        resolved_model = raw_model
 
     return {
         "api_key": resolved_key,
@@ -482,12 +480,54 @@ def _search_open_image_fallbacks(query: str, limit: int, session=None) -> List[D
     return out
 
 
+def _description_search_phrase(description: str) -> str:
+    """Extract a concise visual search phrase from an event description when title search is sparse."""
+    cleaned = re.sub(r"https?://\S+", " ", str(description or ""))
+    cleaned = re.sub(r"\b\d{1,2}[.:]\d{2}(?:[.:]\d{2,4})?\b", " ", cleaned)
+    noise = _STOP_QUERY_WORDS | {
+        "tickets",
+        "ticket",
+        "eintritt",
+        "frei",
+        "free",
+        "eur",
+        "euro",
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat",
+        "sun",
+        "montag",
+        "dienstag",
+        "mittwoch",
+        "donnerstag",
+        "freitag",
+        "samstag",
+        "sonntag",
+    }
+    words: List[str] = []
+    seen_w: set[str] = set()
+    for w in re.findall(r"[A-Za-zÄÖÜäöüß]{4,}", cleaned):
+        wl = w.lower()
+        if wl in noise or wl in seen_w:
+            continue
+        seen_w.add(wl)
+        words.append(w)
+        if len(words) >= 4:
+            break
+    return " ".join(words)
+
+
 def search_images_for_title(
     title: str,
     count: int = DEFAULT_CANDIDATE_COUNT,
     session=None,
+    *,
+    description: str = "",
 ) -> List[Dict[str, str]]:
-    """Retrieve up to ``count`` (default 10) candidate images for an event title."""
+    """Retrieve up to ``count`` (default 10) candidate images for an event title (with description fallback)."""
     global _DDG_CONSECUTIVE_FAILURES
     query = " ".join(str(title or "").split()).strip()
     if not query or count <= 0:
@@ -527,6 +567,16 @@ def search_images_for_title(
                 candidates.append(cand)
                 if len(candidates) >= fetch_pool:
                     break
+
+    if len(candidates) < target and description:
+        desc_phrase = _description_search_phrase(description)
+        if desc_phrase and desc_phrase.lower() != query.lower():
+            for cand in _search_open_image_fallbacks(desc_phrase, fetch_pool, session=session):
+                if cand["image_url"] not in seen:
+                    seen.add(cand["image_url"])
+                    candidates.append(cand)
+                    if len(candidates) >= fetch_pool:
+                        break
 
     return candidates
 
@@ -745,115 +795,122 @@ def _extract_message_text(payload: Any) -> str:
     return ""
 
 
-def _chat_completions_url(base_url: str) -> str:
+def _systemone_url(base_url: str) -> str:
     trimmed = base_url.rstrip("/")
-    if trimmed.endswith("/chat/completions"):
+    if trimmed.endswith("/systemone"):
         return trimmed
     if trimmed.endswith("/v1"):
-        return f"{trimmed}/chat/completions"
-    return f"{trimmed}/v1/chat/completions"
+        return f"{trimmed}/systemone"
+    return f"{trimmed}/v1/systemone"
+
+
+def _parse_systemone_choice(payload: Any, max_index: int) -> Optional[int]:
+    """Extract a 1-based choice index from a ``/v1/systemone`` structured decision payload."""
+    if not isinstance(payload, dict) or max_index <= 0:
+        return None
+    answers = payload.get("answers")
+    if not isinstance(answers, dict):
+        return None
+    best = answers.get("best_image")
+    if not isinstance(best, dict):
+        return None
+    raw_choice = best.get("choice")
+    if isinstance(raw_choice, int) and not isinstance(raw_choice, bool):
+        return raw_choice if 1 <= raw_choice <= max_index else None
+    if isinstance(raw_choice, str):
+        token = raw_choice.strip()
+        if token.lower() in ("none", "0", ""):
+            return None
+        if token.isdigit():
+            idx = int(token)
+            return idx if 1 <= idx <= max_index else None
+    return None
 
 
 def pick_best_image_with_jev(
     title: str,
     visual_candidates: Sequence[Dict[str, str]],
     *,
+    description: str = "",
+    venue: str = "",
     api_key: Optional[str] = None,
     base_url: Optional[str] = None,
     model: Optional[str] = None,
     transport=None,
 ) -> Optional[Dict[str, str]]:
-    """Ask the vision-capable ``alias-jev`` (or Helmholtz multimodal fallback) endpoint to choose the best image."""
+    """Use ``alias-clef`` (``/v1/systemone``) to pick the candidate image matching the event description best."""
     if not visual_candidates:
         return None
     cfg = resolve_jev_config(api_key=api_key, base_url=base_url, model=model)
     if not cfg["api_key"]:
         return None
 
-    use_model_cache = transport is None
+    is_live_transport = transport is None
     if transport is None:
         try:
             import requests as transport  # type: ignore[no-redef]
         except Exception:  # noqa: BLE001
             return None
 
-    endpoint = _chat_completions_url(cfg["base_url"])
+    endpoint = _systemone_url(cfg["base_url"])
     headers = {
         "Authorization": f"Bearer {cfg['api_key']}",
         "Content-Type": "application/json",
     }
 
-    user_content: List[Dict[str, Any]] = [
-        {
-            "type": "text",
-            "text": (
-                f"Event title: {title}\n"
-                f"Inspect the {len(visual_candidates)} candidate images below (1..{len(visual_candidates)}) "
-                "and pick the single image that visually represents this event title best."
-            ),
-        }
-    ]
-    for idx, cand in enumerate(visual_candidates, start=1):
-        caption = f" ({cand['title']})" if cand.get("title") else ""
-        user_content.append({"type": "text", "text": f"Candidate {idx}{caption}:"})
-        user_content.append(
-            {
-                "type": "image_url",
-                "image_url": {"url": cand["data_url"]},
-            }
-        )
+    clean_title = " ".join(str(title or "").split()).strip()
+    clean_desc = " ".join(str(description or "").split()).strip()[:800]
+    clean_venue = " ".join(str(venue or "").split()).strip()[:160]
 
-    cache_pair = (cfg["base_url"], cfg["model"])
-    primary_model = _RESOLVED_MODEL_CACHE.get(cache_pair, cfg["model"]) if use_model_cache else cfg["model"]
-    models_to_try: List[str] = [primary_model]
-    for fb_model in FALLBACK_VISION_MODELS:
-        if fb_model not in models_to_try:
-            models_to_try.append(fb_model)
+    state_payload: Dict[str, Any] = {
+        "event_description": clean_desc or clean_title,
+        "event_title": clean_title,
+    }
+    if clean_venue:
+        state_payload["venue"] = clean_venue
+
+    criteria: Dict[str, str] = {
+        str(idx): (
+            f"Attached image #{idx}"
+            + (f" ({cand['title'][:80]})" if cand.get("title") else "")
+            + " best visually represents event_description and event_title."
+        )
+        for idx, cand in enumerate(visual_candidates, start=1)
+    }
+    if len(visual_candidates) == 1:
+        criteria["none"] = "Attached image #1 is decorative, broken, or unrelated to event_description."
+
+    body: Dict[str, Any] = {
+        "model": cfg["model"],
+        "state": state_payload,
+        "images": [cand["data_url"] for cand in visual_candidates],
+        "questions": {
+            "best_image": {
+                "type": "choice",
+                "instructions": (
+                    f"Inspect the {len(visual_candidates)} attached candidate images "
+                    f"(1..{len(visual_candidates)} in attachment order) and choose the single image "
+                    "whose visual content best matches event_description (and event_title) in state. "
+                    "Prefer clear, relevant subject/stage/event photography or artwork; "
+                    "avoid unrelated photos, generic logos, watermarks, or unreadable text banners."
+                ),
+                "criteria": criteria,
+            }
+        },
+    }
 
     resp = None
-    active_model = primary_model
-    for idx_m, candidate_model in enumerate(models_to_try):
-        active_model = candidate_model
-        body: Dict[str, Any] = {
-            "model": candidate_model,
-            "temperature": 0.0,
-            "max_tokens": 512,
-            "chat_template_kwargs": {"enable_thinking": False},
-            "messages": [
-                {
-                    "role": "system",
-                    "content": (
-                        "You are a visual curator for a Berlin cultural events guide. "
-                        "Select the candidate image (1..N) that best visually represents the event title. "
-                        "Prefer clear, relevant photography or stage/event artwork; avoid unrelated photos, "
-                        "generic logos, watermarks, or unreadable text banners. "
-                        'Reply ONLY with JSON: {"best_index": <integer 1..N>}.'
-                    ),
-                },
-                {"role": "user", "content": user_content},
-            ],
-        }
-
+    max_attempts = 3 if is_live_transport else 2
+    for attempt in range(max_attempts):
         try:
             resp = transport.post(endpoint, headers=headers, json=body, timeout=VISION_TIMEOUT)
         except Exception as exc:  # noqa: BLE001
-            logger.warning("Vision request (%s) failed for %r: %s", candidate_model, title, type(exc).__name__)
+            logger.warning("alias-clef systemone request failed for %r: %s", clean_title, type(exc).__name__)
             return None
 
-        if resp.status_code == 400 and "chat_template_kwargs" in (getattr(resp, "text", "") or ""):
-            plain_body = dict(body)
-            plain_body.pop("chat_template_kwargs", None)
-            plain_body["max_tokens"] = 1024
-            try:
-                resp = transport.post(endpoint, headers=headers, json=plain_body, timeout=VISION_TIMEOUT)
-            except Exception:  # noqa: BLE001
-                return None
-
-        if resp.status_code in (404, 429, 502, 503, 504) and idx_m + 1 < len(models_to_try):
-            if resp.status_code == 429 and use_model_cache:
-                import time
-
-                time.sleep(0.8)
+        if resp.status_code in (429, 502, 503, 504) and attempt + 1 < max_attempts:
+            if is_live_transport:
+                time.sleep(1.0 * (attempt + 1))
             continue
         break
 
@@ -861,46 +918,38 @@ def pick_best_image_with_jev(
         return None
 
     if resp.status_code == 200:
-        if use_model_cache and active_model != cfg["model"]:
-            _RESOLVED_MODEL_CACHE[cache_pair] = active_model
         try:
-            text = _extract_message_text(resp.json())
+            payload = resp.json()
         except ValueError:
-            text = ""
-        choice = _parse_choice_index(text, len(visual_candidates))
+            return None
+        choice = _parse_systemone_choice(payload, len(visual_candidates))
         if choice is not None:
             return visual_candidates[choice - 1]
         return None
 
-    # Automatic fallback when a vLLM deployment restricts images-per-prompt (e.g. 1 image per call).
+    # Fallback with alias-clef itself (never large models) if an upstream limit
+    # rejects a multi-image batch (e.g., per-call image count or context ceiling):
+    # score each candidate image individually with alias-clef's `score` question.
     err_preview = (getattr(resp, "text", "") or "")[:300].lower()
-    if resp.status_code == 400 and any(
-        hint in err_preview for hint in ("per prompt", "at most", "too many images", "limit-mm", "image")
+    if resp.status_code == 400 and len(visual_candidates) > 1 and any(
+        hint in err_preview for hint in ("per prompt", "at most", "too many images", "limit-mm", "image", "token")
     ):
         best_cand: Optional[Dict[str, str]] = None
-        best_score = -1.0
+        best_prob = -1.0
         for cand in visual_candidates:
             single_body = {
-                "model": active_model,
-                "temperature": 0.0,
-                "max_tokens": 256,
-                "chat_template_kwargs": {"enable_thinking": False},
-                "messages": [
-                    {
-                        "role": "system",
-                        "content": (
-                            "Score from 0 to 10 how well this image visually represents the Berlin event title. "
-                            'Reply ONLY with JSON: {"score": <number 0..10>}.'
+                "model": cfg["model"],
+                "state": state_payload,
+                "images": [cand["data_url"]],
+                "questions": {
+                    "fits_description": {
+                        "type": "noul",
+                        "instructions": (
+                            "Does the attached image visually represent event_description "
+                            "(and event_title) well as artwork for a Berlin cultural events guide?"
                         ),
-                    },
-                    {
-                        "role": "user",
-                        "content": [
-                            {"type": "text", "text": f"Event title: {title}"},
-                            {"type": "image_url", "image_url": {"url": cand["data_url"]}},
-                        ],
-                    },
-                ],
+                    }
+                },
             }
             try:
                 single_resp = transport.post(
@@ -908,17 +957,42 @@ def pick_best_image_with_jev(
                 )
                 if single_resp.status_code != 200:
                     continue
-                score = _parse_score_value(_extract_message_text(single_resp.json()))
-                if score > best_score:
-                    best_score = score
+                ans = ((single_resp.json().get("answers") or {}).get("fits_description")) or {}
+                probs = ans.get("probabilities") if isinstance(ans.get("probabilities"), dict) else {}
+                yes_prob = float(probs.get("true", probs.get("yes", 0.0)) or 0.0)
+                if yes_prob == 0.0 and ans.get("answer") is True:
+                    yes_prob = float(ans.get("confidence") or 0.5)
+                if yes_prob > best_prob:
+                    best_prob = yes_prob
                     best_cand = cand
             except Exception:  # noqa: BLE001
                 continue
-        if best_cand is not None and best_score > 0:
+        if best_cand is not None and best_prob > 0.0:
             return best_cand
 
-    logger.warning("Vision model (%s) returned HTTP %s for %r", active_model, resp.status_code, title)
+    logger.warning("alias-clef returned HTTP %s for %r", resp.status_code, clean_title)
     return None
+
+
+def _call_custom_picker(
+    picker_fn: Callable[..., Optional[Dict[str, str]]],
+    title: str,
+    visual_candidates: Sequence[Dict[str, str]],
+    description: str,
+) -> Optional[Dict[str, str]]:
+    try:
+        params = list(inspect.signature(picker_fn).parameters.values())
+        accepts_varargs = any(p.kind == inspect.Parameter.VAR_POSITIONAL for p in params)
+        positional = [
+            p
+            for p in params
+            if p.kind in (inspect.Parameter.POSITIONAL_ONLY, inspect.Parameter.POSITIONAL_OR_KEYWORD)
+        ]
+        if accepts_varargs or len(positional) >= 3:
+            return picker_fn(title, visual_candidates, description)
+    except (TypeError, ValueError):
+        pass
+    return picker_fn(title, visual_candidates)
 
 
 def enrich_events_with_jev_images(
@@ -929,11 +1003,11 @@ def enrich_events_with_jev_images(
     api_key: Optional[str] = None,
     base_url: Optional[str] = None,
     model: Optional[str] = None,
-    search_fn: Optional[Callable[[str, int], List[Dict[str, str]]]] = None,
+    search_fn: Optional[Callable[..., List[Dict[str, str]]]] = None,
     prepare_fn: Optional[Callable[[Sequence[Dict[str, str]], int], List[Dict[str, str]]]] = None,
-    picker_fn: Optional[Callable[[str, Sequence[Dict[str, str]]], Optional[Dict[str, str]]]] = None,
+    picker_fn: Optional[Callable[..., Optional[Dict[str, str]]]] = None,
 ) -> Dict[str, Any]:
-    """Populate missing ``image_url`` fields across ``events`` using 10-image search + ``alias-jev``."""
+    """Populate missing ``image_url`` fields across ``events`` using 10-image search + ``alias-clef``."""
     event_list = list(events or [])
     limit = (
         int(os.environ.get("JEV_IMAGE_MAX_EVENTS", str(DEFAULT_MAX_EVENTS)) or 0)
@@ -957,39 +1031,58 @@ def enrich_events_with_jev_images(
         stats["status"] = "skipped_no_key"
         return stats
 
-    do_search = search_fn or (lambda t, n: search_images_for_title(t, count=n))
+    def _do_search(t: str, n: int, desc: str) -> List[Dict[str, str]]:
+        if search_fn is not None:
+            return search_fn(t, n)
+        return search_images_for_title(t, count=n, description=desc)
+
     do_prepare = prepare_fn or (lambda cands, n: prepare_visual_candidates(cands, max_candidates=n))
-    do_pick = picker_fn or (
-        lambda t, cands: pick_best_image_with_jev(
+
+    def _do_pick(
+        t: str,
+        cands: Sequence[Dict[str, str]],
+        desc: str,
+        ven: str,
+    ) -> Optional[Dict[str, str]]:
+        if picker_fn is not None:
+            return _call_custom_picker(picker_fn, t, cands, desc)
+        return pick_best_image_with_jev(
             t,
             cands,
+            description=desc,
+            venue=ven,
             api_key=cfg["api_key"],
             base_url=cfg["base_url"],
             model=cfg["model"],
         )
-    )
 
-    unique_titles: List[Tuple[str, str]] = []
+    def _event_cache_key(ev: Dict[str, Any]) -> Tuple[str, str, str, str]:
+        t = " ".join(str(ev.get("title") or "").split()).strip()
+        desc = " ".join(str(ev.get("description") or "").split()).strip()
+        ven = " ".join(str(ev.get("venue") or "").split()).strip()
+        ck = f"{t.lower()}||{desc[:240].lower()}" if desc else t.lower()
+        return ck, t, desc, ven
+
+    unique_queries: List[Tuple[str, str, str, str]] = []
     seen_keys: set[str] = set()
     for event in missing:
-        title = " ".join(str(event.get("title") or "").split()).strip()
+        ck, title, desc, ven = _event_cache_key(event)
         if not title:
             continue
-        cache_key = title.lower()
-        if cache_key not in seen_keys:
-            if len(unique_titles) >= limit:
+        if ck not in seen_keys:
+            if len(unique_queries) >= limit:
                 continue
-            seen_keys.add(cache_key)
-            unique_titles.append((cache_key, title))
+            seen_keys.add(ck)
+            unique_queries.append((ck, title, desc, ven))
 
-    stats["unique_titles_queried"] = len(unique_titles)
+    stats["unique_titles_queried"] = len(unique_queries)
 
-    def _resolve_title(item: Tuple[str, str]) -> Tuple[str, Optional[Dict[str, str]]]:
-        ck, t = item
+    def _resolve_query(item: Tuple[str, str, str, str]) -> Tuple[str, Optional[Dict[str, str]]]:
+        ck, t, desc, ven = item
         try:
-            raw_candidates = do_search(t, candidate_count)
+            raw_candidates = _do_search(t, candidate_count, desc)
             visual_candidates = do_prepare(raw_candidates, candidate_count)
-            chosen = do_pick(t, visual_candidates) if visual_candidates else None
+            chosen = _do_pick(t, visual_candidates, desc, ven) if visual_candidates else None
         except Exception as exc:  # noqa: BLE001 - decoration must never fail the pipeline
             logger.warning("Visual image enrichment error for %r: %s", t, type(exc).__name__)
             chosen = None
@@ -997,29 +1090,29 @@ def enrich_events_with_jev_images(
 
     cache: Dict[str, Optional[Dict[str, str]]] = {}
     is_live_network = search_fn is None and prepare_fn is None and picker_fn is None
-    if is_live_network and len(unique_titles) > 1:
-        # Warm the DuckDuckGo circuit breaker and model 404 cache on the first title
-        # before fanning out worker threads.
-        first_ck, first_choice = _resolve_title(unique_titles[0])
+    if is_live_network and len(unique_queries) > 1:
+        # Warm the DuckDuckGo circuit breaker on the first item before fanning out
+        # across the 4 alias-clef backend instances.
+        first_ck, first_choice = _resolve_query(unique_queries[0])
         cache[first_ck] = first_choice
-        if len(unique_titles) > 1:
+        if len(unique_queries) > 1:
             from concurrent.futures import ThreadPoolExecutor
 
-            workers = min(4, len(unique_titles) - 1)
+            workers = min(4, len(unique_queries) - 1)
             with ThreadPoolExecutor(max_workers=workers) as pool:
-                for ck, chosen in pool.map(_resolve_title, unique_titles[1:]):
+                for ck, chosen in pool.map(_resolve_query, unique_queries[1:]):
                     cache[ck] = chosen
     else:
-        for item in unique_titles:
-            ck, chosen = _resolve_title(item)
+        for item in unique_queries:
+            ck, chosen = _resolve_query(item)
             cache[ck] = chosen
 
     checked_at = datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
     for event in missing:
-        title = " ".join(str(event.get("title") or "").split()).strip()
+        ck, title, _, _ = _event_cache_key(event)
         if not title:
             continue
-        winner = cache.get(title.lower())
+        winner = cache.get(ck)
         if winner and winner.get("image_url"):
             event["image_url"] = winner["image_url"]
             event["image_source"] = "jev_visual_search"

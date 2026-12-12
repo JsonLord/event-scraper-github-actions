@@ -116,7 +116,7 @@ jobs:
           WEEK_END: ${{ steps.week.outputs.end }}
           TARGET: ${{ inputs.target }}
           HELMHOLTZ_API_KEY: ${{ secrets.HELMHOLTZ_API_KEY }}
-          JEV_MODEL: "alias-jev"
+          JEV_MODEL: "alias-clef"
         run: |
           set -eu
           TARGET_VALUE="${TARGET:-35}"

@@ -313,13 +313,14 @@ def test_multidate_events_collapse_to_one_entry_with_additional_dates():
 
 
 # ---------------------------------------------------------------------------
-# DuckDuckGo 10-image search + alias-jev visual picker (mocked, no network)
+# DuckDuckGo 10-image search + alias-clef (/v1/systemone) description picker
 # ---------------------------------------------------------------------------
 
 def test_jev_image_picker_queries_10_candidates_and_picks_visual_best(monkeypatch):
     monkeypatch.delenv("JEV_API_KEY", raising=False)
     monkeypatch.setenv("HELMHOLTZ_API_KEY", "test-helmholtz-key")
     monkeypatch.setenv("HELMHOLTZ_BASE_URL", "https://api.helmholtz-blablador.fz-juelich.de/v1")
+    monkeypatch.setenv("JEV_MODEL", "alias-cleg")  # normalizes to alias-clef
 
     captured_calls = []
 
@@ -336,42 +337,57 @@ def test_jev_image_picker_queries_10_candidates_and_picks_visual_best(monkeypatc
                 "image_url": c["image_url"],
                 "title": c["title"],
                 "source": "duckduckgo",
-                "data_url": "data:image/jpeg;base64,AAAA",
+                "data_url": f"data:image/jpeg;base64,IMG{idx}",
             }
-            for c in cands[:max_cands]
+            for idx, c in enumerate(cands[:max_cands], start=1)
         ]
 
     class FakeTransport:
         def post(self, endpoint, headers, json, timeout):
             captured_calls.append((endpoint, headers, json))
-            assert endpoint == "https://api.helmholtz-blablador.fz-juelich.de/v1/chat/completions"
-            assert json["model"] == "alias-jev"
-            images_in_prompt = [p for p in json["messages"][1]["content"] if p.get("type") == "image_url"]
-            assert len(images_in_prompt) == 10
+            assert endpoint == "https://api.helmholtz-blablador.fz-juelich.de/v1/systemone"
+            assert json["model"] == "alias-clef"
+            assert json["state"]["event_description"] == "Puccini opera performance on the main stage."
+            assert json["state"]["event_title"] == "La Bohème"
+            assert len(json["images"]) == 10
+            assert json["questions"]["best_image"]["type"] == "choice"
+            assert len(json["questions"]["best_image"]["criteria"]) == 10
             return SimpleNamespace(
                 status_code=200,
                 text="",
                 json=lambda: {
-                    "choices": [
-                        {
-                            "message": {
-                                "content": '<think>Candidate 7 shows the actual stage.</think>\n{"best_index": 7}'
-                            }
+                    "object": "structured_decision",
+                    "model": "alias-clef",
+                    "answers": {
+                        "best_image": {
+                            "type": "choice",
+                            "choice": "7",
+                            "confidence": 0.84,
                         }
-                    ]
+                    },
                 },
             )
 
     events = [
-        {"title": "La Bohème", "image_url": ""},
-        {"title": "La Bohème", "image_url": None},  # duplicate title hits cache
+        {
+            "title": "La Bohème",
+            "description": "Puccini opera performance on the main stage.",
+            "image_url": "",
+        },
+        {
+            "title": "La Bohème",
+            "description": "Puccini opera performance on the main stage.",
+            "image_url": None,
+        },  # duplicate title+description hits cache
         {"title": "Has Image", "image_url": "https://existing.example/p.jpg"},
     ]
     stats = enrich_events_with_jev_images(
         events,
         search_fn=fake_search,
         prepare_fn=fake_prepare,
-        picker_fn=lambda t, cands: pick_best_image_with_jev(t, cands, transport=FakeTransport()),
+        picker_fn=lambda t, cands, desc: pick_best_image_with_jev(
+            t, cands, description=desc, transport=FakeTransport()
+        ),
     )
     assert stats["status"] == "ok"
     assert stats["unique_titles_queried"] == 1
@@ -389,9 +405,10 @@ def test_jev_image_picker_handles_single_image_limit_fallback_and_missing_key(mo
     monkeypatch.delenv("HELMHOLTZ_API_KEY", raising=False)
     monkeypatch.delenv("BLABLADOR_API_KEY", raising=False)
     monkeypatch.delenv("AGY_PROVIDER_API_KEY", raising=False)
+    monkeypatch.delenv("JEV_MODEL", raising=False)
     monkeypatch.setattr("scripts.jev_image_picker._local_provider_config", lambda: {})
 
-    ev = [{"title": "Konzert", "image_url": ""}]
+    ev = [{"title": "Konzert", "description": "Streichquartett am Abend.", "image_url": ""}]
     skipped = enrich_events_with_jev_images(ev)
     assert skipped["status"] == "skipped_no_key"
     assert ev[0]["image_url"] == ""
@@ -407,22 +424,30 @@ def test_jev_image_picker_handles_single_image_limit_fallback_and_missing_key(mo
 
         def post(self, endpoint, headers, json, timeout):
             self.calls += 1
-            imgs = [p for p in json["messages"][1]["content"] if p.get("type") == "image_url"]
-            if len(imgs) > 1:
+            assert endpoint == "https://api.helmholtz-blablador.fz-juelich.de/v1/systemone"
+            assert json["model"] == "alias-clef"
+            if len(json["images"]) > 1:
                 return SimpleNamespace(status_code=400, text="At most 1 image per prompt allowed", json=lambda: {})
-            score = 9 if self.calls == 3 else 4  # 2nd candidate wins
+            prob_true = 0.92 if self.calls == 3 else 0.25  # 2nd candidate wins
             return SimpleNamespace(
                 status_code=200,
                 text="",
-                json=lambda: {"choices": [{"message": {"content": json_lib_dumps(score)}}]},
+                json=lambda: {
+                    "answers": {
+                        "fits_description": {
+                            "type": "noul",
+                            "answer": prob_true >= 0.5,
+                            "probabilities": {"true": prob_true, "false": 1.0 - prob_true},
+                            "confidence": max(prob_true, 1.0 - prob_true),
+                        }
+                    }
+                },
             )
-
-    def json_lib_dumps(s):
-        return json.dumps({"score": s})
 
     picked = pick_best_image_with_jev(
         "Konzert",
         cands,
+        description="Kammermusik mit Streichquartett im Saal.",
         api_key="test-key",
         base_url="https://api.helmholtz-blablador.fz-juelich.de/v1",
         transport=SingleImageOnlyTransport(),

@@ -657,7 +657,7 @@ def _resolve_unpriced(events: List[Dict[str, Any]]) -> None:
 
 
 def _resolve_missing_images(events: List[Dict[str, Any]]) -> None:
-    """Visual fallback image search via DuckDuckGo + alias-jev when configured."""
+    """Visual fallback image search via DuckDuckGo + alias-clef (/v1/systemone) when configured."""
     import os
     from pathlib import Path
 
@@ -673,6 +673,7 @@ def _resolve_missing_images(events: List[Dict[str, Any]]) -> None:
                 if isinstance(persisted_data, dict)
                 else (persisted_data if isinstance(persisted_data, list) else [])
             )
+            cached_by_pair: Dict[str, Dict[str, Any]] = {}
             cached_by_title: Dict[str, Dict[str, Any]] = {}
             for pev in persisted_events:
                 if (
@@ -682,12 +683,15 @@ def _resolve_missing_images(events: List[Dict[str, Any]]) -> None:
                     and pev.get("title")
                 ):
                     norm_t = " ".join(str(pev["title"]).split()).strip().lower()
+                    norm_d = " ".join(str(pev.get("description") or "").split()).strip()[:240].lower()
                     if norm_t:
+                        cached_by_pair.setdefault(f"{norm_t}||{norm_d}", pev)
                         cached_by_title.setdefault(norm_t, pev)
             for ev in events:
                 if isinstance(ev, dict) and not ev.get("image_url") and ev.get("title"):
                     norm_t = " ".join(str(ev["title"]).split()).strip().lower()
-                    hit = cached_by_title.get(norm_t)
+                    norm_d = " ".join(str(ev.get("description") or "").split()).strip()[:240].lower()
+                    hit = cached_by_pair.get(f"{norm_t}||{norm_d}") or cached_by_title.get(norm_t)
                     if hit:
                         ev["image_url"] = hit["image_url"]
                         ev["image_source"] = "jev_visual_search"
@@ -701,7 +705,7 @@ def _resolve_missing_images(events: List[Dict[str, Any]]) -> None:
 
     stats = enrich_events_with_jev_images(events)
     if stats.get("status") not in ("skipped_no_key", "nothing_to_enrich", "disabled"):
-        print(f"Jev visual image picker: {stats}")
+        print(f"Clef visual image picker: {stats}")
 
 
 def _scored_sort_key(event: Dict[str, Any]) -> Any:
