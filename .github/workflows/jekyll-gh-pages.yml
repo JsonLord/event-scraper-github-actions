@@ -53,7 +53,6 @@ jobs:
         # endpoint self-consistent with its own scorer.
         env:
           HELMHOLTZ_API_KEY: ${{ secrets.HELMHOLTZ_API_KEY }}
-          JEV_API_KEY: ${{ secrets.JEV_API_KEY }}
           JEV_MODEL: "alias-jev"
         run: |
           mkdir -p _build/root

@@ -130,8 +130,8 @@ def resolve_jev_config(
         api_key
         if api_key is not None
         else (
-            os.environ.get("JEV_API_KEY")
-            or os.environ.get("HELMHOLTZ_API_KEY")
+            os.environ.get("HELMHOLTZ_API_KEY")
+            or os.environ.get("JEV_API_KEY")
             or os.environ.get("BLABLADOR_API_KEY")
             or os.environ.get("AGY_PROVIDER_API_KEY")
             or ""

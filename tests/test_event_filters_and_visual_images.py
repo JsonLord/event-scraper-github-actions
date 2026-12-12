@@ -317,8 +317,9 @@ def test_multidate_events_collapse_to_one_entry_with_additional_dates():
 # ---------------------------------------------------------------------------
 
 def test_jev_image_picker_queries_10_candidates_and_picks_visual_best(monkeypatch):
-    monkeypatch.setenv("JEV_API_KEY", "test-jev-key")
-    monkeypatch.setenv("JEV_BASE_URL", "https://api.helmholtz-blablador.fz-juelich.de/v1")
+    monkeypatch.delenv("JEV_API_KEY", raising=False)
+    monkeypatch.setenv("HELMHOLTZ_API_KEY", "test-helmholtz-key")
+    monkeypatch.setenv("HELMHOLTZ_BASE_URL", "https://api.helmholtz-blablador.fz-juelich.de/v1")
 
     captured_calls = []
 

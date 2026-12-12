@@ -375,7 +375,6 @@ jobs:
           PRICE_RESOLVE_MAX_FIRECRAWL: "40"
           FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
           HELMHOLTZ_API_KEY: ${{ secrets.HELMHOLTZ_API_KEY }}
-          JEV_API_KEY: ${{ secrets.JEV_API_KEY }}
           JEV_MODEL: "alias-jev"
         run: |
           python scripts/score_events.py \
